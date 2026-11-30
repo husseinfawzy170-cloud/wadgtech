@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wadgtech.wadg.workers.dev/sitemap.xml
+Sitemap: https://wadgtech-store.wadg.workers.dev/sitemap.xml
