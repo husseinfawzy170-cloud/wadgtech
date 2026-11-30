@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://husseinfawzy170-cloud.github.io/wadgtech/sitemap.xml
+Sitemap: https://wadgtech.wadg.workers.dev/sitemap.xml
