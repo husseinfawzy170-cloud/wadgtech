@@ -1,0 +1,1137 @@
+<div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-hidden shadow-2xl border border-gray-200 flex flex-col" bis_skin_checked="1">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-gradient-to-r from-gray-900 to-gray-800 text-white flex items-center justify-between shrink-0" bis_skin_checked="1">
+        <div class="flex items-center gap-3" bis_skin_checked="1">
+          <div class="w-8 h-8 rounded-lg bg-[#5A8D00] flex items-center justify-center text-white" bis_skin_checked="1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          </div>
+          <div bis_skin_checked="1">
+            <div class="flex items-center gap-2" bis_skin_checked="1">
+              <h3 class="text-base font-extrabold leading-none">لوحة تحكم المسؤول (WADG Admin)</h3>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#5A8D00]/30 text-lime-300 border border-[#5A8D00]/50">v2.9</span>
+            </div>
+            <span class="text-[11px] text-gray-300 font-medium">التحكم في أسعار المنتجات، إشعارات تليجرام، وتصدير الصفحة</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2" bis_skin_checked="1">
+          <button id="admin-force-refresh-btn" type="button" onclick="window.location.href = window.location.pathname + '?v=' + Date.now() + '&amp;admin=1'" title="تحميل أحدث نسخة من السيرفر بدون كاش" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-lime-300 text-[11px] font-bold transition-colors hidden sm:inline-flex items-center gap-1">
+            <span>🔄 تحديث الكاش</span>
+          </button>
+          <button id="admin-close-btn" type="button" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="px-6 border-b border-gray-200 bg-gray-50 flex items-center gap-2 overflow-x-auto shrink-0" bis_skin_checked="1">
+        <button type="button" data-admin-tab="prices" class="admin-tab-btn active px-4 py-3 border-b-2 text-xs font-bold transition-all whitespace-nowrap border-transparent text-gray-500">
+          📦 تعديل الأسعار
+        </button>
+        <button type="button" data-admin-tab="media" class="admin-tab-btn px-4 py-3 border-b-2 border-transparent text-gray-500 hover:text-gray-900 text-xs font-bold transition-all whitespace-nowrap">
+          🖼️ إدارة جميع صور الموقع
+        </button>
+        <button type="button" data-admin-tab="add" class="admin-tab-btn px-4 py-3 border-b-2 border-transparent text-gray-500 hover:text-gray-900 text-xs font-bold transition-all whitespace-nowrap">
+          ✨ إضافة منتج جديد
+        </button>
+        <button type="button" data-admin-tab="settings" class="admin-tab-btn px-4 py-3 border-b-2 hover:text-gray-900 text-xs font-bold transition-all whitespace-nowrap border-[#5A8D00] text-[#5A8D00]">
+          ⚙️ إعدادات وتصدير HTML
+        </button>
+      </div>
+
+      <!-- Live GitHub Sync Status Banner (Always Visible Across All Admin Tabs) -->
+      <div id="admin-sync-status-bar" class="hidden px-4 sm:px-6 py-2.5 text-xs font-bold flex items-center justify-between gap-2 border-b shrink-0">
+        <span id="admin-sync-status-text" class="leading-relaxed">⏳ 1/4 جاري جلب النسخة النظيفة من السحابة وتطبيق تعديلاتك...</span>
+        <button id="admin-sync-status-close" type="button" class="px-2 py-0.5 rounded-lg hover:bg-black/10 text-xs shrink-0" aria-label="إغلاق التنبيه">✕</button>
+      </div>
+
+      <!-- Tabs Content Container -->
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4" bis_skin_checked="1">
+        <!-- Tab 1: Prices & Existing Products -->
+        <div id="admin-tab-prices" class="admin-tab-content space-y-4 hidden" bis_skin_checked="1">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-100" bis_skin_checked="1">
+            <span class="text-xs font-bold text-gray-700">المنتجات المعروضة بالموقع (<span id="admin-product-count">6</span>):</span>
+            <div class="flex items-center gap-2" bis_skin_checked="1">
+              <button id="admin-save-all-prices-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5 shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                حفظ التغييرات
+              </button>
+              <button id="admin-sync-github-tab1-btn" type="button" class="px-3.5 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold transition-all shadow-md inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                ☁️ نشر وتحديث على GitHub الآن
+              </button>
+            </div>
+          </div>
+          <div id="admin-products-list" class="space-y-3" bis_skin_checked="1">
+        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-admin-prod-id="serum" bis_skin_checked="1">
+          <div class="flex items-center gap-3" bis_skin_checked="1">
+            <img src="images/product-serum.webp" alt="سيروم الوجه المضاد للشيخوخة والإشراقة" class="w-12 h-12 object-contain bg-white rounded-xl border border-gray-200 p-1 shrink-0" width="582" height="720" decoding="async" loading="lazy">
+            <div bis_skin_checked="1">
+              <div class="flex items-center gap-2" bis_skin_checked="1">
+                <span class="text-xs font-extrabold text-gray-900">سيروم الوجه المضاد للشيخوخة والإشراقة</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 font-bold">serum</span>
+              </div>
+              <div class="text-[11px] text-gray-500 font-medium" bis_skin_checked="1">Anti-Aging &amp; Skin Luminosity Facial Serum</div>
+              <div class="text-[10px] text-gray-400 font-mono" dir="ltr" bis_skin_checked="1">COSMTOL25115821</div>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200" bis_skin_checked="1">
+            <div class="flex items-center gap-1.5" bis_skin_checked="1">
+              <label class="text-[11px] font-bold text-gray-600">السعر:</label>
+              <input type="number" min="1" value="530" class="admin-prod-price w-20 px-2 py-1.5 text-xs font-bold rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
+              <span class="text-xs font-bold text-gray-500">ج.م</span>
+            </div>
+            <div class="flex items-center gap-1.5" bis_skin_checked="1">
+              <label class="text-[11px] font-bold text-gray-600">الحجم:</label>
+              <input type="text" value="30 gm" class="admin-prod-volume w-16 px-2 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
+            </div>
+            <button type="button" class="admin-prod-delete-btn p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors" title="حذف المنتج">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+            </button>
+          </div>
+        </div>
+      
+        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-admin-prod-id="eye" bis_skin_checked="1">
+          <div class="flex items-center gap-3" bis_skin_checked="1">
+            <img src="images/product-eye.webp" alt="كريم جل لعلاج المنطقة حول العين" class="w-12 h-12 object-contain bg-white rounded-xl border border-gray-200 p-1 shrink-0" width="600" height="600" decoding="async" loading="lazy">
+            <div bis_skin_checked="1">
+              <div class="flex items-center gap-2" bis_skin_checked="1">
+                <span class="text-xs font-extrabold text-gray-900">كريم جل لعلاج المنطقة حول العين</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 font-bold">eye</span>
+              </div>
+              <div class="text-[11px] text-gray-500 font-medium" bis_skin_checked="1">Anti-Aging &amp; Skin Luminosity Eye Treatment Gel Cream</div>
+              <div class="text-[10px] text-gray-400 font-mono" dir="ltr" bis_skin_checked="1">COSMTOL25115449</div>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200" bis_skin_checked="1">
+            <div class="flex items-center gap-1.5" bis_skin_checked="1">
+              <label class="text-[11px] font-bold text-gray-600">السعر:</label>
+              <input type="number" min="1" value="240" class="admin-prod-price w-20 px-2 py-1.5 text-xs font-bold rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
+              <span class="text-xs font-bold text-gray-500">ج.م</span>
+            </div>
+            <div class="flex items-center gap-1.5" bis_skin_checked="1">
+              <label class="text-[11px] font-bold text-gray-600">الحجم:</label>
+              <input type="text" value="10 gm" class="admin-prod-volume w-16 px-2 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
+            </div>
+            <button type="button" class="admin-prod-delete-btn p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors" title="حذف المنتج">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+            </button>
+          </div>
+        </div>
+      
+        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-admin-prod-id="day" bis_skin_checked="1">
+          <div class="flex items-center gap-3" bis_skin_checked="1">
+            <img src="images/product-day-cream.webp" alt="كريم النهار للحماية من الشمس SPF 50+" class="w-12 h-12 object-contain bg-white rounded-xl border border-gray-200 p-1 shrink-0" width="600" height="600" decoding="async" loading="lazy">
+            <div bis_skin_checked="1">
+              <div class="flex items-center gap-2" bis_skin_checked="1">
+                <span class="text-xs font-extrabold text-gray-900">كريم النهار للحماية من الشمس SPF 50+</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 font-bold">cream</span>
+              </div>
+              <div class="text-[11px] text-gray-500 font-medium" bis_skin_checked="1">Anti-Aging &amp; Skin Luminosity Day Cream SPF 50+</div>
+              
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200" bis_skin_checked="1">
+            <div class="flex items-center gap-1.5" bis_skin_checked="1">
+              <label class="text-[11px] font-bold text-gray-600">السعر:</label>
+              <input type="number" min="1" value="480" class="admin-prod-price w-20 px-2 py-1.5 text-xs font-bold rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
+              <span class="text-xs font-bold text-gray-500">ج.م</span>
+            </div>
+            <div class="flex items-center gap-1.5" bis_skin_checked="1">
+              <label class="text-[11px] font-bold text-gray-600">الحجم:</label>
+              <input type="text" value="50 gm" class="admin-prod-volume w-16 px-2 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
+            </div>
+            <button type="button" class="admin-prod-delete-btn p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors" title="حذف المنتج">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+            </button>
+          </div>
+        </div>
+      
+        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-admin-prod-id="night" bis_skin_checked="1">
+          <div class="flex items-center gap-3" bis_skin_checked="1">
+            <img src="images/product-night-cream.webp" alt="كريم الليل لإصلاح البشرة والإشراقة" class="w-12 h-12 object-contain bg-white rounded-xl border border-gray-200 p-1 shrink-0" width="600" height="600" decoding="async" loading="lazy">
+            <div bis_skin_checked="1">
+              <div class="flex items-center gap-2" bis_skin_checked="1">
+                <span class="text-xs font-extrabold text-gray-900">كريم الليل لإصلاح البشرة والإشراقة</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 font-bold">cream</span>
+              </div>
+              <div class="text-[11px] text-gray-500 font-medium" bis_skin_checked="1">Anti-Aging &amp; Skin Luminosity Night Cream</div>
+              <div class="text-[10px] text-gray-400 font-mono" dir="ltr" bis_skin_checked="1">COSMTOL25114961</div>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200" bis_skin_checked="1">
+            <div class="flex items-center gap-1.5" bis_skin_checked="1">
+              <label class="text-[11px] font-bold text-gray-600">السعر:</label>
+              <input type="number" min="1" value="490" class="admin-prod-price w-20 px-2 py-1.5 text-xs font-bold rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
+              <span class="text-xs font-bold text-gray-500">ج.م</span>
+            </div>
+            <div class="flex items-center gap-1.5" bis_skin_checked="1">
+              <label class="text-[11px] font-bold text-gray-600">الحجم:</label>
+              <input type="text" value="50 gm" class="admin-prod-volume w-16 px-2 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
+            </div>
+            <button type="button" class="admin-prod-delete-btn p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors" title="حذف المنتج">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+            </button>
+          </div>
+        </div>
+      
+        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-admin-prod-id="bundle_day_night" bis_skin_checked="1">
+          <div class="flex items-center gap-3" bis_skin_checked="1">
+            <img src="images/product-bundle-day-night.webp" alt="مجموعة كريم النهار SPF 50+ وكريم الليل (2 في 1)" class="w-12 h-12 object-contain bg-white rounded-xl border border-gray-200 p-1 shrink-0" width="600" height="600" decoding="async" loading="lazy">
+            <div bis_skin_checked="1">
+              <div class="flex items-center gap-2" bis_skin_checked="1">
+                <span class="text-xs font-extrabold text-gray-900">مجموعة كريم النهار SPF 50+ وكريم الليل (2 في 1)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 font-bold">bundle</span>
+              </div>
+              <div class="text-[11px] text-gray-500 font-medium" bis_skin_checked="1">Complete Day &amp; Night Cream Duo (2-in-1)</div>
+              <div class="text-[10px] text-gray-400 font-mono" dir="ltr" bis_skin_checked="1">COSMTOL25114961</div>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200" bis_skin_checked="1">
+            <div class="flex items-center gap-1.5" bis_skin_checked="1">
+              <label class="text-[11px] font-bold text-gray-600">السعر:</label>
+              <input type="number" min="1" value="970" class="admin-prod-price w-20 px-2 py-1.5 text-xs font-bold rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
+              <span class="text-xs font-bold text-gray-500">ج.م</span>
+            </div>
+            <div class="flex items-center gap-1.5" bis_skin_checked="1">
+              <label class="text-[11px] font-bold text-gray-600">الحجم:</label>
+              <input type="text" value="50 gm + 50 gm" class="admin-prod-volume w-16 px-2 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
+            </div>
+            <button type="button" class="admin-prod-delete-btn p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors" title="حذف المنتج">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+            </button>
+          </div>
+        </div>
+      
+        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-admin-prod-id="bundle_serum_eye" bis_skin_checked="1">
+          <div class="flex items-center gap-3" bis_skin_checked="1">
+            <img src="images/product-bundle-serum-eye.webp" alt="مجموعة سيروم الوجه وجل كريم محيط العين (2 في 1)" class="w-12 h-12 object-contain bg-white rounded-xl border border-gray-200 p-1 shrink-0" width="600" height="600" decoding="async" loading="lazy">
+            <div bis_skin_checked="1">
+              <div class="flex items-center gap-2" bis_skin_checked="1">
+                <span class="text-xs font-extrabold text-gray-900">مجموعة سيروم الوجه وجل كريم محيط العين (2 في 1)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 font-bold">bundle</span>
+              </div>
+              <div class="text-[11px] text-gray-500 font-medium" bis_skin_checked="1">Facial Serum &amp; Eye Treatment Gel Cream Duo (2-in-1)</div>
+              <div class="text-[10px] text-gray-400 font-mono" dir="ltr" bis_skin_checked="1">COSMTOL25115821</div>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200" bis_skin_checked="1">
+            <div class="flex items-center gap-1.5" bis_skin_checked="1">
+              <label class="text-[11px] font-bold text-gray-600">السعر:</label>
+              <input type="number" min="1" value="770" class="admin-prod-price w-20 px-2 py-1.5 text-xs font-bold rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
+              <span class="text-xs font-bold text-gray-500">ج.م</span>
+            </div>
+            <div class="flex items-center gap-1.5" bis_skin_checked="1">
+              <label class="text-[11px] font-bold text-gray-600">الحجم:</label>
+              <input type="text" value="30 gm + 10 gm" class="admin-prod-volume w-16 px-2 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
+            </div>
+            <button type="button" class="admin-prod-delete-btn p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors" title="حذف المنتج">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+            </button>
+          </div>
+        </div>
+      
+        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-admin-prod-id="bundle_complete" bis_skin_checked="1">
+          <div class="flex items-center gap-3" bis_skin_checked="1">
+            <img src="images/product-bundle-complete.webp" alt="المجموعة الكاملة للعناية المتكاملة بالبشرة (4 منتجات)" class="w-12 h-12 object-contain bg-white rounded-xl border border-gray-200 p-1 shrink-0" width="800" height="666" decoding="async" loading="lazy">
+            <div bis_skin_checked="1">
+              <div class="flex items-center gap-2" bis_skin_checked="1">
+                <span class="text-xs font-extrabold text-gray-900">المجموعة الكاملة للعناية المتكاملة بالبشرة (4 منتجات)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 font-bold">bundle</span>
+              </div>
+              <div class="text-[11px] text-gray-500 font-medium" bis_skin_checked="1">Complete Anti-Aging &amp; Skin Luminosity Collection (4 Products)</div>
+              <div class="text-[10px] text-gray-400 font-mono" dir="ltr" bis_skin_checked="1">COSMTOL25115821</div>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200" bis_skin_checked="1">
+            <div class="flex items-center gap-1.5" bis_skin_checked="1">
+              <label class="text-[11px] font-bold text-gray-600">السعر:</label>
+              <input type="number" min="1" value="1740" class="admin-prod-price w-20 px-2 py-1.5 text-xs font-bold rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
+              <span class="text-xs font-bold text-gray-500">ج.م</span>
+            </div>
+            <div class="flex items-center gap-1.5" bis_skin_checked="1">
+              <label class="text-[11px] font-bold text-gray-600">الحجم:</label>
+              <input type="text" value="30 + 10 + 50 + 50 gm" class="admin-prod-volume w-16 px-2 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
+            </div>
+            <button type="button" class="admin-prod-delete-btn p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors" title="حذف المنتج">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+        </div>
+
+        
+        <!-- Tab 2: Media & Image Manager -->
+        <div id="admin-tab-media" class="admin-tab-content hidden space-y-6" bis_skin_checked="1">
+          <div class="bg-gradient-to-r from-emerald-50 to-teal-50 p-4 rounded-2xl border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" bis_skin_checked="1">
+            <div bis_skin_checked="1">
+              <h4 class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5">
+                <span>📸</span> لوحة التحكم في جميع صور الموقع
+              </h4>
+              <p class="text-[11px] text-emerald-700 mt-0.5">
+                يمكنك من هنا استبدال أي صورة في الموقع (المنتجات، البانر، السلايدر، اللوجو) بنقرة واحدة من جهازك، ويتم ضغط الصورة وحفظها تلقائياً.
+              </p>
+            </div>
+            <button id="admin-media-reset-btn" type="button" class="shrink-0 px-3 py-1.5 bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 text-xs font-bold rounded-xl transition-colors">
+              استعادة الصور الأصلية
+            </button>
+          </div>
+
+          <!-- Section 1: Product Images -->
+          <div class="space-y-3" bis_skin_checked="1">
+            <div class="flex items-center justify-between border-b border-gray-200 pb-2" bis_skin_checked="1">
+              <h4 class="text-xs font-extrabold text-gray-900 flex items-center gap-1.5">
+                <span>🧴</span> صور المنتجات الحالية:
+              </h4>
+              <span class="text-[10px] text-gray-500">اضغط على "تغيير الصورة" لاختيار صورة من جهازك</span>
+            </div>
+            <div id="admin-media-products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3" bis_skin_checked="1">
+          <div class="p-3 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm hover:border-[#5A8D00] transition-colors" bis_skin_checked="1">
+            <div class="w-full h-28 bg-[#F4F5F6] rounded-xl flex items-center justify-center p-2 mb-2 overflow-hidden border border-gray-100" bis_skin_checked="1">
+              <img id="media-prod-preview-serum" src="images/product-serum.webp" alt="سيروم الوجه المضاد للشيخوخة والإشراقة" class="h-full w-auto object-contain" width="582" height="720" decoding="async" loading="lazy">
+            </div>
+            <div class="text-xs font-bold text-gray-900 line-clamp-1 mb-1" bis_skin_checked="1">سيروم الوجه المضاد للشيخوخة والإشراقة</div>
+            <div class="text-[10px] text-gray-500 mb-2 font-mono" bis_skin_checked="1">30 gm • 530 ج.م</div>
+            
+            <input type="file" id="media-prod-file-serum" accept="image/*" class="hidden">
+            <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1" onclick="document.getElementById('media-prod-file-serum').click()">
+              <span>تغيير الصورة 📷</span>
+            </button>
+          </div>
+        
+          <div class="p-3 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm hover:border-[#5A8D00] transition-colors" bis_skin_checked="1">
+            <div class="w-full h-28 bg-[#F4F5F6] rounded-xl flex items-center justify-center p-2 mb-2 overflow-hidden border border-gray-100" bis_skin_checked="1">
+              <img id="media-prod-preview-eye" src="images/product-eye.webp" alt="كريم جل لعلاج المنطقة حول العين" class="h-full w-auto object-contain" width="600" height="600" decoding="async" loading="lazy">
+            </div>
+            <div class="text-xs font-bold text-gray-900 line-clamp-1 mb-1" bis_skin_checked="1">كريم جل لعلاج المنطقة حول العين</div>
+            <div class="text-[10px] text-gray-500 mb-2 font-mono" bis_skin_checked="1">10 gm • 240 ج.م</div>
+            
+            <input type="file" id="media-prod-file-eye" accept="image/*" class="hidden">
+            <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1" onclick="document.getElementById('media-prod-file-eye').click()">
+              <span>تغيير الصورة 📷</span>
+            </button>
+          </div>
+        
+          <div class="p-3 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm hover:border-[#5A8D00] transition-colors" bis_skin_checked="1">
+            <div class="w-full h-28 bg-[#F4F5F6] rounded-xl flex items-center justify-center p-2 mb-2 overflow-hidden border border-gray-100" bis_skin_checked="1">
+              <img id="media-prod-preview-day" src="images/product-day-cream.webp" alt="كريم النهار للحماية من الشمس SPF 50+" class="h-full w-auto object-contain" width="600" height="600" decoding="async" loading="lazy">
+            </div>
+            <div class="text-xs font-bold text-gray-900 line-clamp-1 mb-1" bis_skin_checked="1">كريم النهار للحماية من الشمس SPF 50+</div>
+            <div class="text-[10px] text-gray-500 mb-2 font-mono" bis_skin_checked="1">50 gm • 480 ج.م</div>
+            
+            <input type="file" id="media-prod-file-day" accept="image/*" class="hidden">
+            <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1" onclick="document.getElementById('media-prod-file-day').click()">
+              <span>تغيير الصورة 📷</span>
+            </button>
+          </div>
+        
+          <div class="p-3 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm hover:border-[#5A8D00] transition-colors" bis_skin_checked="1">
+            <div class="w-full h-28 bg-[#F4F5F6] rounded-xl flex items-center justify-center p-2 mb-2 overflow-hidden border border-gray-100" bis_skin_checked="1">
+              <img id="media-prod-preview-night" src="images/product-night-cream.webp" alt="كريم الليل لإصلاح البشرة والإشراقة" class="h-full w-auto object-contain" width="600" height="600" decoding="async" loading="lazy">
+            </div>
+            <div class="text-xs font-bold text-gray-900 line-clamp-1 mb-1" bis_skin_checked="1">كريم الليل لإصلاح البشرة والإشراقة</div>
+            <div class="text-[10px] text-gray-500 mb-2 font-mono" bis_skin_checked="1">50 gm • 490 ج.م</div>
+            
+            <input type="file" id="media-prod-file-night" accept="image/*" class="hidden">
+            <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1" onclick="document.getElementById('media-prod-file-night').click()">
+              <span>تغيير الصورة 📷</span>
+            </button>
+          </div>
+        
+          <div class="p-3 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm hover:border-[#5A8D00] transition-colors" bis_skin_checked="1">
+            <div class="w-full h-28 bg-[#F4F5F6] rounded-xl flex items-center justify-center p-2 mb-2 overflow-hidden border border-gray-100" bis_skin_checked="1">
+              <img id="media-prod-preview-bundle_day_night" src="images/product-bundle-day-night.webp" alt="مجموعة كريم النهار SPF 50+ وكريم الليل (2 في 1)" class="h-full w-auto object-contain" width="600" height="600" decoding="async" loading="lazy">
+            </div>
+            <div class="text-xs font-bold text-gray-900 line-clamp-1 mb-1" bis_skin_checked="1">مجموعة كريم النهار SPF 50+ وكريم الليل (2 في 1)</div>
+            <div class="text-[10px] text-gray-500 mb-2 font-mono" bis_skin_checked="1">50 gm + 50 gm • 970 ج.م</div>
+            
+            <input type="file" id="media-prod-file-bundle_day_night" accept="image/*" class="hidden">
+            <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1" onclick="document.getElementById('media-prod-file-bundle_day_night').click()">
+              <span>تغيير الصورة 📷</span>
+            </button>
+          </div>
+        
+          <div class="p-3 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm hover:border-[#5A8D00] transition-colors" bis_skin_checked="1">
+            <div class="w-full h-28 bg-[#F4F5F6] rounded-xl flex items-center justify-center p-2 mb-2 overflow-hidden border border-gray-100" bis_skin_checked="1">
+              <img id="media-prod-preview-bundle_serum_eye" src="images/product-bundle-serum-eye.webp" alt="مجموعة سيروم الوجه وجل كريم محيط العين (2 في 1)" class="h-full w-auto object-contain" width="600" height="600" decoding="async" loading="lazy">
+            </div>
+            <div class="text-xs font-bold text-gray-900 line-clamp-1 mb-1" bis_skin_checked="1">مجموعة سيروم الوجه وجل كريم محيط العين (2 في 1)</div>
+            <div class="text-[10px] text-gray-500 mb-2 font-mono" bis_skin_checked="1">30 gm + 10 gm • 770 ج.م</div>
+            
+            <input type="file" id="media-prod-file-bundle_serum_eye" accept="image/*" class="hidden">
+            <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1" onclick="document.getElementById('media-prod-file-bundle_serum_eye').click()">
+              <span>تغيير الصورة 📷</span>
+            </button>
+          </div>
+        
+          <div class="p-3 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm hover:border-[#5A8D00] transition-colors" bis_skin_checked="1">
+            <div class="w-full h-28 bg-[#F4F5F6] rounded-xl flex items-center justify-center p-2 mb-2 overflow-hidden border border-gray-100" bis_skin_checked="1">
+              <img id="media-prod-preview-bundle_complete" src="images/product-bundle-complete.webp" alt="المجموعة الكاملة للعناية المتكاملة بالبشرة (4 منتجات)" class="h-full w-auto object-contain" width="800" height="666" decoding="async" loading="lazy">
+            </div>
+            <div class="text-xs font-bold text-gray-900 line-clamp-1 mb-1" bis_skin_checked="1">المجموعة الكاملة للعناية المتكاملة بالبشرة (4 منتجات)</div>
+            <div class="text-[10px] text-gray-500 mb-2 font-mono" bis_skin_checked="1">30 + 10 + 50 + 50 gm • 1740 ج.م</div>
+            
+            <input type="file" id="media-prod-file-bundle_complete" accept="image/*" class="hidden">
+            <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1" onclick="document.getElementById('media-prod-file-bundle_complete').click()">
+              <span>تغيير الصورة 📷</span>
+            </button>
+          </div>
+        </div>
+          </div>
+
+          
+          <!-- Banner Fit Mode Control -->
+          <div class="p-3.5 bg-white border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm" bis_skin_checked="1">
+            <div bis_skin_checked="1">
+              <div class="text-xs font-extrabold text-gray-900 flex items-center gap-1.5" bis_skin_checked="1">
+                <span>📐</span> طريقة عرض وتنسيق صور البانر:
+              </div>
+              <div class="text-[11px] text-gray-500 mt-0.5" bis_skin_checked="1">
+                اختر "عرض الصورة كاملة" لتظهر جميع عناصر ونصوص الصور دون أي قص.
+              </div>
+            </div>
+            <select id="admin-banner-fit-select" class="px-3 py-2 text-xs font-bold rounded-xl border border-gray-300 bg-gray-50 text-gray-800 focus:outline-none focus:border-[#5A8D00] shadow-sm">
+              <option value="contain" selected="">عرض الصورة كاملة بدون قص (Contain) ✨</option>
+              <option value="cover">ملء كامل الإطار (Cover)</option>
+            </select>
+          </div>
+
+
+          <!-- Section: Middle Promo Banner (Above Products - صورة أو فيديو) -->
+          <div class="space-y-4 pt-2" bis_skin_checked="1">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-2" bis_skin_checked="1">
+              <div bis_skin_checked="1">
+                <h4 class="text-xs font-extrabold text-gray-900 flex items-center gap-1.5">
+                  <span>🌿</span> بانر العرض الترويجي (فوق المنتجات):
+                </h4>
+                <p class="text-[11px] text-gray-500 mt-0.5">يمكنك عرض صورة ثابتة أو تشغيل فيديو ترويجي في هذا البانر والتبديل بينهما وقتما تحب.</p>
+              </div>
+              <div class="flex items-center gap-1 bg-gray-100 p-1 rounded-xl border border-gray-200" bis_skin_checked="1">
+                <button type="button" id="admin-promo-type-img" class="px-3 py-1 text-xs font-bold rounded-lg transition-all bg-white text-gray-900 shadow-sm">🖼️ صورة</button>
+                <button type="button" id="admin-promo-type-vid" class="px-3 py-1 text-xs font-bold rounded-lg transition-all text-gray-500 hover:text-gray-900">🎥 فيديو</button>
+              </div>
+            </div>
+
+            <!-- Image Mode Controls -->
+            <div id="admin-promo-img-controls" class="bg-gray-50 border border-gray-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4" bis_skin_checked="1">
+              <div class="w-full sm:w-1/2 rounded-xl overflow-hidden border border-gray-200 bg-white shadow-sm" bis_skin_checked="1">
+                <img id="admin-promo-banner-preview" src="images/promo-banner-ar.webp" alt="Promo Banner Preview" class="w-full h-auto object-cover block" width="1024" height="362" decoding="async" loading="lazy">
+              </div>
+              <div class="w-full sm:w-1/2 space-y-2" bis_skin_checked="1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" bis_skin_checked="1">
+                  <label class="block w-full py-2.5 px-3 rounded-xl bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-bold text-center cursor-pointer transition-colors shadow-sm">
+                    🖼️ استبدال صورة البانر العربي
+                    <input type="file" id="admin-promo-banner-file" accept="image/*" class="hidden">
+                  </label>
+                  <label class="block w-full py-2.5 px-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold text-center cursor-pointer transition-colors shadow-sm">
+                    🇬🇧 استبدال صورة البانر الإنجليزي
+                    <input type="file" id="admin-promo-banner-file-en" accept="image/*" class="hidden">
+                  </label>
+                </div>
+                <p class="text-[11px] text-gray-500 leading-relaxed">
+                  يمكنك استبدال صورة البانر في أي وقت باختيار صورة جديدة من جهازك وسيتم حفظها وتحديثها فوراً.
+                </p>
+              </div>
+            </div>
+
+            <!-- Video Mode Controls -->
+            <div id="admin-promo-vid-controls" class="hidden bg-gray-50 border border-gray-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start gap-4" bis_skin_checked="1">
+              <div class="w-full sm:w-1/2 rounded-xl overflow-hidden border border-gray-200 bg-black shadow-sm relative min-h-[140px] flex items-center justify-center" bis_skin_checked="1">
+                <video id="admin-promo-video-preview" class="w-full h-auto object-cover" autoplay="" muted="" loop="" playsinline=""></video>
+                <div id="admin-promo-no-video" class="text-xs text-gray-400 py-8 text-center" bis_skin_checked="1">لا يوجد فيديو محدد حالياً</div>
+              </div>
+              <div class="w-full sm:w-1/2 space-y-3" bis_skin_checked="1">
+                <div bis_skin_checked="1">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" bis_skin_checked="1">
+                    <label class="block w-full py-2.5 px-3 rounded-xl bg-[#111827] hover:bg-gray-800 text-white text-xs font-bold text-center cursor-pointer transition-colors shadow-sm">
+                      📁 رفع فيديو (النسخة العربية)
+                      <input type="file" id="admin-promo-video-file" accept="video/mp4,video/webm" class="hidden">
+                    </label>
+                    <label class="block w-full py-2.5 px-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold text-center cursor-pointer transition-colors shadow-sm">
+                      🇬🇧 رفع فيديو (النسخة الإنجليزية)
+                      <input type="file" id="admin-promo-video-file-en" accept="video/mp4,video/webm" class="hidden">
+                    </label>
+                  </div>
+                  <p class="text-[10px] text-gray-500 mt-1">يُفضل ملف فيديو خفيف (أقل من 5-10 ميجا) لضمان سرعة الفتح الفورية.</p>
+                </div>
+                <div class="pt-2 border-t border-gray-200" bis_skin_checked="1">
+                  <label class="block text-[11px] font-bold text-gray-700 mb-1">أو أدخل رابط / مسار الفيديو:</label>
+                  <div class="flex gap-2" bis_skin_checked="1">
+                    <input id="admin-promo-video-url" type="text" dir="ltr" placeholder="gemini_generated_video_b23114c0.mp4 أو رابط خارجي" class="flex-1 px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono text-[11px]">
+                    <button type="button" id="admin-promo-video-apply-url" class="px-3 py-2 rounded-xl bg-[#5A8D00] text-white text-xs font-bold hover:bg-[#477000] transition-colors shrink-0">تطبيق</button>
+                  </div>
+                </div>
+                <div class="pt-1" bis_skin_checked="1">
+                  <button type="button" id="admin-promo-video-remove-btn" class="w-full py-2 px-3 bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                    <span>🗑️ إزالة الفيديو والرجوع للصورة الثابتة</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Banner Slides (Hero) -->
+          <div class="space-y-3 pt-2" bis_skin_checked="1">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-2" bis_skin_checked="1">
+              <div bis_skin_checked="1">
+                <h4 class="text-xs font-extrabold text-gray-900 flex items-center gap-1.5">
+                  <span>🎞️</span> البانر العلوي (Hero Banner):
+                </h4>
+                <p class="text-[11px] text-gray-500 mt-0.5">يمكنك تشغيل فيديو كامل للبانر العلوي أو عرض سلايدر الصور والشرائح والتبديل بينهما بسهولة.</p>
+              </div>
+              <div class="flex items-center gap-1 bg-gray-100 p-1 rounded-xl border border-gray-200 shrink-0" bis_skin_checked="1">
+                <button type="button" id="admin-top-mode-slider" class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all bg-white text-gray-900 shadow-sm">🎞️ سلايدر الصور</button>
+                <button type="button" id="admin-top-mode-video" class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all text-gray-500 hover:text-gray-900">🎥 استبدال البانر بـ فيديو</button>
+              </div>
+            </div>
+
+            <!-- Full Hero Video Admin Box (Shown when Video Mode is active) -->
+            <div id="admin-top-hero-video-box" class="hidden p-4 bg-gray-50 border border-gray-200 rounded-2xl space-y-3 shadow-sm" bis_skin_checked="1">
+              <div class="flex flex-col sm:flex-row items-start gap-4" bis_skin_checked="1">
+                <div class="w-full sm:w-1/2 rounded-xl overflow-hidden border border-gray-200 bg-black relative min-h-[160px] flex items-center justify-center shadow-inner" bis_skin_checked="1">
+                  <video id="admin-top-hero-video-preview" class="w-full h-auto max-h-[180px] object-cover" autoplay="" muted="" loop="" playsinline=""></video>
+                  <div id="admin-top-hero-no-video" class="text-xs text-gray-400 py-8 text-center" bis_skin_checked="1">لا يوجد فيديو محدد حالياً</div>
+                </div>
+                <div class="w-full sm:w-1/2 space-y-3" bis_skin_checked="1">
+                  <div bis_skin_checked="1">
+                    <label class="block w-full py-2.5 px-4 rounded-xl bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-bold text-center cursor-pointer transition-colors shadow-sm">
+                      📹 رفع فيديو للبانر العلوي من جهازك (MP4 / WebM)
+                      <input type="file" id="admin-top-hero-video-file" accept="video/mp4,video/webm" class="hidden">
+                    </label>
+                    <p class="text-[10px] text-gray-500 mt-1">يتم حفظ الفيديو في المتصفح فوراً ويعمل في أعلى الصفحة بدلاً من سلايدر الصور.</p>
+                  </div>
+                  <div class="pt-2 border-t border-gray-200" bis_skin_checked="1">
+                    <label class="block text-[11px] font-bold text-gray-700 mb-1">أو أدخل رابط / مسار ملف الفيديو:</label>
+                    <div class="flex gap-2" bis_skin_checked="1">
+                      <input id="admin-top-hero-video-url" type="text" dir="ltr" placeholder="gemini_generated_video_b23114c0.mp4 أو رابط خارجي" class="flex-1 px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono text-[11px]">
+                      <button type="button" id="admin-top-hero-video-apply-btn" class="px-3 py-2 rounded-xl bg-gray-900 text-white text-xs font-bold hover:bg-gray-800 transition-colors shrink-0">تطبيق</button>
+                    </div>
+                  </div>
+                  <div bis_skin_checked="1">
+                    <button type="button" id="admin-top-hero-video-clear-btn" class="w-full py-2 px-3 bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                      <span>🗑️ إزالة الفيديو والرجوع لسلايدر الصور</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top Slide 0 Video Controls -->
+            <div id="admin-top-video-box" class="p-4 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm" bis_skin_checked="1">
+              <div bis_skin_checked="1">
+                <div class="text-xs font-extrabold text-gray-900 flex items-center gap-1.5" bis_skin_checked="1">
+                  <span>🎬</span> فيديو شريحة البانر الأولى (انترو WADG TECH):
+                </div>
+                <div id="admin-top-video-status-text" class="text-[11px] text-gray-500 mt-0.5" bis_skin_checked="1">
+                  الفيديو الحالي معروض كأول شريحة في البانر العلوي. يمكنك استبداله بفيديو جديد أو حذفه تماماً.
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0" bis_skin_checked="1">
+                <label class="px-3 py-2 bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-bold rounded-xl cursor-pointer transition-colors shadow-sm inline-flex items-center gap-1.5">
+                  <span>📹 فيديو الانترو العربي</span>
+                  <input type="file" id="admin-top-video-file" accept="video/mp4,video/webm" class="hidden">
+                </label>
+                <label class="px-3 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold rounded-xl cursor-pointer transition-colors shadow-sm inline-flex items-center gap-1.5">
+                  <span>🇬🇧 فيديو الانترو الإنجليزي</span>
+                  <input type="file" id="admin-top-video-file-en" accept="video/mp4,video/webm" class="hidden">
+                </label>
+                <button type="button" id="admin-top-video-remove-btn" class="px-3.5 py-2 bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1.5">
+                  <span>🗑️ إزالة الفيديو القديم نهائياً</span>
+                </button>
+              </div>
+            </div>
+            <div id="admin-media-top-slides" class="grid grid-cols-2 sm:grid-cols-4 gap-3" bis_skin_checked="1">
+            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
+              <div class="w-full h-24 bg-gray-950 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-200 relative" bis_skin_checked="1">
+                <img id="media-top-img-prev-0" src="images/slide-serum-model.webp" alt="شريحة 1" class="w-full h-full object-cover hidden" width="1100" height="614" decoding="async" loading="lazy">
+                <video id="media-top-vid-prev-0" data-src="https://wadgtech-store.wadg.workers.dev/slide_serum_radiance.mp4" poster="images/poster-slide-serum.webp" preload="none" class="w-full h-full object-cover " muted="" loop="" playsinline=""></video>
+                <span class="absolute top-1.5 start-1.5 px-2 py-0.5 rounded-md text-[9px] font-bold bg-indigo-600 text-white shadow">
+                  🎥 فيديو
+                </span>
+              </div>
+              <div class="text-[11px] font-bold text-gray-800 mb-2" bis_skin_checked="1">شريحة البانر 1</div>
+              <div class="grid grid-cols-2 gap-1.5 w-full mb-1.5" bis_skin_checked="1">
+                <label class="py-1.5 px-1 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors cursor-pointer text-center shadow-sm">
+                  <span>🖼️ صورة</span>
+                  <input type="file" id="media-top-img-file-0" accept="image/*" class="hidden">
+                </label>
+                <label class="py-1.5 px-1 bg-gray-100 hover:bg-indigo-600 hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors cursor-pointer text-center shadow-sm">
+                  <span>📹 فيديو</span>
+                  <input type="file" id="media-top-vid-file-0" accept="video/mp4,video/webm" class="hidden">
+                </label>
+              </div>
+              <button type="button" id="media-top-reset-btn-0" class="text-[10px] text-gray-400 hover:text-rose-600 font-semibold py-0.5 transition-colors">
+                استعادة الأصلية ↺
+              </button>
+            </div>
+          
+            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
+              <div class="w-full h-24 bg-gray-950 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-200 relative" bis_skin_checked="1">
+                <img id="media-top-img-prev-1" src="images/slide-eye-model.webp" alt="شريحة 2" class="w-full h-full object-cover hidden" width="1100" height="614" decoding="async" loading="lazy">
+                <video id="media-top-vid-prev-1" data-src="https://wadgtech-store.wadg.workers.dev/slide_eye_treatment.mp4" poster="images/poster-slide-eye.webp" preload="none" class="w-full h-full object-cover " muted="" loop="" playsinline=""></video>
+                <span class="absolute top-1.5 start-1.5 px-2 py-0.5 rounded-md text-[9px] font-bold bg-indigo-600 text-white shadow">
+                  🎥 فيديو
+                </span>
+              </div>
+              <div class="text-[11px] font-bold text-gray-800 mb-2" bis_skin_checked="1">شريحة البانر 2</div>
+              <div class="grid grid-cols-2 gap-1.5 w-full mb-1.5" bis_skin_checked="1">
+                <label class="py-1.5 px-1 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors cursor-pointer text-center shadow-sm">
+                  <span>🖼️ صورة</span>
+                  <input type="file" id="media-top-img-file-1" accept="image/*" class="hidden">
+                </label>
+                <label class="py-1.5 px-1 bg-gray-100 hover:bg-indigo-600 hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors cursor-pointer text-center shadow-sm">
+                  <span>📹 فيديو</span>
+                  <input type="file" id="media-top-vid-file-1" accept="video/mp4,video/webm" class="hidden">
+                </label>
+              </div>
+              <button type="button" id="media-top-reset-btn-1" class="text-[10px] text-gray-400 hover:text-rose-600 font-semibold py-0.5 transition-colors">
+                استعادة الأصلية ↺
+              </button>
+            </div>
+          
+            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
+              <div class="w-full h-24 bg-gray-950 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-200 relative" bis_skin_checked="1">
+                <img id="media-top-img-prev-2" src="images/slide-botanical-formulas.webp" alt="شريحة 3" class="w-full h-full object-cover hidden" width="1100" height="614" decoding="async" loading="lazy">
+                <video id="media-top-vid-prev-2" data-src="https://wadgtech-store.wadg.workers.dev/slide_science_purity.mp4" poster="images/poster-slide-science.webp" preload="none" class="w-full h-full object-cover " muted="" loop="" playsinline=""></video>
+                <span class="absolute top-1.5 start-1.5 px-2 py-0.5 rounded-md text-[9px] font-bold bg-indigo-600 text-white shadow">
+                  🎥 فيديو
+                </span>
+              </div>
+              <div class="text-[11px] font-bold text-gray-800 mb-2" bis_skin_checked="1">شريحة البانر 3</div>
+              <div class="grid grid-cols-2 gap-1.5 w-full mb-1.5" bis_skin_checked="1">
+                <label class="py-1.5 px-1 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors cursor-pointer text-center shadow-sm">
+                  <span>🖼️ صورة</span>
+                  <input type="file" id="media-top-img-file-2" accept="image/*" class="hidden">
+                </label>
+                <label class="py-1.5 px-1 bg-gray-100 hover:bg-indigo-600 hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors cursor-pointer text-center shadow-sm">
+                  <span>📹 فيديو</span>
+                  <input type="file" id="media-top-vid-file-2" accept="video/mp4,video/webm" class="hidden">
+                </label>
+              </div>
+              <button type="button" id="media-top-reset-btn-2" class="text-[10px] text-gray-400 hover:text-rose-600 font-semibold py-0.5 transition-colors">
+                استعادة الأصلية ↺
+              </button>
+            </div>
+          
+            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
+              <div class="w-full h-24 bg-gray-950 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-200 relative" bis_skin_checked="1">
+                <img id="media-top-img-prev-3" src="images/slide-active-texture.webp" alt="شريحة 4" class="w-full h-full object-cover hidden" width="1100" height="614" decoding="async" loading="lazy">
+                <video id="media-top-vid-prev-3" data-src="https://wadgtech-store.wadg.workers.dev/slide_youth_radiance.mp4" poster="images/poster-slide-youth.webp" preload="none" class="w-full h-full object-cover " muted="" loop="" playsinline=""></video>
+                <span class="absolute top-1.5 start-1.5 px-2 py-0.5 rounded-md text-[9px] font-bold bg-indigo-600 text-white shadow">
+                  🎥 فيديو
+                </span>
+              </div>
+              <div class="text-[11px] font-bold text-gray-800 mb-2" bis_skin_checked="1">شريحة البانر 4</div>
+              <div class="grid grid-cols-2 gap-1.5 w-full mb-1.5" bis_skin_checked="1">
+                <label class="py-1.5 px-1 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors cursor-pointer text-center shadow-sm">
+                  <span>🖼️ صورة</span>
+                  <input type="file" id="media-top-img-file-3" accept="image/*" class="hidden">
+                </label>
+                <label class="py-1.5 px-1 bg-gray-100 hover:bg-indigo-600 hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors cursor-pointer text-center shadow-sm">
+                  <span>📹 فيديو</span>
+                  <input type="file" id="media-top-vid-file-3" accept="video/mp4,video/webm" class="hidden">
+                </label>
+              </div>
+              <button type="button" id="media-top-reset-btn-3" class="text-[10px] text-gray-400 hover:text-rose-600 font-semibold py-0.5 transition-colors">
+                استعادة الأصلية ↺
+              </button>
+            </div>
+          </div>
+          </div>
+
+          <!-- Section 3: Bottom Gallery Slides -->
+          <div class="space-y-3 pt-2" bis_skin_checked="1">
+            <div class="flex items-center justify-between border-b border-gray-200 pb-2" bis_skin_checked="1">
+              <h4 class="text-xs font-extrabold text-gray-900 flex items-center gap-1.5">
+                <span>✨</span> صور المعرض السفلي (Bottom Showcase):
+              </h4>
+              <span class="text-[10px] text-gray-500">صور التجارب السريرية وتفاصيل البشرة</span>
+            </div>
+            <div id="admin-media-bottom-slides" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3" bis_skin_checked="1">
+            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
+              <div class="w-full h-20 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-100" bis_skin_checked="1">
+                <img id="media-bot-prev-0" src="images/showcase-anti-aging-model.webp" alt="صورة 1" class="w-full h-full object-cover" width="1100" height="614" decoding="async" loading="lazy">
+              </div>
+              <div class="text-[10px] font-bold text-gray-800 mb-2" bis_skin_checked="1">صورة 1</div>
+              <input type="file" id="media-bot-file-0" accept="image/*" class="hidden">
+              <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors" onclick="document.getElementById('media-bot-file-0').click()">
+                تغيير 🔄
+              </button>
+            </div>
+          
+            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
+              <div class="w-full h-20 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-100" bis_skin_checked="1">
+                <img id="media-bot-prev-1" src="images/slide-eye-model.webp" alt="صورة 2" class="w-full h-full object-cover" width="1100" height="614" decoding="async" loading="lazy">
+              </div>
+              <div class="text-[10px] font-bold text-gray-800 mb-2" bis_skin_checked="1">صورة 2</div>
+              <input type="file" id="media-bot-file-1" accept="image/*" class="hidden">
+              <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors" onclick="document.getElementById('media-bot-file-1').click()">
+                تغيير 🔄
+              </button>
+            </div>
+          
+            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
+              <div class="w-full h-20 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-100" bis_skin_checked="1">
+                <img id="media-bot-prev-2" src="images/slide-serum-model.webp" alt="صورة 3" class="w-full h-full object-cover" width="1100" height="614" decoding="async" loading="lazy">
+              </div>
+              <div class="text-[10px] font-bold text-gray-800 mb-2" bis_skin_checked="1">صورة 3</div>
+              <input type="file" id="media-bot-file-2" accept="image/*" class="hidden">
+              <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors" onclick="document.getElementById('media-bot-file-2').click()">
+                تغيير 🔄
+              </button>
+            </div>
+          
+            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
+              <div class="w-full h-20 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-100" bis_skin_checked="1">
+                <img id="media-bot-prev-3" src="images/slide-active-texture.webp" alt="صورة 4" class="w-full h-full object-cover" width="1100" height="614" decoding="async" loading="lazy">
+              </div>
+              <div class="text-[10px] font-bold text-gray-800 mb-2" bis_skin_checked="1">صورة 4</div>
+              <input type="file" id="media-bot-file-3" accept="image/*" class="hidden">
+              <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors" onclick="document.getElementById('media-bot-file-3').click()">
+                تغيير 🔄
+              </button>
+            </div>
+          
+            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
+              <div class="w-full h-20 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-100" bis_skin_checked="1">
+                <img id="media-bot-prev-4" src="images/slide-botanical-formulas.webp" alt="صورة 5" class="w-full h-full object-cover" width="1100" height="614" decoding="async" loading="lazy">
+              </div>
+              <div class="text-[10px] font-bold text-gray-800 mb-2" bis_skin_checked="1">صورة 5</div>
+              <input type="file" id="media-bot-file-4" accept="image/*" class="hidden">
+              <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors" onclick="document.getElementById('media-bot-file-4').click()">
+                تغيير 🔄
+              </button>
+            </div>
+          </div>
+          </div>
+
+          <!-- Section 4: Brand Logo -->
+          <div class="space-y-3 pt-2" bis_skin_checked="1">
+            <div class="border-b border-gray-200 pb-2" bis_skin_checked="1">
+              <h4 class="text-xs font-extrabold text-gray-900 flex items-center gap-1.5">
+                <span>🏷️</span> شعار العلامة التجارية (Brand Logo):
+              </h4>
+            </div>
+            <div class="p-3 bg-gray-50 rounded-2xl border border-gray-200 flex items-center justify-between gap-4" bis_skin_checked="1">
+              <div class="flex items-center gap-3" bis_skin_checked="1">
+                <div class="w-24 h-12 bg-white rounded-xl border border-gray-200 p-2 flex items-center justify-center" bis_skin_checked="1">
+                  <img id="admin-current-logo-preview" src="images/logo-light.webp" alt="Brand Logo" class="max-h-full max-w-full object-contain" width="480" height="160" decoding="async">
+                </div>
+                <div bis_skin_checked="1">
+                  <div class="text-xs font-bold text-gray-800" bis_skin_checked="1">شعار WADG TECH الحالي</div>
+                  <div class="text-[10px] text-gray-500" bis_skin_checked="1">يظهر في الهيدر والفوتر بجميع الصفحات</div>
+                </div>
+              </div>
+              <div bis_skin_checked="1">
+                <input id="admin-logo-upload-input" type="file" accept="image/*" class="hidden">
+                <button type="button" id="admin-logo-upload-btn" class="px-3.5 py-2 rounded-xl bg-gray-900 hover:bg-[#5A8D00] text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5">
+                  <span>تغيير الشعار 🔄</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Tab 2: Add New Product -->
+        <div id="admin-tab-add" class="admin-tab-content hidden space-y-4" bis_skin_checked="1">
+          <form id="admin-add-product-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" bis_skin_checked="1">
+              <div bis_skin_checked="1">
+                <label class="block text-xs font-bold text-gray-700 mb-1">اسم المنتج (بالعربية) *</label>
+                <input id="add-name-ar" type="text" required="" placeholder="مثال: لوشن مرطب للجسم" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00]">
+              </div>
+              <div bis_skin_checked="1">
+                <label class="block text-xs font-bold text-gray-700 mb-1">Product Name (English) *</label>
+                <input id="add-name-en" type="text" required="" placeholder="e.g. Hydrating Body Lotion" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00]">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" bis_skin_checked="1">
+              <div bis_skin_checked="1">
+                <label class="block text-xs font-bold text-gray-700 mb-1">السعر (ج.م) *</label>
+                <input id="add-price" type="number" required="" min="1" placeholder="380" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-bold">
+              </div>
+              <div bis_skin_checked="1">
+                <label class="block text-xs font-bold text-gray-700 mb-1">الحجم *</label>
+                <input id="add-volume" type="text" required="" placeholder="50 ml" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00]">
+              </div>
+              <div bis_skin_checked="1">
+                <label class="block text-xs font-bold text-gray-700 mb-1">الفئة *</label>
+                <select id="add-category" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] bg-white">
+                  <option value="serum">سيروم (Serum)</option>
+                  <option value="cream">كريم (Cream)</option>
+                  <option value="eye">عناية بالعين (Eye Care)</option>
+                  <option value="cleanser">غسول (Cleanser)</option>
+                  <option value="other">أخرى (Other)</option>
+                </select>
+              </div>
+              <div bis_skin_checked="1">
+                <label class="block text-xs font-bold text-gray-700 mb-1">رقم تسجيل EDA</label>
+                <input id="add-eda" type="text" placeholder="COSMTOL..." class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono text-[11px]">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" bis_skin_checked="1">
+              <div bis_skin_checked="1">
+                <label class="block text-xs font-bold text-gray-700 mb-1">المكونات الفعالة (مفصولة بفواصل)</label>
+                <input id="add-actives" type="text" placeholder="حمض الهيالورونيك، كولاجين، فيتامين C" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00]">
+              </div>
+              <div bis_skin_checked="1">
+                <label class="block text-xs font-bold text-gray-700 mb-1">مدة ظهور النتيجة</label>
+                <input id="add-timeline" type="text" placeholder="نتائج مرئية خلال 7-14 يوم" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00]">
+              </div>
+            </div>
+
+            <div bis_skin_checked="1">
+              <label class="block text-xs font-bold text-gray-700 mb-1">وصف موجز للمنتج</label>
+              <textarea id="add-desc" rows="2" placeholder="اكتب وصفاً جذاباً يوضح فوائد المنتج للبشرة..." class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00]"></textarea>
+            </div>
+
+            <div bis_skin_checked="1">
+              <label class="block text-xs font-bold text-gray-700 mb-1">صورة المنتج</label>
+              <div class="flex items-center gap-4" bis_skin_checked="1">
+                <input id="add-img-file" type="file" accept="image/*" class="text-xs text-gray-600 file:me-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#F1F6E6] file:text-[#477000] hover:file:bg-[#e2edce] cursor-pointer">
+                <div id="add-img-preview-box" class="w-14 h-14 rounded-xl border border-gray-200 bg-gray-50 flex items-center justify-center overflow-hidden shrink-0" bis_skin_checked="1">
+                  <span class="text-[10px] text-gray-400">معاينة</span>
+                </div>
+              </div>
+              <p class="text-[10px] text-gray-400 mt-1">يتم ضغط الصورة وتحويلها تلقائياً إلى كود Base64 مدمج داخل الملف ليبقى الموقع مستقلاً تماماً.</p>
+            </div>
+
+            <div class="pt-2" bis_skin_checked="1">
+              <button type="submit" class="w-full py-3 rounded-xl bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-extrabold transition-colors shadow-md">
+                ➕ إضافة المنتج الآن للموقع
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 3: Settings & Telegram -->
+        <div id="admin-tab-settings" class="admin-tab-content space-y-5" bis_skin_checked="1">
+          <!-- Google Apps Script (Company System Integration) -->
+          <div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 space-y-3" bis_skin_checked="1">
+            <div class="flex items-center gap-2" bis_skin_checked="1">
+              <span class="text-2xl">📊</span>
+              <div bis_skin_checked="1">
+                <h4 class="text-xs font-extrabold text-gray-900">ربط سيستم وجداول الشركة (Google Apps Script):</h4>
+                <p class="text-[11px] text-gray-600">تسجيل وتنزيل كل طلب جديد تلقائياً وبشكل فوري في شيت وجداول الشركة عند ضغط العميل على تأكيد الطلب.</p>
+              </div>
+            </div>
+            <div bis_skin_checked="1">
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">رابط تطبيق الويب (Google Script Web App URL):</label>
+              <input id="admin-gas-url" type="text" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono text-[11px] text-left">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1" bis_skin_checked="1">
+              <button id="admin-gas-test-btn" type="button" class="px-3.5 py-2 bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1.5 shadow-sm">
+                <span>📊 إرسال طلب تجريبي لاختبار الربط</span>
+              </button>
+              <button id="admin-gas-save-btn" type="button" class="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold rounded-xl transition-colors">
+                حفظ رابط جوجل سكريبت
+              </button>
+            </div>
+            <div id="admin-gas-status" class="text-[11px] font-bold hidden" bis_skin_checked="1"></div>
+          </div>
+          <!-- Telegram Order Alerts -->
+          <div class="p-4 rounded-2xl border border-sky-200 bg-sky-50/60 space-y-3" bis_skin_checked="1">
+            <div class="flex items-center gap-2" bis_skin_checked="1">
+              <span class="text-2xl">✈️</span>
+              <div bis_skin_checked="1">
+                <h4 class="text-xs font-extrabold text-gray-900">إشعارات تليجرام الفورية (Telegram Order Alerts):</h4>
+                <p class="text-[11px] text-gray-600">استلم كل أوردر برنة فورية على موبايلك في ثانية واحدة بمجرد ضغط العميل على تأكيد الطلب.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" bis_skin_checked="1">
+              <div bis_skin_checked="1">
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Telegram Bot Token:</label>
+                <input id="admin-tg-token" type="text" dir="ltr" placeholder="789123456:AAFdK7..." class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono text-[11px] text-left">
+              </div>
+              <div bis_skin_checked="1">
+                <label class="block text-[11px] font-bold text-gray-700 mb-1">Telegram Chat ID:</label>
+                <input id="admin-tg-chatid" type="text" dir="ltr" placeholder="123456789" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono text-[11px] text-left">
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1" bis_skin_checked="1">
+              <button id="admin-tg-test-btn" type="button" class="px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1.5 shadow-sm">
+                <span>📲 إرسال إشعار تجريبي لاختبار الربط</span>
+              </button>
+              <button id="admin-tg-save-btn" type="button" class="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold rounded-xl transition-colors">
+                حفظ إعدادات تليجرام
+              </button>
+            </div>
+            <div id="admin-tg-status" class="text-[11px] font-bold hidden" bis_skin_checked="1"></div>
+          </div>
+
+          <!-- Customer Service & Orders WhatsApp Settings -->
+          <div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 space-y-3" bis_skin_checked="1">
+            <div class="flex items-center gap-2" bis_skin_checked="1">
+              <span class="text-2xl">💬</span>
+              <div bis_skin_checked="1">
+                <h4 class="text-xs font-extrabold text-gray-900">رقم واتساب خدمة العملاء والطلبات (Customer Service WhatsApp):</h4>
+                <p class="text-[11px] text-gray-600">هذا هو الرقم الذي تفتح معه محادثة واتساب عند ضغط الزوار على أيقونات التواصل، وكرابط احتياطي للطلبات.</p>
+              </div>
+            </div>
+            <div bis_skin_checked="1">
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">رقم هاتف الواتساب (مثال: 01030853611 أو +201030853611 أو رقم دولي):</label>
+              <div class="flex flex-col sm:flex-row gap-2" bis_skin_checked="1">
+                <input id="admin-whatsapp-number-input" type="text" dir="ltr" placeholder="01030853611" class="flex-1 px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono text-[12px] text-left" value="01030853611">
+                <button type="button" id="admin-save-whatsapp-btn" class="px-5 py-2 bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-bold rounded-xl transition-colors shadow-sm shrink-0">
+                  حفظ رقم الواتساب
+                </button>
+                <a id="admin-test-whatsapp-link" href="https://wa.me/201030853611" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-xl transition-colors shrink-0 flex items-center justify-center gap-1.5 shadow-sm">
+                  <span>💬 تجربة المحادثة</span>
+                </a>
+              </div>
+            </div>
+            <div id="admin-whatsapp-status" class="text-[11px] font-bold text-emerald-700 hidden" bis_skin_checked="1"></div>
+          </div>
+
+          <!-- AI Skincare Advisor (Google Gemini AI) Settings -->
+          <div class="p-4 rounded-2xl border border-purple-200 bg-purple-50/70 space-y-3" bis_skin_checked="1">
+            <div class="flex items-center gap-2" bis_skin_checked="1">
+              <span class="text-2xl">🤖</span>
+              <div bis_skin_checked="1">
+                <h4 class="text-xs font-extrabold text-gray-900">إعدادات شات الذكاء الاصطناعي (Google Gemini AI Skincare Advisor):</h4>
+                <p class="text-[11px] text-gray-600">الموقع مزود بنظام خبير مدمج يعمل تلقائياً مجاناً 100% بدون أي مفاتيح! وإذا أردت تفعيل أقوى ذكاء اصطناعي تفاعلي من Google Gemini مجاناً (15 استشارة/دقيقة)، الصق مفتاح API الخاص بك هنا.</p>
+              </div>
+            </div>
+            <div bis_skin_checked="1">
+              <label class="block text-[11px] font-bold text-gray-700 mb-1">مفتاح API الخاص بـ Google Gemini (اختياري - Free Tier):</label>
+              <div class="flex flex-col sm:flex-row gap-2" bis_skin_checked="1">
+                <input id="admin-gemini-key-input" type="password" dir="ltr" placeholder="AIzaSy..." class="flex-1 px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono text-[12px] text-left">
+                <button type="button" id="admin-save-gemini-btn" class="px-5 py-2 bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-bold rounded-xl transition-colors shadow-sm shrink-0">
+                  حفظ المفتاح
+                </button>
+                <button type="button" id="admin-test-gemini-btn" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl transition-colors shrink-0 flex items-center justify-center gap-1.5 shadow-sm">
+                  <span>⚡ تجربة الاتصال</span>
+                </button>
+              </div>
+            </div>
+            <div id="admin-gemini-status" class="text-[11px] font-bold text-purple-700 hidden" bis_skin_checked="1"></div>
+          </div>
+
+
+          
+          <!-- Christmas Festive Theme Toggle Card -->
+          <div class="bg-gradient-to-r from-red-50 via-emerald-50 to-amber-50 p-5 rounded-2xl border-2 border-red-200/80 shadow-sm space-y-3" bis_skin_checked="1">
+            <div class="flex items-center justify-between flex-wrap gap-3" bis_skin_checked="1">
+              <div class="flex items-center gap-3" bis_skin_checked="1">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-red-600 to-rose-700 text-white flex items-center justify-center text-xl shadow-md" bis_skin_checked="1">
+                  🎄
+                </div>
+                <div bis_skin_checked="1">
+                  <h4 class="text-sm font-extrabold text-gray-900 flex items-center gap-2 flex-wrap">
+                    <span>🎅</span> وضع أجواء الكريسماس والاحتفالات (Christmas Festive Mode)
+                    <span id="admin-christmas-badge" class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-gray-200 text-gray-700">معطل حالياً</span>
+                    <span class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800 border border-amber-300">اختصار سريع: Alt + C</span>
+                  </h4>
+                  <p class="text-xs text-gray-600 mt-0.5 max-w-xl">
+                    عند التفعيل، يتحول الموقع فوراً إلى أجواء احتفالية ساحرة: تتساقط النجوم والثلج الناعم على الشاشة، وتظهر شجرة كريسماس متحركة تفاعلية على جانب الصفحة، مع لمسات احتفالية راقية تناسب براند WADG TECH.
+                  </p>
+                </div>
+              </div>
+              
+              <!-- Toggle Switch -->
+              <label class="relative inline-flex items-center cursor-pointer select-none">
+                <input type="checkbox" id="admin-christmas-mode-toggle" class="sr-only peer">
+                <div class="w-14 h-7 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-emerald-600 peer-checked:to-red-600 shadow-inner" bis_skin_checked="1"></div>
+                <span id="admin-christmas-toggle-text" class="ms-3 text-xs font-bold text-gray-800">تفعيل الأجواء</span>
+              </label>
+            </div>
+
+            <div class="pt-2 border-t border-red-100 flex items-center justify-between text-[11px] text-gray-500 flex-wrap gap-2" bis_skin_checked="1">
+              <div class="flex items-center gap-2 flex-wrap" bis_skin_checked="1">
+                <span>✨ المؤثرات المتضمنة:</span>
+                <span class="px-2 py-0.5 bg-white rounded-lg border border-red-200 font-semibold text-red-700">⭐ نجوم وثلج متساقط</span>
+                <span class="px-2 py-0.5 bg-white rounded-lg border border-emerald-200 font-semibold text-emerald-700">🎄 شجرة كريسماس متحركة</span>
+                <span class="px-2 py-0.5 bg-white rounded-lg border border-amber-200 font-semibold text-amber-700">🎅 قبعة سانتا</span>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap" bis_skin_checked="1">
+                <div id="admin-christmas-live-indicator" class="font-bold text-emerald-700 hidden flex items-center gap-1.5" bis_skin_checked="1">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                  <span>معروض حالياً!</span>
+                </div>
+                <button id="admin-publish-christmas-btn" type="button" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-900 text-white rounded-xl font-bold text-xs shadow-sm hover:shadow inline-flex items-center gap-1.5 transition-all">
+                  <span id="admin-publish-christmas-btn-text">🚀 نشر إيقاف وضع الكريسماس للجميع أونلاين</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Eid al-Fitr Festive Theme Toggle Card -->
+          <div class="bg-gradient-to-r from-emerald-50 via-amber-50 to-teal-50 p-5 rounded-2xl border-2 border-emerald-300/80 shadow-sm space-y-3" bis_skin_checked="1">
+            <div class="flex items-center justify-between flex-wrap gap-3" bis_skin_checked="1">
+              <div class="flex items-center gap-3" bis_skin_checked="1">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-700 to-amber-600 text-white flex items-center justify-center text-xl shadow-md" bis_skin_checked="1">
+                  🌙
+                </div>
+                <div bis_skin_checked="1">
+                  <h4 class="text-sm font-extrabold text-gray-900 flex items-center gap-2 flex-wrap">
+                    <span>✨</span> وضع أجواء عيد الفطر المبارك (Eid al-Fitr Festive Mode)
+                    <span id="admin-eid-badge" class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-gray-200 text-gray-700">معطل حالياً</span>
+                    <span class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">اختصار سريع: Alt + V</span>
+                  </h4>
+                  <p class="text-xs text-gray-600 mt-0.5 max-w-xl">
+                    عند التفعيل في أيام العيد، يكتسي الموقع برونق احتفالي إسلامي فاخر: شريط نيون مشع بعبارة "عيد فطر مبارك" بألوان ذهبية وزمردية متوهجة، هلال وفانوس العيد التفاعلي الطافي، تساقط ذرات النور والنجوم الذهبية، وهلال ذهبي مشع يزين شعار WADG TECH.
+                  </p>
+                </div>
+              </div>
+              
+              <!-- Toggle Switch -->
+              <label class="relative inline-flex items-center cursor-pointer select-none">
+                <input type="checkbox" id="admin-eid-mode-toggle" class="sr-only peer">
+                <div class="w-14 h-7 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-emerald-600 peer-checked:via-teal-600 peer-checked:to-amber-500 shadow-inner" bis_skin_checked="1"></div>
+                <span id="admin-eid-toggle-text" class="ms-3 text-xs font-bold text-gray-800">تفعيل الأجواء</span>
+              </label>
+            </div>
+
+            <div class="pt-2 border-t border-emerald-100 flex items-center justify-between text-[11px] text-gray-500 flex-wrap gap-2" bis_skin_checked="1">
+              <div class="flex items-center gap-2 flex-wrap" bis_skin_checked="1">
+                <span>✨ المؤثرات المتضمنة:</span>
+                <span class="px-2 py-0.5 bg-white rounded-lg border border-amber-200 font-semibold text-amber-700">⚡ نيون مشع</span>
+                <span class="px-2 py-0.5 bg-white rounded-lg border border-emerald-200 font-semibold text-emerald-700">🌙 هلال وفانوس تفاعلي</span>
+                <span class="px-2 py-0.5 bg-white rounded-lg border border-teal-200 font-semibold text-teal-700">✨ نجوم ذهبية</span>
+                <span class="px-2 py-0.5 bg-white rounded-lg border border-amber-300 font-semibold text-amber-800">👑 هلال على اللوجو</span>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap" bis_skin_checked="1">
+                <div id="admin-eid-live-indicator" class="font-bold text-emerald-700 hidden flex items-center gap-1.5" bis_skin_checked="1">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                  <span>معروض حالياً!</span>
+                </div>
+                <button id="admin-publish-eid-btn" type="button" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-900 text-white rounded-xl font-bold text-xs shadow-sm hover:shadow inline-flex items-center gap-1.5 transition-all">
+                  <span id="admin-publish-eid-btn-text">🚀 نشر إيقاف وضع العيد للجميع أونلاين</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Eid al-Adha Festive Theme Toggle Card (وضع عيد الأضحى المبارك) -->
+          <div class="bg-gradient-to-r from-amber-50 via-emerald-50 to-teal-50 p-5 rounded-2xl border-2 border-amber-300/80 shadow-sm space-y-3" bis_skin_checked="1">
+            <div class="flex items-center justify-between flex-wrap gap-3" bis_skin_checked="1">
+              <div class="flex items-center gap-3" bis_skin_checked="1">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500 via-emerald-600 to-teal-700 text-white flex items-center justify-center text-xl shadow-md" bis_skin_checked="1">
+                  🐑
+                </div>
+                <div bis_skin_checked="1">
+                  <h4 class="text-sm font-extrabold text-gray-900 flex items-center gap-2 flex-wrap">
+                    <span>✨</span> وضع أجواء عيد الأضحى المبارك (Eid al-Adha Festive Mode)
+                    <span id="admin-eid-adha-badge" class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-gray-200 text-gray-700">معطل حالياً</span>
+                    <span class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800 border border-amber-300">اختصار سريع: Alt + B</span>
+                  </h4>
+                  <p class="text-xs text-gray-600 mt-0.5 max-w-xl">
+                    عند التفعيل في أيام عيد الأضحى، يكتسي الموقع بأجواء العيد المباركة: شريط نيون متوهج بحجم كبير بعبارة "عيد أضحى مبارك"، خروف العيد التفاعلي الطافي، تساقط ذرات النور والبريق الذهبي، وشارة الخروف الاحتفالية على شعار WADG TECH.
+                  </p>
+                </div>
+              </div>
+              
+              <!-- Toggle Switch -->
+              <label class="relative inline-flex items-center cursor-pointer select-none">
+                <input type="checkbox" id="admin-eid-adha-mode-toggle" class="sr-only peer">
+                <div class="w-14 h-7 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-amber-500 peer-checked:via-emerald-600 peer-checked:to-teal-600 shadow-inner" bis_skin_checked="1"></div>
+                <span id="admin-eid-adha-toggle-text" class="ms-3 text-xs font-bold text-gray-800">تفعيل الأجواء</span>
+              </label>
+            </div>
+
+            <div class="pt-2 border-t border-amber-100 flex items-center justify-between text-[11px] text-gray-500 flex-wrap gap-2" bis_skin_checked="1">
+              <div class="flex items-center gap-2 flex-wrap" bis_skin_checked="1">
+                <span>✨ المؤثرات المتضمنة:</span>
+                <span class="px-2 py-0.5 bg-white rounded-lg border border-amber-200 font-semibold text-amber-700">⚡ نيون مشع بحجم كبير</span>
+                <span class="px-2 py-0.5 bg-white rounded-lg border border-emerald-200 font-semibold text-emerald-700">🐑 خروف العيد التفاعلي</span>
+                <span class="px-2 py-0.5 bg-white rounded-lg border border-teal-200 font-semibold text-teal-700">✨ أضواء ونجوم احتفالية</span>
+              </div>
+              <div class="flex items-center gap-2" bis_skin_checked="1">
+                <div id="admin-eid-adha-live-indicator" class="items-center gap-1.5 text-amber-700 font-bold hidden" bis_skin_checked="1">
+                  <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+                  <span>معروض على الموقع الآن 🐑</span>
+                </div>
+                <button id="admin-publish-eid-adha-btn" type="button" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-900 text-white rounded-xl font-bold text-xs shadow-sm hover:shadow inline-flex items-center gap-1.5 transition-all">
+                  <span id="admin-publish-eid-adha-btn-text">🚀 نشر إيقاف وضع عيد الأضحى للجميع أونلاين</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- GitHub Cloud Auto-Sync Feature -->
+          <div class="bg-gradient-to-br from-purple-50 via-indigo-50 to-purple-100 p-5 rounded-2xl border border-purple-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm" bis_skin_checked="1">
+            <div class="space-y-3 flex-1" bis_skin_checked="1">
+              <div bis_skin_checked="1">
+                <h4 class="text-sm font-extrabold text-purple-950 flex items-center gap-2">
+                  <span>☁️</span> النشر والمزامنة الفورية مع GitHub لجميع الزوار
+                </h4>
+                <p class="text-xs text-purple-800 mt-1 max-w-lg leading-relaxed">
+                  تقوم هذه الميزة بنشر جميع تعديلاتك (الأسعار، صور المنتجات، الإعدادات) تلقائياً ومباشرة إلى مستودع GitHub السحابي، لتقوم خوادم GitHub بتحديث الموقع أونلاين لجميع الزوار في جميع أنحاء العالم فوراً خلال 30 ثانية دون الحاجة لأي برامج!
+                </p>
+              </div>
+              <div class="bg-white/90 p-3.5 rounded-xl border border-purple-200 space-y-2 max-w-md shadow-sm" bis_skin_checked="1">
+                <div class="flex items-center justify-between" bis_skin_checked="1">
+                  <label class="block text-[11px] font-bold text-purple-900">رمز GitHub Personal Access Token الخاص بك:</label>
+                  <span id="admin-github-token-status" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300">مربوط ومحفوظ ✅</span>
+                </div>
+                <div class="flex items-center gap-2" bis_skin_checked="1">
+                  <input id="admin-github-token-input" type="password" dir="ltr" placeholder="ghp_... أو gho_..." class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-purple-200 bg-white focus:outline-none focus:border-purple-600 font-mono text-[12px]">
+                  <button type="button" id="admin-save-github-token-btn" class="px-3 py-1.5 bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold rounded-lg transition-colors shrink-0 shadow-sm">
+                    حفظ الرمز
+                  </button>
+                  <button type="button" id="admin-test-github-token-btn" class="px-2.5 py-1.5 bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300 text-xs font-bold rounded-lg transition-colors shrink-0 shadow-sm">
+                    🔍 اختبار
+                  </button>
+                </div>
+                <div class="pt-1" bis_skin_checked="1">
+                  <a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=WADG_Tech_Admin_Sync" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-purple-700 hover:text-purple-900 underline hover:no-underline bg-purple-100/70 hover:bg-purple-200/80 px-2.5 py-1.5 rounded-lg transition-colors w-full justify-center">
+                    <span>🔑 اضغط هنا لفتح صفحة إنشاء الرمز في GitHub مباشرة</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </a>
+                </div>
+                <p class="text-[10px] text-purple-600 leading-normal">
+                  يُحفظ الرمز بأمان وسرية على هذا المتصفح فقط لنشر التعديلات وأوضاع العيد/الكريسماس فوراً لجميع الزوار.
+                </p>
+              </div>
+            </div>
+            <button id="admin-sync-github-tab3-btn" type="button" class="shrink-0 px-5 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-extrabold transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+              <span>🚀 نشر التحديثات إلى GitHub الآن</span>
+            </button>
+          </div>
+
+          <!-- Export HTML Feature -->
+          <div class="bg-gradient-to-br from-[#F1F6E6] to-[#E5ECD6] p-5 rounded-2xl border border-[#D2E2B3] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4" bis_skin_checked="1">
+            <div bis_skin_checked="1">
+              <h4 class="text-sm font-extrabold text-[#3A5C00] flex items-center gap-1.5">
+                <span>📥</span> تحميل نسخة HTML محدثة بجميع التعديلات
+              </h4>
+              <p class="text-xs text-gray-600 mt-1 max-w-lg">
+                تقوم هذه الميزة بدمج جميع الأسعار والمنتجات المعدلة داخل كود الصفحة نفسه مباشرة، وتحميل ملف HTML مستقل تماماً وجاهز للرفع على أي استضافة دون فقدان أي بيانات!
+              </p>
+            </div>
+            <button id="admin-export-html-btn" type="button" class="shrink-0 px-5 py-2.5 rounded-xl bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-extrabold transition-all shadow-md inline-flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+              تحميل الملف الآن (.html)
+            </button>
+          </div>
+
+          <!-- Admin Secret Info -->
+          <div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 space-y-1.5" bis_skin_checked="1">
+            <h4 class="text-xs font-extrabold text-emerald-950 flex items-center gap-1.5">🔒 حماية رمز الدخول عبر خادم Cloudflare (Secret)</h4>
+            <p class="text-[11px] text-emerald-800 leading-relaxed">يتم التحقق من الرمز السري على الخادم فقط باستخدام متغير البيئة المشفر <code class="font-mono font-bold">ADMIN_CODE</code> مع حظر تلقائي لمدة 15 دقيقة بعد 5 محاولات خاطئة. لتغيير الرمز، عدّل <code class="font-mono font-bold">ADMIN_CODE</code> من إعدادات Cloudflare Workers.</p>
+          </div>
+
+          <!-- Factory Reset & Logout -->
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100" bis_skin_checked="1">
+            <button id="admin-reset-defaults-btn" type="button" class="text-xs font-bold text-red-600 hover:text-red-700 transition-colors">
+              ⚠️ استعادة المنتجات والأسعار الأصلية (Factory Reset)
+            </button>
+            <button id="admin-logout-btn" type="button" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-bold rounded-xl transition-colors">
+              تسجيل الخروج من الإدارة
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>

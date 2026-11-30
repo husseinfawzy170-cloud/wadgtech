@@ -14,5 +14,8 @@
 كومباني/
 .vscode/
 .idea/
+.cloudflare/
+.dev.vars*
+.env*
 Thumbs.db
 Desktop.ini

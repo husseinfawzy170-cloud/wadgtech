@@ -2654,1148 +2654,7 @@
   </div>
 
   <!-- Admin Dashboard Modal -->
-  <div id="admin-modal" class="fixed inset-0 z-[99999] hidden items-center justify-center p-3 sm:p-4 bg-gray-900/70 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-hidden shadow-2xl border border-gray-200 flex flex-col" bis_skin_checked="1">
-      <!-- Modal Header -->
-      <div class="px-6 py-4 bg-gradient-to-r from-gray-900 to-gray-800 text-white flex items-center justify-between shrink-0" bis_skin_checked="1">
-        <div class="flex items-center gap-3" bis_skin_checked="1">
-          <div class="w-8 h-8 rounded-lg bg-[#5A8D00] flex items-center justify-center text-white" bis_skin_checked="1">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-          </div>
-          <div bis_skin_checked="1">
-            <div class="flex items-center gap-2" bis_skin_checked="1">
-              <h3 class="text-base font-extrabold leading-none">لوحة تحكم المسؤول (WADG Admin)</h3>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#5A8D00]/30 text-lime-300 border border-[#5A8D00]/50">v2.9</span>
-            </div>
-            <span class="text-[11px] text-gray-300 font-medium">التحكم في أسعار المنتجات، إشعارات تليجرام، وتصدير الصفحة</span>
-          </div>
-        </div>
-        <div class="flex items-center gap-2" bis_skin_checked="1">
-          <button id="admin-force-refresh-btn" type="button" onclick="window.location.href = window.location.pathname + '?v=' + Date.now() + '&amp;admin=1'" title="تحميل أحدث نسخة من السيرفر بدون كاش" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-lime-300 text-[11px] font-bold transition-colors hidden sm:inline-flex items-center gap-1">
-            <span>🔄 تحديث الكاش</span>
-          </button>
-          <button id="admin-close-btn" type="button" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Tabs Navigation -->
-      <div class="px-6 border-b border-gray-200 bg-gray-50 flex items-center gap-2 overflow-x-auto shrink-0" bis_skin_checked="1">
-        <button type="button" data-admin-tab="prices" class="admin-tab-btn active px-4 py-3 border-b-2 text-xs font-bold transition-all whitespace-nowrap border-transparent text-gray-500">
-          📦 تعديل الأسعار
-        </button>
-        <button type="button" data-admin-tab="media" class="admin-tab-btn px-4 py-3 border-b-2 border-transparent text-gray-500 hover:text-gray-900 text-xs font-bold transition-all whitespace-nowrap">
-          🖼️ إدارة جميع صور الموقع
-        </button>
-        <button type="button" data-admin-tab="add" class="admin-tab-btn px-4 py-3 border-b-2 border-transparent text-gray-500 hover:text-gray-900 text-xs font-bold transition-all whitespace-nowrap">
-          ✨ إضافة منتج جديد
-        </button>
-        <button type="button" data-admin-tab="settings" class="admin-tab-btn px-4 py-3 border-b-2 hover:text-gray-900 text-xs font-bold transition-all whitespace-nowrap border-[#5A8D00] text-[#5A8D00]">
-          ⚙️ إعدادات وتصدير HTML
-        </button>
-      </div>
-
-      <!-- Live GitHub Sync Status Banner (Always Visible Across All Admin Tabs) -->
-      <div id="admin-sync-status-bar" class="hidden px-4 sm:px-6 py-2.5 text-xs font-bold flex items-center justify-between gap-2 border-b shrink-0">
-        <span id="admin-sync-status-text" class="leading-relaxed">⏳ 1/4 جاري جلب النسخة النظيفة من السحابة وتطبيق تعديلاتك...</span>
-        <button id="admin-sync-status-close" type="button" class="px-2 py-0.5 rounded-lg hover:bg-black/10 text-xs shrink-0" aria-label="إغلاق التنبيه">✕</button>
-      </div>
-
-      <!-- Tabs Content Container -->
-      <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4" bis_skin_checked="1">
-        <!-- Tab 1: Prices & Existing Products -->
-        <div id="admin-tab-prices" class="admin-tab-content space-y-4 hidden" bis_skin_checked="1">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-100" bis_skin_checked="1">
-            <span class="text-xs font-bold text-gray-700">المنتجات المعروضة بالموقع (<span id="admin-product-count">6</span>):</span>
-            <div class="flex items-center gap-2" bis_skin_checked="1">
-              <button id="admin-save-all-prices-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5 shadow-sm">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-                حفظ التغييرات
-              </button>
-              <button id="admin-sync-github-tab1-btn" type="button" class="px-3.5 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold transition-all shadow-md inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
-                ☁️ نشر وتحديث على GitHub الآن
-              </button>
-            </div>
-          </div>
-          <div id="admin-products-list" class="space-y-3" bis_skin_checked="1">
-        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-admin-prod-id="serum" bis_skin_checked="1">
-          <div class="flex items-center gap-3" bis_skin_checked="1">
-            <img src="images/product-serum.webp" alt="سيروم الوجه المضاد للشيخوخة والإشراقة" class="w-12 h-12 object-contain bg-white rounded-xl border border-gray-200 p-1 shrink-0" width="582" height="720" decoding="async" loading="lazy">
-            <div bis_skin_checked="1">
-              <div class="flex items-center gap-2" bis_skin_checked="1">
-                <span class="text-xs font-extrabold text-gray-900">سيروم الوجه المضاد للشيخوخة والإشراقة</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 font-bold">serum</span>
-              </div>
-              <div class="text-[11px] text-gray-500 font-medium" bis_skin_checked="1">Anti-Aging &amp; Skin Luminosity Facial Serum</div>
-              <div class="text-[10px] text-gray-400 font-mono" dir="ltr" bis_skin_checked="1">COSMTOL25115821</div>
-            </div>
-          </div>
-          
-          <div class="flex items-center gap-2 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200" bis_skin_checked="1">
-            <div class="flex items-center gap-1.5" bis_skin_checked="1">
-              <label class="text-[11px] font-bold text-gray-600">السعر:</label>
-              <input type="number" min="1" value="530" class="admin-prod-price w-20 px-2 py-1.5 text-xs font-bold rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
-              <span class="text-xs font-bold text-gray-500">ج.م</span>
-            </div>
-            <div class="flex items-center gap-1.5" bis_skin_checked="1">
-              <label class="text-[11px] font-bold text-gray-600">الحجم:</label>
-              <input type="text" value="30 gm" class="admin-prod-volume w-16 px-2 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
-            </div>
-            <button type="button" class="admin-prod-delete-btn p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors" title="حذف المنتج">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-            </button>
-          </div>
-        </div>
-      
-        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-admin-prod-id="eye" bis_skin_checked="1">
-          <div class="flex items-center gap-3" bis_skin_checked="1">
-            <img src="images/product-eye.webp" alt="كريم جل لعلاج المنطقة حول العين" class="w-12 h-12 object-contain bg-white rounded-xl border border-gray-200 p-1 shrink-0" width="600" height="600" decoding="async" loading="lazy">
-            <div bis_skin_checked="1">
-              <div class="flex items-center gap-2" bis_skin_checked="1">
-                <span class="text-xs font-extrabold text-gray-900">كريم جل لعلاج المنطقة حول العين</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 font-bold">eye</span>
-              </div>
-              <div class="text-[11px] text-gray-500 font-medium" bis_skin_checked="1">Anti-Aging &amp; Skin Luminosity Eye Treatment Gel Cream</div>
-              <div class="text-[10px] text-gray-400 font-mono" dir="ltr" bis_skin_checked="1">COSMTOL25115449</div>
-            </div>
-          </div>
-          
-          <div class="flex items-center gap-2 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200" bis_skin_checked="1">
-            <div class="flex items-center gap-1.5" bis_skin_checked="1">
-              <label class="text-[11px] font-bold text-gray-600">السعر:</label>
-              <input type="number" min="1" value="240" class="admin-prod-price w-20 px-2 py-1.5 text-xs font-bold rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
-              <span class="text-xs font-bold text-gray-500">ج.م</span>
-            </div>
-            <div class="flex items-center gap-1.5" bis_skin_checked="1">
-              <label class="text-[11px] font-bold text-gray-600">الحجم:</label>
-              <input type="text" value="10 gm" class="admin-prod-volume w-16 px-2 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
-            </div>
-            <button type="button" class="admin-prod-delete-btn p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors" title="حذف المنتج">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-            </button>
-          </div>
-        </div>
-      
-        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-admin-prod-id="day" bis_skin_checked="1">
-          <div class="flex items-center gap-3" bis_skin_checked="1">
-            <img src="images/product-day-cream.webp" alt="كريم النهار للحماية من الشمس SPF 50+" class="w-12 h-12 object-contain bg-white rounded-xl border border-gray-200 p-1 shrink-0" width="600" height="600" decoding="async" loading="lazy">
-            <div bis_skin_checked="1">
-              <div class="flex items-center gap-2" bis_skin_checked="1">
-                <span class="text-xs font-extrabold text-gray-900">كريم النهار للحماية من الشمس SPF 50+</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 font-bold">cream</span>
-              </div>
-              <div class="text-[11px] text-gray-500 font-medium" bis_skin_checked="1">Anti-Aging &amp; Skin Luminosity Day Cream SPF 50+</div>
-              
-            </div>
-          </div>
-          
-          <div class="flex items-center gap-2 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200" bis_skin_checked="1">
-            <div class="flex items-center gap-1.5" bis_skin_checked="1">
-              <label class="text-[11px] font-bold text-gray-600">السعر:</label>
-              <input type="number" min="1" value="480" class="admin-prod-price w-20 px-2 py-1.5 text-xs font-bold rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
-              <span class="text-xs font-bold text-gray-500">ج.م</span>
-            </div>
-            <div class="flex items-center gap-1.5" bis_skin_checked="1">
-              <label class="text-[11px] font-bold text-gray-600">الحجم:</label>
-              <input type="text" value="50 gm" class="admin-prod-volume w-16 px-2 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
-            </div>
-            <button type="button" class="admin-prod-delete-btn p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors" title="حذف المنتج">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-            </button>
-          </div>
-        </div>
-      
-        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-admin-prod-id="night" bis_skin_checked="1">
-          <div class="flex items-center gap-3" bis_skin_checked="1">
-            <img src="images/product-night-cream.webp" alt="كريم الليل لإصلاح البشرة والإشراقة" class="w-12 h-12 object-contain bg-white rounded-xl border border-gray-200 p-1 shrink-0" width="600" height="600" decoding="async" loading="lazy">
-            <div bis_skin_checked="1">
-              <div class="flex items-center gap-2" bis_skin_checked="1">
-                <span class="text-xs font-extrabold text-gray-900">كريم الليل لإصلاح البشرة والإشراقة</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 font-bold">cream</span>
-              </div>
-              <div class="text-[11px] text-gray-500 font-medium" bis_skin_checked="1">Anti-Aging &amp; Skin Luminosity Night Cream</div>
-              <div class="text-[10px] text-gray-400 font-mono" dir="ltr" bis_skin_checked="1">COSMTOL25114961</div>
-            </div>
-          </div>
-          
-          <div class="flex items-center gap-2 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200" bis_skin_checked="1">
-            <div class="flex items-center gap-1.5" bis_skin_checked="1">
-              <label class="text-[11px] font-bold text-gray-600">السعر:</label>
-              <input type="number" min="1" value="490" class="admin-prod-price w-20 px-2 py-1.5 text-xs font-bold rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
-              <span class="text-xs font-bold text-gray-500">ج.م</span>
-            </div>
-            <div class="flex items-center gap-1.5" bis_skin_checked="1">
-              <label class="text-[11px] font-bold text-gray-600">الحجم:</label>
-              <input type="text" value="50 gm" class="admin-prod-volume w-16 px-2 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
-            </div>
-            <button type="button" class="admin-prod-delete-btn p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors" title="حذف المنتج">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-            </button>
-          </div>
-        </div>
-      
-        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-admin-prod-id="bundle_day_night" bis_skin_checked="1">
-          <div class="flex items-center gap-3" bis_skin_checked="1">
-            <img src="images/product-bundle-day-night.webp" alt="مجموعة كريم النهار SPF 50+ وكريم الليل (2 في 1)" class="w-12 h-12 object-contain bg-white rounded-xl border border-gray-200 p-1 shrink-0" width="600" height="600" decoding="async" loading="lazy">
-            <div bis_skin_checked="1">
-              <div class="flex items-center gap-2" bis_skin_checked="1">
-                <span class="text-xs font-extrabold text-gray-900">مجموعة كريم النهار SPF 50+ وكريم الليل (2 في 1)</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 font-bold">bundle</span>
-              </div>
-              <div class="text-[11px] text-gray-500 font-medium" bis_skin_checked="1">Complete Day &amp; Night Cream Duo (2-in-1)</div>
-              <div class="text-[10px] text-gray-400 font-mono" dir="ltr" bis_skin_checked="1">COSMTOL25114961</div>
-            </div>
-          </div>
-          
-          <div class="flex items-center gap-2 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200" bis_skin_checked="1">
-            <div class="flex items-center gap-1.5" bis_skin_checked="1">
-              <label class="text-[11px] font-bold text-gray-600">السعر:</label>
-              <input type="number" min="1" value="970" class="admin-prod-price w-20 px-2 py-1.5 text-xs font-bold rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
-              <span class="text-xs font-bold text-gray-500">ج.م</span>
-            </div>
-            <div class="flex items-center gap-1.5" bis_skin_checked="1">
-              <label class="text-[11px] font-bold text-gray-600">الحجم:</label>
-              <input type="text" value="50 gm + 50 gm" class="admin-prod-volume w-16 px-2 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
-            </div>
-            <button type="button" class="admin-prod-delete-btn p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors" title="حذف المنتج">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-            </button>
-          </div>
-        </div>
-      
-        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-admin-prod-id="bundle_serum_eye" bis_skin_checked="1">
-          <div class="flex items-center gap-3" bis_skin_checked="1">
-            <img src="images/product-bundle-serum-eye.webp" alt="مجموعة سيروم الوجه وجل كريم محيط العين (2 في 1)" class="w-12 h-12 object-contain bg-white rounded-xl border border-gray-200 p-1 shrink-0" width="600" height="600" decoding="async" loading="lazy">
-            <div bis_skin_checked="1">
-              <div class="flex items-center gap-2" bis_skin_checked="1">
-                <span class="text-xs font-extrabold text-gray-900">مجموعة سيروم الوجه وجل كريم محيط العين (2 في 1)</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 font-bold">bundle</span>
-              </div>
-              <div class="text-[11px] text-gray-500 font-medium" bis_skin_checked="1">Facial Serum &amp; Eye Treatment Gel Cream Duo (2-in-1)</div>
-              <div class="text-[10px] text-gray-400 font-mono" dir="ltr" bis_skin_checked="1">COSMTOL25115821</div>
-            </div>
-          </div>
-          
-          <div class="flex items-center gap-2 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200" bis_skin_checked="1">
-            <div class="flex items-center gap-1.5" bis_skin_checked="1">
-              <label class="text-[11px] font-bold text-gray-600">السعر:</label>
-              <input type="number" min="1" value="770" class="admin-prod-price w-20 px-2 py-1.5 text-xs font-bold rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
-              <span class="text-xs font-bold text-gray-500">ج.م</span>
-            </div>
-            <div class="flex items-center gap-1.5" bis_skin_checked="1">
-              <label class="text-[11px] font-bold text-gray-600">الحجم:</label>
-              <input type="text" value="30 gm + 10 gm" class="admin-prod-volume w-16 px-2 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
-            </div>
-            <button type="button" class="admin-prod-delete-btn p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors" title="حذف المنتج">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-            </button>
-          </div>
-        </div>
-      
-        <div class="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-admin-prod-id="bundle_complete" bis_skin_checked="1">
-          <div class="flex items-center gap-3" bis_skin_checked="1">
-            <img src="images/product-bundle-complete.webp" alt="المجموعة الكاملة للعناية المتكاملة بالبشرة (4 منتجات)" class="w-12 h-12 object-contain bg-white rounded-xl border border-gray-200 p-1 shrink-0" width="800" height="666" decoding="async" loading="lazy">
-            <div bis_skin_checked="1">
-              <div class="flex items-center gap-2" bis_skin_checked="1">
-                <span class="text-xs font-extrabold text-gray-900">المجموعة الكاملة للعناية المتكاملة بالبشرة (4 منتجات)</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 font-bold">bundle</span>
-              </div>
-              <div class="text-[11px] text-gray-500 font-medium" bis_skin_checked="1">Complete Anti-Aging &amp; Skin Luminosity Collection (4 Products)</div>
-              <div class="text-[10px] text-gray-400 font-mono" dir="ltr" bis_skin_checked="1">COSMTOL25115821</div>
-            </div>
-          </div>
-          
-          <div class="flex items-center gap-2 w-full sm:w-auto justify-end pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200" bis_skin_checked="1">
-            <div class="flex items-center gap-1.5" bis_skin_checked="1">
-              <label class="text-[11px] font-bold text-gray-600">السعر:</label>
-              <input type="number" min="1" value="1740" class="admin-prod-price w-20 px-2 py-1.5 text-xs font-bold rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
-              <span class="text-xs font-bold text-gray-500">ج.م</span>
-            </div>
-            <div class="flex items-center gap-1.5" bis_skin_checked="1">
-              <label class="text-[11px] font-bold text-gray-600">الحجم:</label>
-              <input type="text" value="30 + 10 + 50 + 50 gm" class="admin-prod-volume w-16 px-2 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:border-[#5A8D00] text-center">
-            </div>
-            <button type="button" class="admin-prod-delete-btn p-1.5 rounded-lg text-red-500 hover:bg-red-50 transition-colors" title="حذف المنتج">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-        </div>
-
-        
-        <!-- Tab 2: Media & Image Manager -->
-        <div id="admin-tab-media" class="admin-tab-content hidden space-y-6" bis_skin_checked="1">
-          <div class="bg-gradient-to-r from-emerald-50 to-teal-50 p-4 rounded-2xl border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" bis_skin_checked="1">
-            <div bis_skin_checked="1">
-              <h4 class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5">
-                <span>📸</span> لوحة التحكم في جميع صور الموقع
-              </h4>
-              <p class="text-[11px] text-emerald-700 mt-0.5">
-                يمكنك من هنا استبدال أي صورة في الموقع (المنتجات، البانر، السلايدر، اللوجو) بنقرة واحدة من جهازك، ويتم ضغط الصورة وحفظها تلقائياً.
-              </p>
-            </div>
-            <button id="admin-media-reset-btn" type="button" class="shrink-0 px-3 py-1.5 bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 text-xs font-bold rounded-xl transition-colors">
-              استعادة الصور الأصلية
-            </button>
-          </div>
-
-          <!-- Section 1: Product Images -->
-          <div class="space-y-3" bis_skin_checked="1">
-            <div class="flex items-center justify-between border-b border-gray-200 pb-2" bis_skin_checked="1">
-              <h4 class="text-xs font-extrabold text-gray-900 flex items-center gap-1.5">
-                <span>🧴</span> صور المنتجات الحالية:
-              </h4>
-              <span class="text-[10px] text-gray-500">اضغط على "تغيير الصورة" لاختيار صورة من جهازك</span>
-            </div>
-            <div id="admin-media-products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3" bis_skin_checked="1">
-          <div class="p-3 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm hover:border-[#5A8D00] transition-colors" bis_skin_checked="1">
-            <div class="w-full h-28 bg-[#F4F5F6] rounded-xl flex items-center justify-center p-2 mb-2 overflow-hidden border border-gray-100" bis_skin_checked="1">
-              <img id="media-prod-preview-serum" src="images/product-serum.webp" alt="سيروم الوجه المضاد للشيخوخة والإشراقة" class="h-full w-auto object-contain" width="582" height="720" decoding="async" loading="lazy">
-            </div>
-            <div class="text-xs font-bold text-gray-900 line-clamp-1 mb-1" bis_skin_checked="1">سيروم الوجه المضاد للشيخوخة والإشراقة</div>
-            <div class="text-[10px] text-gray-500 mb-2 font-mono" bis_skin_checked="1">30 gm • 530 ج.م</div>
-            
-            <input type="file" id="media-prod-file-serum" accept="image/*" class="hidden">
-            <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1" onclick="document.getElementById('media-prod-file-serum').click()">
-              <span>تغيير الصورة 📷</span>
-            </button>
-          </div>
-        
-          <div class="p-3 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm hover:border-[#5A8D00] transition-colors" bis_skin_checked="1">
-            <div class="w-full h-28 bg-[#F4F5F6] rounded-xl flex items-center justify-center p-2 mb-2 overflow-hidden border border-gray-100" bis_skin_checked="1">
-              <img id="media-prod-preview-eye" src="images/product-eye.webp" alt="كريم جل لعلاج المنطقة حول العين" class="h-full w-auto object-contain" width="600" height="600" decoding="async" loading="lazy">
-            </div>
-            <div class="text-xs font-bold text-gray-900 line-clamp-1 mb-1" bis_skin_checked="1">كريم جل لعلاج المنطقة حول العين</div>
-            <div class="text-[10px] text-gray-500 mb-2 font-mono" bis_skin_checked="1">10 gm • 240 ج.م</div>
-            
-            <input type="file" id="media-prod-file-eye" accept="image/*" class="hidden">
-            <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1" onclick="document.getElementById('media-prod-file-eye').click()">
-              <span>تغيير الصورة 📷</span>
-            </button>
-          </div>
-        
-          <div class="p-3 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm hover:border-[#5A8D00] transition-colors" bis_skin_checked="1">
-            <div class="w-full h-28 bg-[#F4F5F6] rounded-xl flex items-center justify-center p-2 mb-2 overflow-hidden border border-gray-100" bis_skin_checked="1">
-              <img id="media-prod-preview-day" src="images/product-day-cream.webp" alt="كريم النهار للحماية من الشمس SPF 50+" class="h-full w-auto object-contain" width="600" height="600" decoding="async" loading="lazy">
-            </div>
-            <div class="text-xs font-bold text-gray-900 line-clamp-1 mb-1" bis_skin_checked="1">كريم النهار للحماية من الشمس SPF 50+</div>
-            <div class="text-[10px] text-gray-500 mb-2 font-mono" bis_skin_checked="1">50 gm • 480 ج.م</div>
-            
-            <input type="file" id="media-prod-file-day" accept="image/*" class="hidden">
-            <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1" onclick="document.getElementById('media-prod-file-day').click()">
-              <span>تغيير الصورة 📷</span>
-            </button>
-          </div>
-        
-          <div class="p-3 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm hover:border-[#5A8D00] transition-colors" bis_skin_checked="1">
-            <div class="w-full h-28 bg-[#F4F5F6] rounded-xl flex items-center justify-center p-2 mb-2 overflow-hidden border border-gray-100" bis_skin_checked="1">
-              <img id="media-prod-preview-night" src="images/product-night-cream.webp" alt="كريم الليل لإصلاح البشرة والإشراقة" class="h-full w-auto object-contain" width="600" height="600" decoding="async" loading="lazy">
-            </div>
-            <div class="text-xs font-bold text-gray-900 line-clamp-1 mb-1" bis_skin_checked="1">كريم الليل لإصلاح البشرة والإشراقة</div>
-            <div class="text-[10px] text-gray-500 mb-2 font-mono" bis_skin_checked="1">50 gm • 490 ج.م</div>
-            
-            <input type="file" id="media-prod-file-night" accept="image/*" class="hidden">
-            <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1" onclick="document.getElementById('media-prod-file-night').click()">
-              <span>تغيير الصورة 📷</span>
-            </button>
-          </div>
-        
-          <div class="p-3 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm hover:border-[#5A8D00] transition-colors" bis_skin_checked="1">
-            <div class="w-full h-28 bg-[#F4F5F6] rounded-xl flex items-center justify-center p-2 mb-2 overflow-hidden border border-gray-100" bis_skin_checked="1">
-              <img id="media-prod-preview-bundle_day_night" src="images/product-bundle-day-night.webp" alt="مجموعة كريم النهار SPF 50+ وكريم الليل (2 في 1)" class="h-full w-auto object-contain" width="600" height="600" decoding="async" loading="lazy">
-            </div>
-            <div class="text-xs font-bold text-gray-900 line-clamp-1 mb-1" bis_skin_checked="1">مجموعة كريم النهار SPF 50+ وكريم الليل (2 في 1)</div>
-            <div class="text-[10px] text-gray-500 mb-2 font-mono" bis_skin_checked="1">50 gm + 50 gm • 970 ج.م</div>
-            
-            <input type="file" id="media-prod-file-bundle_day_night" accept="image/*" class="hidden">
-            <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1" onclick="document.getElementById('media-prod-file-bundle_day_night').click()">
-              <span>تغيير الصورة 📷</span>
-            </button>
-          </div>
-        
-          <div class="p-3 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm hover:border-[#5A8D00] transition-colors" bis_skin_checked="1">
-            <div class="w-full h-28 bg-[#F4F5F6] rounded-xl flex items-center justify-center p-2 mb-2 overflow-hidden border border-gray-100" bis_skin_checked="1">
-              <img id="media-prod-preview-bundle_serum_eye" src="images/product-bundle-serum-eye.webp" alt="مجموعة سيروم الوجه وجل كريم محيط العين (2 في 1)" class="h-full w-auto object-contain" width="600" height="600" decoding="async" loading="lazy">
-            </div>
-            <div class="text-xs font-bold text-gray-900 line-clamp-1 mb-1" bis_skin_checked="1">مجموعة سيروم الوجه وجل كريم محيط العين (2 في 1)</div>
-            <div class="text-[10px] text-gray-500 mb-2 font-mono" bis_skin_checked="1">30 gm + 10 gm • 770 ج.م</div>
-            
-            <input type="file" id="media-prod-file-bundle_serum_eye" accept="image/*" class="hidden">
-            <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1" onclick="document.getElementById('media-prod-file-bundle_serum_eye').click()">
-              <span>تغيير الصورة 📷</span>
-            </button>
-          </div>
-        
-          <div class="p-3 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm hover:border-[#5A8D00] transition-colors" bis_skin_checked="1">
-            <div class="w-full h-28 bg-[#F4F5F6] rounded-xl flex items-center justify-center p-2 mb-2 overflow-hidden border border-gray-100" bis_skin_checked="1">
-              <img id="media-prod-preview-bundle_complete" src="images/product-bundle-complete.webp" alt="المجموعة الكاملة للعناية المتكاملة بالبشرة (4 منتجات)" class="h-full w-auto object-contain" width="800" height="666" decoding="async" loading="lazy">
-            </div>
-            <div class="text-xs font-bold text-gray-900 line-clamp-1 mb-1" bis_skin_checked="1">المجموعة الكاملة للعناية المتكاملة بالبشرة (4 منتجات)</div>
-            <div class="text-[10px] text-gray-500 mb-2 font-mono" bis_skin_checked="1">30 + 10 + 50 + 50 gm • 1740 ج.م</div>
-            
-            <input type="file" id="media-prod-file-bundle_complete" accept="image/*" class="hidden">
-            <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1" onclick="document.getElementById('media-prod-file-bundle_complete').click()">
-              <span>تغيير الصورة 📷</span>
-            </button>
-          </div>
-        </div>
-          </div>
-
-          
-          <!-- Banner Fit Mode Control -->
-          <div class="p-3.5 bg-white border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm" bis_skin_checked="1">
-            <div bis_skin_checked="1">
-              <div class="text-xs font-extrabold text-gray-900 flex items-center gap-1.5" bis_skin_checked="1">
-                <span>📐</span> طريقة عرض وتنسيق صور البانر:
-              </div>
-              <div class="text-[11px] text-gray-500 mt-0.5" bis_skin_checked="1">
-                اختر "عرض الصورة كاملة" لتظهر جميع عناصر ونصوص الصور دون أي قص.
-              </div>
-            </div>
-            <select id="admin-banner-fit-select" class="px-3 py-2 text-xs font-bold rounded-xl border border-gray-300 bg-gray-50 text-gray-800 focus:outline-none focus:border-[#5A8D00] shadow-sm">
-              <option value="contain" selected="">عرض الصورة كاملة بدون قص (Contain) ✨</option>
-              <option value="cover">ملء كامل الإطار (Cover)</option>
-            </select>
-          </div>
-
-
-          <!-- Section: Middle Promo Banner (Above Products - صورة أو فيديو) -->
-          <div class="space-y-4 pt-2" bis_skin_checked="1">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-2" bis_skin_checked="1">
-              <div bis_skin_checked="1">
-                <h4 class="text-xs font-extrabold text-gray-900 flex items-center gap-1.5">
-                  <span>🌿</span> بانر العرض الترويجي (فوق المنتجات):
-                </h4>
-                <p class="text-[11px] text-gray-500 mt-0.5">يمكنك عرض صورة ثابتة أو تشغيل فيديو ترويجي في هذا البانر والتبديل بينهما وقتما تحب.</p>
-              </div>
-              <div class="flex items-center gap-1 bg-gray-100 p-1 rounded-xl border border-gray-200" bis_skin_checked="1">
-                <button type="button" id="admin-promo-type-img" class="px-3 py-1 text-xs font-bold rounded-lg transition-all bg-white text-gray-900 shadow-sm">🖼️ صورة</button>
-                <button type="button" id="admin-promo-type-vid" class="px-3 py-1 text-xs font-bold rounded-lg transition-all text-gray-500 hover:text-gray-900">🎥 فيديو</button>
-              </div>
-            </div>
-
-            <!-- Image Mode Controls -->
-            <div id="admin-promo-img-controls" class="bg-gray-50 border border-gray-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4" bis_skin_checked="1">
-              <div class="w-full sm:w-1/2 rounded-xl overflow-hidden border border-gray-200 bg-white shadow-sm" bis_skin_checked="1">
-                <img id="admin-promo-banner-preview" src="images/promo-banner-ar.webp" alt="Promo Banner Preview" class="w-full h-auto object-cover block" width="1024" height="362" decoding="async" loading="lazy">
-              </div>
-              <div class="w-full sm:w-1/2 space-y-2" bis_skin_checked="1">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" bis_skin_checked="1">
-                  <label class="block w-full py-2.5 px-3 rounded-xl bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-bold text-center cursor-pointer transition-colors shadow-sm">
-                    🖼️ استبدال صورة البانر العربي
-                    <input type="file" id="admin-promo-banner-file" accept="image/*" class="hidden">
-                  </label>
-                  <label class="block w-full py-2.5 px-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold text-center cursor-pointer transition-colors shadow-sm">
-                    🇬🇧 استبدال صورة البانر الإنجليزي
-                    <input type="file" id="admin-promo-banner-file-en" accept="image/*" class="hidden">
-                  </label>
-                </div>
-                <p class="text-[11px] text-gray-500 leading-relaxed">
-                  يمكنك استبدال صورة البانر في أي وقت باختيار صورة جديدة من جهازك وسيتم حفظها وتحديثها فوراً.
-                </p>
-              </div>
-            </div>
-
-            <!-- Video Mode Controls -->
-            <div id="admin-promo-vid-controls" class="hidden bg-gray-50 border border-gray-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start gap-4" bis_skin_checked="1">
-              <div class="w-full sm:w-1/2 rounded-xl overflow-hidden border border-gray-200 bg-black shadow-sm relative min-h-[140px] flex items-center justify-center" bis_skin_checked="1">
-                <video id="admin-promo-video-preview" class="w-full h-auto object-cover" autoplay="" muted="" loop="" playsinline=""></video>
-                <div id="admin-promo-no-video" class="text-xs text-gray-400 py-8 text-center" bis_skin_checked="1">لا يوجد فيديو محدد حالياً</div>
-              </div>
-              <div class="w-full sm:w-1/2 space-y-3" bis_skin_checked="1">
-                <div bis_skin_checked="1">
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" bis_skin_checked="1">
-                    <label class="block w-full py-2.5 px-3 rounded-xl bg-[#111827] hover:bg-gray-800 text-white text-xs font-bold text-center cursor-pointer transition-colors shadow-sm">
-                      📁 رفع فيديو (النسخة العربية)
-                      <input type="file" id="admin-promo-video-file" accept="video/mp4,video/webm" class="hidden">
-                    </label>
-                    <label class="block w-full py-2.5 px-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold text-center cursor-pointer transition-colors shadow-sm">
-                      🇬🇧 رفع فيديو (النسخة الإنجليزية)
-                      <input type="file" id="admin-promo-video-file-en" accept="video/mp4,video/webm" class="hidden">
-                    </label>
-                  </div>
-                  <p class="text-[10px] text-gray-500 mt-1">يُفضل ملف فيديو خفيف (أقل من 5-10 ميجا) لضمان سرعة الفتح الفورية.</p>
-                </div>
-                <div class="pt-2 border-t border-gray-200" bis_skin_checked="1">
-                  <label class="block text-[11px] font-bold text-gray-700 mb-1">أو أدخل رابط / مسار الفيديو:</label>
-                  <div class="flex gap-2" bis_skin_checked="1">
-                    <input id="admin-promo-video-url" type="text" dir="ltr" placeholder="gemini_generated_video_b23114c0.mp4 أو رابط خارجي" class="flex-1 px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono text-[11px]">
-                    <button type="button" id="admin-promo-video-apply-url" class="px-3 py-2 rounded-xl bg-[#5A8D00] text-white text-xs font-bold hover:bg-[#477000] transition-colors shrink-0">تطبيق</button>
-                  </div>
-                </div>
-                <div class="pt-1" bis_skin_checked="1">
-                  <button type="button" id="admin-promo-video-remove-btn" class="w-full py-2 px-3 bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-1.5">
-                    <span>🗑️ إزالة الفيديو والرجوع للصورة الثابتة</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Section 2: Banner Slides (Hero) -->
-          <div class="space-y-3 pt-2" bis_skin_checked="1">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-2" bis_skin_checked="1">
-              <div bis_skin_checked="1">
-                <h4 class="text-xs font-extrabold text-gray-900 flex items-center gap-1.5">
-                  <span>🎞️</span> البانر العلوي (Hero Banner):
-                </h4>
-                <p class="text-[11px] text-gray-500 mt-0.5">يمكنك تشغيل فيديو كامل للبانر العلوي أو عرض سلايدر الصور والشرائح والتبديل بينهما بسهولة.</p>
-              </div>
-              <div class="flex items-center gap-1 bg-gray-100 p-1 rounded-xl border border-gray-200 shrink-0" bis_skin_checked="1">
-                <button type="button" id="admin-top-mode-slider" class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all bg-white text-gray-900 shadow-sm">🎞️ سلايدر الصور</button>
-                <button type="button" id="admin-top-mode-video" class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all text-gray-500 hover:text-gray-900">🎥 استبدال البانر بـ فيديو</button>
-              </div>
-            </div>
-
-            <!-- Full Hero Video Admin Box (Shown when Video Mode is active) -->
-            <div id="admin-top-hero-video-box" class="hidden p-4 bg-gray-50 border border-gray-200 rounded-2xl space-y-3 shadow-sm" bis_skin_checked="1">
-              <div class="flex flex-col sm:flex-row items-start gap-4" bis_skin_checked="1">
-                <div class="w-full sm:w-1/2 rounded-xl overflow-hidden border border-gray-200 bg-black relative min-h-[160px] flex items-center justify-center shadow-inner" bis_skin_checked="1">
-                  <video id="admin-top-hero-video-preview" class="w-full h-auto max-h-[180px] object-cover" autoplay="" muted="" loop="" playsinline=""></video>
-                  <div id="admin-top-hero-no-video" class="text-xs text-gray-400 py-8 text-center" bis_skin_checked="1">لا يوجد فيديو محدد حالياً</div>
-                </div>
-                <div class="w-full sm:w-1/2 space-y-3" bis_skin_checked="1">
-                  <div bis_skin_checked="1">
-                    <label class="block w-full py-2.5 px-4 rounded-xl bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-bold text-center cursor-pointer transition-colors shadow-sm">
-                      📹 رفع فيديو للبانر العلوي من جهازك (MP4 / WebM)
-                      <input type="file" id="admin-top-hero-video-file" accept="video/mp4,video/webm" class="hidden">
-                    </label>
-                    <p class="text-[10px] text-gray-500 mt-1">يتم حفظ الفيديو في المتصفح فوراً ويعمل في أعلى الصفحة بدلاً من سلايدر الصور.</p>
-                  </div>
-                  <div class="pt-2 border-t border-gray-200" bis_skin_checked="1">
-                    <label class="block text-[11px] font-bold text-gray-700 mb-1">أو أدخل رابط / مسار ملف الفيديو:</label>
-                    <div class="flex gap-2" bis_skin_checked="1">
-                      <input id="admin-top-hero-video-url" type="text" dir="ltr" placeholder="gemini_generated_video_b23114c0.mp4 أو رابط خارجي" class="flex-1 px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono text-[11px]">
-                      <button type="button" id="admin-top-hero-video-apply-btn" class="px-3 py-2 rounded-xl bg-gray-900 text-white text-xs font-bold hover:bg-gray-800 transition-colors shrink-0">تطبيق</button>
-                    </div>
-                  </div>
-                  <div bis_skin_checked="1">
-                    <button type="button" id="admin-top-hero-video-clear-btn" class="w-full py-2 px-3 bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-1.5">
-                      <span>🗑️ إزالة الفيديو والرجوع لسلايدر الصور</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Top Slide 0 Video Controls -->
-            <div id="admin-top-video-box" class="p-4 bg-gray-50 border border-gray-200 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm" bis_skin_checked="1">
-              <div bis_skin_checked="1">
-                <div class="text-xs font-extrabold text-gray-900 flex items-center gap-1.5" bis_skin_checked="1">
-                  <span>🎬</span> فيديو شريحة البانر الأولى (انترو WADG TECH):
-                </div>
-                <div id="admin-top-video-status-text" class="text-[11px] text-gray-500 mt-0.5" bis_skin_checked="1">
-                  الفيديو الحالي معروض كأول شريحة في البانر العلوي. يمكنك استبداله بفيديو جديد أو حذفه تماماً.
-                </div>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 shrink-0" bis_skin_checked="1">
-                <label class="px-3 py-2 bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-bold rounded-xl cursor-pointer transition-colors shadow-sm inline-flex items-center gap-1.5">
-                  <span>📹 فيديو الانترو العربي</span>
-                  <input type="file" id="admin-top-video-file" accept="video/mp4,video/webm" class="hidden">
-                </label>
-                <label class="px-3 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold rounded-xl cursor-pointer transition-colors shadow-sm inline-flex items-center gap-1.5">
-                  <span>🇬🇧 فيديو الانترو الإنجليزي</span>
-                  <input type="file" id="admin-top-video-file-en" accept="video/mp4,video/webm" class="hidden">
-                </label>
-                <button type="button" id="admin-top-video-remove-btn" class="px-3.5 py-2 bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1.5">
-                  <span>🗑️ إزالة الفيديو القديم نهائياً</span>
-                </button>
-              </div>
-            </div>
-            <div id="admin-media-top-slides" class="grid grid-cols-2 sm:grid-cols-4 gap-3" bis_skin_checked="1">
-            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
-              <div class="w-full h-24 bg-gray-950 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-200 relative" bis_skin_checked="1">
-                <img id="media-top-img-prev-0" src="images/slide-serum-model.webp" alt="شريحة 1" class="w-full h-full object-cover hidden" width="1100" height="614" decoding="async" loading="lazy">
-                <video id="media-top-vid-prev-0" data-src="https://wadgtech-store.wadg.workers.dev/slide_serum_radiance.mp4" poster="images/poster-slide-serum.webp" preload="none" class="w-full h-full object-cover " muted="" loop="" playsinline=""></video>
-                <span class="absolute top-1.5 start-1.5 px-2 py-0.5 rounded-md text-[9px] font-bold bg-indigo-600 text-white shadow">
-                  🎥 فيديو
-                </span>
-              </div>
-              <div class="text-[11px] font-bold text-gray-800 mb-2" bis_skin_checked="1">شريحة البانر 1</div>
-              <div class="grid grid-cols-2 gap-1.5 w-full mb-1.5" bis_skin_checked="1">
-                <label class="py-1.5 px-1 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors cursor-pointer text-center shadow-sm">
-                  <span>🖼️ صورة</span>
-                  <input type="file" id="media-top-img-file-0" accept="image/*" class="hidden">
-                </label>
-                <label class="py-1.5 px-1 bg-gray-100 hover:bg-indigo-600 hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors cursor-pointer text-center shadow-sm">
-                  <span>📹 فيديو</span>
-                  <input type="file" id="media-top-vid-file-0" accept="video/mp4,video/webm" class="hidden">
-                </label>
-              </div>
-              <button type="button" id="media-top-reset-btn-0" class="text-[10px] text-gray-400 hover:text-rose-600 font-semibold py-0.5 transition-colors">
-                استعادة الأصلية ↺
-              </button>
-            </div>
-          
-            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
-              <div class="w-full h-24 bg-gray-950 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-200 relative" bis_skin_checked="1">
-                <img id="media-top-img-prev-1" src="images/slide-eye-model.webp" alt="شريحة 2" class="w-full h-full object-cover hidden" width="1100" height="614" decoding="async" loading="lazy">
-                <video id="media-top-vid-prev-1" data-src="https://wadgtech-store.wadg.workers.dev/slide_eye_treatment.mp4" poster="images/poster-slide-eye.webp" preload="none" class="w-full h-full object-cover " muted="" loop="" playsinline=""></video>
-                <span class="absolute top-1.5 start-1.5 px-2 py-0.5 rounded-md text-[9px] font-bold bg-indigo-600 text-white shadow">
-                  🎥 فيديو
-                </span>
-              </div>
-              <div class="text-[11px] font-bold text-gray-800 mb-2" bis_skin_checked="1">شريحة البانر 2</div>
-              <div class="grid grid-cols-2 gap-1.5 w-full mb-1.5" bis_skin_checked="1">
-                <label class="py-1.5 px-1 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors cursor-pointer text-center shadow-sm">
-                  <span>🖼️ صورة</span>
-                  <input type="file" id="media-top-img-file-1" accept="image/*" class="hidden">
-                </label>
-                <label class="py-1.5 px-1 bg-gray-100 hover:bg-indigo-600 hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors cursor-pointer text-center shadow-sm">
-                  <span>📹 فيديو</span>
-                  <input type="file" id="media-top-vid-file-1" accept="video/mp4,video/webm" class="hidden">
-                </label>
-              </div>
-              <button type="button" id="media-top-reset-btn-1" class="text-[10px] text-gray-400 hover:text-rose-600 font-semibold py-0.5 transition-colors">
-                استعادة الأصلية ↺
-              </button>
-            </div>
-          
-            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
-              <div class="w-full h-24 bg-gray-950 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-200 relative" bis_skin_checked="1">
-                <img id="media-top-img-prev-2" src="images/slide-botanical-formulas.webp" alt="شريحة 3" class="w-full h-full object-cover hidden" width="1100" height="614" decoding="async" loading="lazy">
-                <video id="media-top-vid-prev-2" data-src="https://wadgtech-store.wadg.workers.dev/slide_science_purity.mp4" poster="images/poster-slide-science.webp" preload="none" class="w-full h-full object-cover " muted="" loop="" playsinline=""></video>
-                <span class="absolute top-1.5 start-1.5 px-2 py-0.5 rounded-md text-[9px] font-bold bg-indigo-600 text-white shadow">
-                  🎥 فيديو
-                </span>
-              </div>
-              <div class="text-[11px] font-bold text-gray-800 mb-2" bis_skin_checked="1">شريحة البانر 3</div>
-              <div class="grid grid-cols-2 gap-1.5 w-full mb-1.5" bis_skin_checked="1">
-                <label class="py-1.5 px-1 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors cursor-pointer text-center shadow-sm">
-                  <span>🖼️ صورة</span>
-                  <input type="file" id="media-top-img-file-2" accept="image/*" class="hidden">
-                </label>
-                <label class="py-1.5 px-1 bg-gray-100 hover:bg-indigo-600 hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors cursor-pointer text-center shadow-sm">
-                  <span>📹 فيديو</span>
-                  <input type="file" id="media-top-vid-file-2" accept="video/mp4,video/webm" class="hidden">
-                </label>
-              </div>
-              <button type="button" id="media-top-reset-btn-2" class="text-[10px] text-gray-400 hover:text-rose-600 font-semibold py-0.5 transition-colors">
-                استعادة الأصلية ↺
-              </button>
-            </div>
-          
-            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
-              <div class="w-full h-24 bg-gray-950 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-200 relative" bis_skin_checked="1">
-                <img id="media-top-img-prev-3" src="images/slide-active-texture.webp" alt="شريحة 4" class="w-full h-full object-cover hidden" width="1100" height="614" decoding="async" loading="lazy">
-                <video id="media-top-vid-prev-3" data-src="https://wadgtech-store.wadg.workers.dev/slide_youth_radiance.mp4" poster="images/poster-slide-youth.webp" preload="none" class="w-full h-full object-cover " muted="" loop="" playsinline=""></video>
-                <span class="absolute top-1.5 start-1.5 px-2 py-0.5 rounded-md text-[9px] font-bold bg-indigo-600 text-white shadow">
-                  🎥 فيديو
-                </span>
-              </div>
-              <div class="text-[11px] font-bold text-gray-800 mb-2" bis_skin_checked="1">شريحة البانر 4</div>
-              <div class="grid grid-cols-2 gap-1.5 w-full mb-1.5" bis_skin_checked="1">
-                <label class="py-1.5 px-1 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors cursor-pointer text-center shadow-sm">
-                  <span>🖼️ صورة</span>
-                  <input type="file" id="media-top-img-file-3" accept="image/*" class="hidden">
-                </label>
-                <label class="py-1.5 px-1 bg-gray-100 hover:bg-indigo-600 hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors cursor-pointer text-center shadow-sm">
-                  <span>📹 فيديو</span>
-                  <input type="file" id="media-top-vid-file-3" accept="video/mp4,video/webm" class="hidden">
-                </label>
-              </div>
-              <button type="button" id="media-top-reset-btn-3" class="text-[10px] text-gray-400 hover:text-rose-600 font-semibold py-0.5 transition-colors">
-                استعادة الأصلية ↺
-              </button>
-            </div>
-          </div>
-          </div>
-
-          <!-- Section 3: Bottom Gallery Slides -->
-          <div class="space-y-3 pt-2" bis_skin_checked="1">
-            <div class="flex items-center justify-between border-b border-gray-200 pb-2" bis_skin_checked="1">
-              <h4 class="text-xs font-extrabold text-gray-900 flex items-center gap-1.5">
-                <span>✨</span> صور المعرض السفلي (Bottom Showcase):
-              </h4>
-              <span class="text-[10px] text-gray-500">صور التجارب السريرية وتفاصيل البشرة</span>
-            </div>
-            <div id="admin-media-bottom-slides" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3" bis_skin_checked="1">
-            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
-              <div class="w-full h-20 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-100" bis_skin_checked="1">
-                <img id="media-bot-prev-0" src="images/showcase-anti-aging-model.webp" alt="صورة 1" class="w-full h-full object-cover" width="1100" height="614" decoding="async" loading="lazy">
-              </div>
-              <div class="text-[10px] font-bold text-gray-800 mb-2" bis_skin_checked="1">صورة 1</div>
-              <input type="file" id="media-bot-file-0" accept="image/*" class="hidden">
-              <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors" onclick="document.getElementById('media-bot-file-0').click()">
-                تغيير 🔄
-              </button>
-            </div>
-          
-            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
-              <div class="w-full h-20 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-100" bis_skin_checked="1">
-                <img id="media-bot-prev-1" src="images/slide-eye-model.webp" alt="صورة 2" class="w-full h-full object-cover" width="1100" height="614" decoding="async" loading="lazy">
-              </div>
-              <div class="text-[10px] font-bold text-gray-800 mb-2" bis_skin_checked="1">صورة 2</div>
-              <input type="file" id="media-bot-file-1" accept="image/*" class="hidden">
-              <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors" onclick="document.getElementById('media-bot-file-1').click()">
-                تغيير 🔄
-              </button>
-            </div>
-          
-            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
-              <div class="w-full h-20 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-100" bis_skin_checked="1">
-                <img id="media-bot-prev-2" src="images/slide-serum-model.webp" alt="صورة 3" class="w-full h-full object-cover" width="1100" height="614" decoding="async" loading="lazy">
-              </div>
-              <div class="text-[10px] font-bold text-gray-800 mb-2" bis_skin_checked="1">صورة 3</div>
-              <input type="file" id="media-bot-file-2" accept="image/*" class="hidden">
-              <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors" onclick="document.getElementById('media-bot-file-2').click()">
-                تغيير 🔄
-              </button>
-            </div>
-          
-            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
-              <div class="w-full h-20 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-100" bis_skin_checked="1">
-                <img id="media-bot-prev-3" src="images/slide-active-texture.webp" alt="صورة 4" class="w-full h-full object-cover" width="1100" height="614" decoding="async" loading="lazy">
-              </div>
-              <div class="text-[10px] font-bold text-gray-800 mb-2" bis_skin_checked="1">صورة 4</div>
-              <input type="file" id="media-bot-file-3" accept="image/*" class="hidden">
-              <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors" onclick="document.getElementById('media-bot-file-3').click()">
-                تغيير 🔄
-              </button>
-            </div>
-          
-            <div class="p-2.5 bg-white border border-gray-200 rounded-2xl flex flex-col items-center text-center shadow-sm" bis_skin_checked="1">
-              <div class="w-full h-20 bg-gray-100 rounded-xl flex items-center justify-center overflow-hidden mb-2 border border-gray-100" bis_skin_checked="1">
-                <img id="media-bot-prev-4" src="images/slide-botanical-formulas.webp" alt="صورة 5" class="w-full h-full object-cover" width="1100" height="614" decoding="async" loading="lazy">
-              </div>
-              <div class="text-[10px] font-bold text-gray-800 mb-2" bis_skin_checked="1">صورة 5</div>
-              <input type="file" id="media-bot-file-4" accept="image/*" class="hidden">
-              <button type="button" class="w-full py-1.5 px-2 bg-gray-100 hover:bg-[#5A8D00] hover:text-white text-gray-700 text-[10px] font-bold rounded-lg transition-colors" onclick="document.getElementById('media-bot-file-4').click()">
-                تغيير 🔄
-              </button>
-            </div>
-          </div>
-          </div>
-
-          <!-- Section 4: Brand Logo -->
-          <div class="space-y-3 pt-2" bis_skin_checked="1">
-            <div class="border-b border-gray-200 pb-2" bis_skin_checked="1">
-              <h4 class="text-xs font-extrabold text-gray-900 flex items-center gap-1.5">
-                <span>🏷️</span> شعار العلامة التجارية (Brand Logo):
-              </h4>
-            </div>
-            <div class="p-3 bg-gray-50 rounded-2xl border border-gray-200 flex items-center justify-between gap-4" bis_skin_checked="1">
-              <div class="flex items-center gap-3" bis_skin_checked="1">
-                <div class="w-24 h-12 bg-white rounded-xl border border-gray-200 p-2 flex items-center justify-center" bis_skin_checked="1">
-                  <img id="admin-current-logo-preview" src="images/logo-light.webp" alt="Brand Logo" class="max-h-full max-w-full object-contain" width="480" height="160" decoding="async">
-                </div>
-                <div bis_skin_checked="1">
-                  <div class="text-xs font-bold text-gray-800" bis_skin_checked="1">شعار WADG TECH الحالي</div>
-                  <div class="text-[10px] text-gray-500" bis_skin_checked="1">يظهر في الهيدر والفوتر بجميع الصفحات</div>
-                </div>
-              </div>
-              <div bis_skin_checked="1">
-                <input id="admin-logo-upload-input" type="file" accept="image/*" class="hidden">
-                <button type="button" id="admin-logo-upload-btn" class="px-3.5 py-2 rounded-xl bg-gray-900 hover:bg-[#5A8D00] text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5">
-                  <span>تغيير الشعار 🔄</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <!-- Tab 2: Add New Product -->
-        <div id="admin-tab-add" class="admin-tab-content hidden space-y-4" bis_skin_checked="1">
-          <form id="admin-add-product-form" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" bis_skin_checked="1">
-              <div bis_skin_checked="1">
-                <label class="block text-xs font-bold text-gray-700 mb-1">اسم المنتج (بالعربية) *</label>
-                <input id="add-name-ar" type="text" required="" placeholder="مثال: لوشن مرطب للجسم" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00]">
-              </div>
-              <div bis_skin_checked="1">
-                <label class="block text-xs font-bold text-gray-700 mb-1">Product Name (English) *</label>
-                <input id="add-name-en" type="text" required="" placeholder="e.g. Hydrating Body Lotion" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00]">
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" bis_skin_checked="1">
-              <div bis_skin_checked="1">
-                <label class="block text-xs font-bold text-gray-700 mb-1">السعر (ج.م) *</label>
-                <input id="add-price" type="number" required="" min="1" placeholder="380" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-bold">
-              </div>
-              <div bis_skin_checked="1">
-                <label class="block text-xs font-bold text-gray-700 mb-1">الحجم *</label>
-                <input id="add-volume" type="text" required="" placeholder="50 ml" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00]">
-              </div>
-              <div bis_skin_checked="1">
-                <label class="block text-xs font-bold text-gray-700 mb-1">الفئة *</label>
-                <select id="add-category" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] bg-white">
-                  <option value="serum">سيروم (Serum)</option>
-                  <option value="cream">كريم (Cream)</option>
-                  <option value="eye">عناية بالعين (Eye Care)</option>
-                  <option value="cleanser">غسول (Cleanser)</option>
-                  <option value="other">أخرى (Other)</option>
-                </select>
-              </div>
-              <div bis_skin_checked="1">
-                <label class="block text-xs font-bold text-gray-700 mb-1">رقم تسجيل EDA</label>
-                <input id="add-eda" type="text" placeholder="COSMTOL..." class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono text-[11px]">
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" bis_skin_checked="1">
-              <div bis_skin_checked="1">
-                <label class="block text-xs font-bold text-gray-700 mb-1">المكونات الفعالة (مفصولة بفواصل)</label>
-                <input id="add-actives" type="text" placeholder="حمض الهيالورونيك، كولاجين، فيتامين C" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00]">
-              </div>
-              <div bis_skin_checked="1">
-                <label class="block text-xs font-bold text-gray-700 mb-1">مدة ظهور النتيجة</label>
-                <input id="add-timeline" type="text" placeholder="نتائج مرئية خلال 7-14 يوم" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00]">
-              </div>
-            </div>
-
-            <div bis_skin_checked="1">
-              <label class="block text-xs font-bold text-gray-700 mb-1">وصف موجز للمنتج</label>
-              <textarea id="add-desc" rows="2" placeholder="اكتب وصفاً جذاباً يوضح فوائد المنتج للبشرة..." class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00]"></textarea>
-            </div>
-
-            <div bis_skin_checked="1">
-              <label class="block text-xs font-bold text-gray-700 mb-1">صورة المنتج</label>
-              <div class="flex items-center gap-4" bis_skin_checked="1">
-                <input id="add-img-file" type="file" accept="image/*" class="text-xs text-gray-600 file:me-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#F1F6E6] file:text-[#477000] hover:file:bg-[#e2edce] cursor-pointer">
-                <div id="add-img-preview-box" class="w-14 h-14 rounded-xl border border-gray-200 bg-gray-50 flex items-center justify-center overflow-hidden shrink-0" bis_skin_checked="1">
-                  <span class="text-[10px] text-gray-400">معاينة</span>
-                </div>
-              </div>
-              <p class="text-[10px] text-gray-400 mt-1">يتم ضغط الصورة وتحويلها تلقائياً إلى كود Base64 مدمج داخل الملف ليبقى الموقع مستقلاً تماماً.</p>
-            </div>
-
-            <div class="pt-2" bis_skin_checked="1">
-              <button type="submit" class="w-full py-3 rounded-xl bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-extrabold transition-colors shadow-md">
-                ➕ إضافة المنتج الآن للموقع
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Tab 3: Settings & Telegram -->
-        <div id="admin-tab-settings" class="admin-tab-content space-y-5" bis_skin_checked="1">
-          <!-- Google Apps Script (Company System Integration) -->
-          <div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 space-y-3" bis_skin_checked="1">
-            <div class="flex items-center gap-2" bis_skin_checked="1">
-              <span class="text-2xl">📊</span>
-              <div bis_skin_checked="1">
-                <h4 class="text-xs font-extrabold text-gray-900">ربط سيستم وجداول الشركة (Google Apps Script):</h4>
-                <p class="text-[11px] text-gray-600">تسجيل وتنزيل كل طلب جديد تلقائياً وبشكل فوري في شيت وجداول الشركة عند ضغط العميل على تأكيد الطلب.</p>
-              </div>
-            </div>
-            <div bis_skin_checked="1">
-              <label class="block text-[11px] font-bold text-gray-700 mb-1">رابط تطبيق الويب (Google Script Web App URL):</label>
-              <input id="admin-gas-url" type="text" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono text-[11px] text-left">
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1" bis_skin_checked="1">
-              <button id="admin-gas-test-btn" type="button" class="px-3.5 py-2 bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1.5 shadow-sm">
-                <span>📊 إرسال طلب تجريبي لاختبار الربط</span>
-              </button>
-              <button id="admin-gas-save-btn" type="button" class="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold rounded-xl transition-colors">
-                حفظ رابط جوجل سكريبت
-              </button>
-            </div>
-            <div id="admin-gas-status" class="text-[11px] font-bold hidden" bis_skin_checked="1"></div>
-          </div>
-          <!-- Telegram Order Alerts -->
-          <div class="p-4 rounded-2xl border border-sky-200 bg-sky-50/60 space-y-3" bis_skin_checked="1">
-            <div class="flex items-center gap-2" bis_skin_checked="1">
-              <span class="text-2xl">✈️</span>
-              <div bis_skin_checked="1">
-                <h4 class="text-xs font-extrabold text-gray-900">إشعارات تليجرام الفورية (Telegram Order Alerts):</h4>
-                <p class="text-[11px] text-gray-600">استلم كل أوردر برنة فورية على موبايلك في ثانية واحدة بمجرد ضغط العميل على تأكيد الطلب.</p>
-              </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" bis_skin_checked="1">
-              <div bis_skin_checked="1">
-                <label class="block text-[11px] font-bold text-gray-700 mb-1">Telegram Bot Token:</label>
-                <input id="admin-tg-token" type="text" dir="ltr" placeholder="789123456:AAFdK7..." class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono text-[11px] text-left">
-              </div>
-              <div bis_skin_checked="1">
-                <label class="block text-[11px] font-bold text-gray-700 mb-1">Telegram Chat ID:</label>
-                <input id="admin-tg-chatid" type="text" dir="ltr" placeholder="123456789" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono text-[11px] text-left">
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1" bis_skin_checked="1">
-              <button id="admin-tg-test-btn" type="button" class="px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1.5 shadow-sm">
-                <span>📲 إرسال إشعار تجريبي لاختبار الربط</span>
-              </button>
-              <button id="admin-tg-save-btn" type="button" class="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold rounded-xl transition-colors">
-                حفظ إعدادات تليجرام
-              </button>
-            </div>
-            <div id="admin-tg-status" class="text-[11px] font-bold hidden" bis_skin_checked="1"></div>
-          </div>
-
-          <!-- Customer Service & Orders WhatsApp Settings -->
-          <div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 space-y-3" bis_skin_checked="1">
-            <div class="flex items-center gap-2" bis_skin_checked="1">
-              <span class="text-2xl">💬</span>
-              <div bis_skin_checked="1">
-                <h4 class="text-xs font-extrabold text-gray-900">رقم واتساب خدمة العملاء والطلبات (Customer Service WhatsApp):</h4>
-                <p class="text-[11px] text-gray-600">هذا هو الرقم الذي تفتح معه محادثة واتساب عند ضغط الزوار على أيقونات التواصل، وكرابط احتياطي للطلبات.</p>
-              </div>
-            </div>
-            <div bis_skin_checked="1">
-              <label class="block text-[11px] font-bold text-gray-700 mb-1">رقم هاتف الواتساب (مثال: 01030853611 أو +201030853611 أو رقم دولي):</label>
-              <div class="flex flex-col sm:flex-row gap-2" bis_skin_checked="1">
-                <input id="admin-whatsapp-number-input" type="text" dir="ltr" placeholder="01030853611" class="flex-1 px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono text-[12px] text-left" value="01030853611">
-                <button type="button" id="admin-save-whatsapp-btn" class="px-5 py-2 bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-bold rounded-xl transition-colors shadow-sm shrink-0">
-                  حفظ رقم الواتساب
-                </button>
-                <a id="admin-test-whatsapp-link" href="https://wa.me/201030853611" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-xl transition-colors shrink-0 flex items-center justify-center gap-1.5 shadow-sm">
-                  <span>💬 تجربة المحادثة</span>
-                </a>
-              </div>
-            </div>
-            <div id="admin-whatsapp-status" class="text-[11px] font-bold text-emerald-700 hidden" bis_skin_checked="1"></div>
-          </div>
-
-          <!-- AI Skincare Advisor (Google Gemini AI) Settings -->
-          <div class="p-4 rounded-2xl border border-purple-200 bg-purple-50/70 space-y-3" bis_skin_checked="1">
-            <div class="flex items-center gap-2" bis_skin_checked="1">
-              <span class="text-2xl">🤖</span>
-              <div bis_skin_checked="1">
-                <h4 class="text-xs font-extrabold text-gray-900">إعدادات شات الذكاء الاصطناعي (Google Gemini AI Skincare Advisor):</h4>
-                <p class="text-[11px] text-gray-600">الموقع مزود بنظام خبير مدمج يعمل تلقائياً مجاناً 100% بدون أي مفاتيح! وإذا أردت تفعيل أقوى ذكاء اصطناعي تفاعلي من Google Gemini مجاناً (15 استشارة/دقيقة)، الصق مفتاح API الخاص بك هنا.</p>
-              </div>
-            </div>
-            <div bis_skin_checked="1">
-              <label class="block text-[11px] font-bold text-gray-700 mb-1">مفتاح API الخاص بـ Google Gemini (اختياري - Free Tier):</label>
-              <div class="flex flex-col sm:flex-row gap-2" bis_skin_checked="1">
-                <input id="admin-gemini-key-input" type="password" dir="ltr" placeholder="AIzaSy..." class="flex-1 px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono text-[12px] text-left">
-                <button type="button" id="admin-save-gemini-btn" class="px-5 py-2 bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-bold rounded-xl transition-colors shadow-sm shrink-0">
-                  حفظ المفتاح
-                </button>
-                <button type="button" id="admin-test-gemini-btn" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl transition-colors shrink-0 flex items-center justify-center gap-1.5 shadow-sm">
-                  <span>⚡ تجربة الاتصال</span>
-                </button>
-              </div>
-            </div>
-            <div id="admin-gemini-status" class="text-[11px] font-bold text-purple-700 hidden" bis_skin_checked="1"></div>
-          </div>
-
-
-          
-          <!-- Christmas Festive Theme Toggle Card -->
-          <div class="bg-gradient-to-r from-red-50 via-emerald-50 to-amber-50 p-5 rounded-2xl border-2 border-red-200/80 shadow-sm space-y-3" bis_skin_checked="1">
-            <div class="flex items-center justify-between flex-wrap gap-3" bis_skin_checked="1">
-              <div class="flex items-center gap-3" bis_skin_checked="1">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-red-600 to-rose-700 text-white flex items-center justify-center text-xl shadow-md" bis_skin_checked="1">
-                  🎄
-                </div>
-                <div bis_skin_checked="1">
-                  <h4 class="text-sm font-extrabold text-gray-900 flex items-center gap-2 flex-wrap">
-                    <span>🎅</span> وضع أجواء الكريسماس والاحتفالات (Christmas Festive Mode)
-                    <span id="admin-christmas-badge" class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-gray-200 text-gray-700">معطل حالياً</span>
-                    <span class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800 border border-amber-300">اختصار سريع: Alt + C</span>
-                  </h4>
-                  <p class="text-xs text-gray-600 mt-0.5 max-w-xl">
-                    عند التفعيل، يتحول الموقع فوراً إلى أجواء احتفالية ساحرة: تتساقط النجوم والثلج الناعم على الشاشة، وتظهر شجرة كريسماس متحركة تفاعلية على جانب الصفحة، مع لمسات احتفالية راقية تناسب براند WADG TECH.
-                  </p>
-                </div>
-              </div>
-              
-              <!-- Toggle Switch -->
-              <label class="relative inline-flex items-center cursor-pointer select-none">
-                <input type="checkbox" id="admin-christmas-mode-toggle" class="sr-only peer">
-                <div class="w-14 h-7 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-emerald-600 peer-checked:to-red-600 shadow-inner" bis_skin_checked="1"></div>
-                <span id="admin-christmas-toggle-text" class="ms-3 text-xs font-bold text-gray-800">تفعيل الأجواء</span>
-              </label>
-            </div>
-
-            <div class="pt-2 border-t border-red-100 flex items-center justify-between text-[11px] text-gray-500 flex-wrap gap-2" bis_skin_checked="1">
-              <div class="flex items-center gap-2 flex-wrap" bis_skin_checked="1">
-                <span>✨ المؤثرات المتضمنة:</span>
-                <span class="px-2 py-0.5 bg-white rounded-lg border border-red-200 font-semibold text-red-700">⭐ نجوم وثلج متساقط</span>
-                <span class="px-2 py-0.5 bg-white rounded-lg border border-emerald-200 font-semibold text-emerald-700">🎄 شجرة كريسماس متحركة</span>
-                <span class="px-2 py-0.5 bg-white rounded-lg border border-amber-200 font-semibold text-amber-700">🎅 قبعة سانتا</span>
-              </div>
-              <div class="flex items-center gap-2 flex-wrap" bis_skin_checked="1">
-                <div id="admin-christmas-live-indicator" class="font-bold text-emerald-700 hidden flex items-center gap-1.5" bis_skin_checked="1">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                  <span>معروض حالياً!</span>
-                </div>
-                <button id="admin-publish-christmas-btn" type="button" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-900 text-white rounded-xl font-bold text-xs shadow-sm hover:shadow inline-flex items-center gap-1.5 transition-all">
-                  <span id="admin-publish-christmas-btn-text">🚀 نشر إيقاف وضع الكريسماس للجميع أونلاين</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Eid al-Fitr Festive Theme Toggle Card -->
-          <div class="bg-gradient-to-r from-emerald-50 via-amber-50 to-teal-50 p-5 rounded-2xl border-2 border-emerald-300/80 shadow-sm space-y-3" bis_skin_checked="1">
-            <div class="flex items-center justify-between flex-wrap gap-3" bis_skin_checked="1">
-              <div class="flex items-center gap-3" bis_skin_checked="1">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-700 to-amber-600 text-white flex items-center justify-center text-xl shadow-md" bis_skin_checked="1">
-                  🌙
-                </div>
-                <div bis_skin_checked="1">
-                  <h4 class="text-sm font-extrabold text-gray-900 flex items-center gap-2 flex-wrap">
-                    <span>✨</span> وضع أجواء عيد الفطر المبارك (Eid al-Fitr Festive Mode)
-                    <span id="admin-eid-badge" class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-gray-200 text-gray-700">معطل حالياً</span>
-                    <span class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">اختصار سريع: Alt + V</span>
-                  </h4>
-                  <p class="text-xs text-gray-600 mt-0.5 max-w-xl">
-                    عند التفعيل في أيام العيد، يكتسي الموقع برونق احتفالي إسلامي فاخر: شريط نيون مشع بعبارة "عيد فطر مبارك" بألوان ذهبية وزمردية متوهجة، هلال وفانوس العيد التفاعلي الطافي، تساقط ذرات النور والنجوم الذهبية، وهلال ذهبي مشع يزين شعار WADG TECH.
-                  </p>
-                </div>
-              </div>
-              
-              <!-- Toggle Switch -->
-              <label class="relative inline-flex items-center cursor-pointer select-none">
-                <input type="checkbox" id="admin-eid-mode-toggle" class="sr-only peer">
-                <div class="w-14 h-7 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-emerald-600 peer-checked:via-teal-600 peer-checked:to-amber-500 shadow-inner" bis_skin_checked="1"></div>
-                <span id="admin-eid-toggle-text" class="ms-3 text-xs font-bold text-gray-800">تفعيل الأجواء</span>
-              </label>
-            </div>
-
-            <div class="pt-2 border-t border-emerald-100 flex items-center justify-between text-[11px] text-gray-500 flex-wrap gap-2" bis_skin_checked="1">
-              <div class="flex items-center gap-2 flex-wrap" bis_skin_checked="1">
-                <span>✨ المؤثرات المتضمنة:</span>
-                <span class="px-2 py-0.5 bg-white rounded-lg border border-amber-200 font-semibold text-amber-700">⚡ نيون مشع</span>
-                <span class="px-2 py-0.5 bg-white rounded-lg border border-emerald-200 font-semibold text-emerald-700">🌙 هلال وفانوس تفاعلي</span>
-                <span class="px-2 py-0.5 bg-white rounded-lg border border-teal-200 font-semibold text-teal-700">✨ نجوم ذهبية</span>
-                <span class="px-2 py-0.5 bg-white rounded-lg border border-amber-300 font-semibold text-amber-800">👑 هلال على اللوجو</span>
-              </div>
-              <div class="flex items-center gap-2 flex-wrap" bis_skin_checked="1">
-                <div id="admin-eid-live-indicator" class="font-bold text-emerald-700 hidden flex items-center gap-1.5" bis_skin_checked="1">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                  <span>معروض حالياً!</span>
-                </div>
-                <button id="admin-publish-eid-btn" type="button" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-900 text-white rounded-xl font-bold text-xs shadow-sm hover:shadow inline-flex items-center gap-1.5 transition-all">
-                  <span id="admin-publish-eid-btn-text">🚀 نشر إيقاف وضع العيد للجميع أونلاين</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Eid al-Adha Festive Theme Toggle Card (وضع عيد الأضحى المبارك) -->
-          <div class="bg-gradient-to-r from-amber-50 via-emerald-50 to-teal-50 p-5 rounded-2xl border-2 border-amber-300/80 shadow-sm space-y-3" bis_skin_checked="1">
-            <div class="flex items-center justify-between flex-wrap gap-3" bis_skin_checked="1">
-              <div class="flex items-center gap-3" bis_skin_checked="1">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500 via-emerald-600 to-teal-700 text-white flex items-center justify-center text-xl shadow-md" bis_skin_checked="1">
-                  🐑
-                </div>
-                <div bis_skin_checked="1">
-                  <h4 class="text-sm font-extrabold text-gray-900 flex items-center gap-2 flex-wrap">
-                    <span>✨</span> وضع أجواء عيد الأضحى المبارك (Eid al-Adha Festive Mode)
-                    <span id="admin-eid-adha-badge" class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-gray-200 text-gray-700">معطل حالياً</span>
-                    <span class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800 border border-amber-300">اختصار سريع: Alt + B</span>
-                  </h4>
-                  <p class="text-xs text-gray-600 mt-0.5 max-w-xl">
-                    عند التفعيل في أيام عيد الأضحى، يكتسي الموقع بأجواء العيد المباركة: شريط نيون متوهج بحجم كبير بعبارة "عيد أضحى مبارك"، خروف العيد التفاعلي الطافي، تساقط ذرات النور والبريق الذهبي، وشارة الخروف الاحتفالية على شعار WADG TECH.
-                  </p>
-                </div>
-              </div>
-              
-              <!-- Toggle Switch -->
-              <label class="relative inline-flex items-center cursor-pointer select-none">
-                <input type="checkbox" id="admin-eid-adha-mode-toggle" class="sr-only peer">
-                <div class="w-14 h-7 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-gradient-to-r peer-checked:from-amber-500 peer-checked:via-emerald-600 peer-checked:to-teal-600 shadow-inner" bis_skin_checked="1"></div>
-                <span id="admin-eid-adha-toggle-text" class="ms-3 text-xs font-bold text-gray-800">تفعيل الأجواء</span>
-              </label>
-            </div>
-
-            <div class="pt-2 border-t border-amber-100 flex items-center justify-between text-[11px] text-gray-500 flex-wrap gap-2" bis_skin_checked="1">
-              <div class="flex items-center gap-2 flex-wrap" bis_skin_checked="1">
-                <span>✨ المؤثرات المتضمنة:</span>
-                <span class="px-2 py-0.5 bg-white rounded-lg border border-amber-200 font-semibold text-amber-700">⚡ نيون مشع بحجم كبير</span>
-                <span class="px-2 py-0.5 bg-white rounded-lg border border-emerald-200 font-semibold text-emerald-700">🐑 خروف العيد التفاعلي</span>
-                <span class="px-2 py-0.5 bg-white rounded-lg border border-teal-200 font-semibold text-teal-700">✨ أضواء ونجوم احتفالية</span>
-              </div>
-              <div class="flex items-center gap-2" bis_skin_checked="1">
-                <div id="admin-eid-adha-live-indicator" class="items-center gap-1.5 text-amber-700 font-bold hidden" bis_skin_checked="1">
-                  <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-                  <span>معروض على الموقع الآن 🐑</span>
-                </div>
-                <button id="admin-publish-eid-adha-btn" type="button" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-900 text-white rounded-xl font-bold text-xs shadow-sm hover:shadow inline-flex items-center gap-1.5 transition-all">
-                  <span id="admin-publish-eid-adha-btn-text">🚀 نشر إيقاف وضع عيد الأضحى للجميع أونلاين</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- GitHub Cloud Auto-Sync Feature -->
-          <div class="bg-gradient-to-br from-purple-50 via-indigo-50 to-purple-100 p-5 rounded-2xl border border-purple-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm" bis_skin_checked="1">
-            <div class="space-y-3 flex-1" bis_skin_checked="1">
-              <div bis_skin_checked="1">
-                <h4 class="text-sm font-extrabold text-purple-950 flex items-center gap-2">
-                  <span>☁️</span> النشر والمزامنة الفورية مع GitHub لجميع الزوار
-                </h4>
-                <p class="text-xs text-purple-800 mt-1 max-w-lg leading-relaxed">
-                  تقوم هذه الميزة بنشر جميع تعديلاتك (الأسعار، صور المنتجات، الإعدادات) تلقائياً ومباشرة إلى مستودع GitHub السحابي، لتقوم خوادم GitHub بتحديث الموقع أونلاين لجميع الزوار في جميع أنحاء العالم فوراً خلال 30 ثانية دون الحاجة لأي برامج!
-                </p>
-              </div>
-              <div class="bg-white/90 p-3.5 rounded-xl border border-purple-200 space-y-2 max-w-md shadow-sm" bis_skin_checked="1">
-                <div class="flex items-center justify-between" bis_skin_checked="1">
-                  <label class="block text-[11px] font-bold text-purple-900">رمز GitHub Personal Access Token الخاص بك:</label>
-                  <span id="admin-github-token-status" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300">مربوط ومحفوظ ✅</span>
-                </div>
-                <div class="flex items-center gap-2" bis_skin_checked="1">
-                  <input id="admin-github-token-input" type="password" dir="ltr" placeholder="ghp_... أو gho_..." class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-purple-200 bg-white focus:outline-none focus:border-purple-600 font-mono text-[12px]">
-                  <button type="button" id="admin-save-github-token-btn" class="px-3 py-1.5 bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold rounded-lg transition-colors shrink-0 shadow-sm">
-                    حفظ الرمز
-                  </button>
-                  <button type="button" id="admin-test-github-token-btn" class="px-2.5 py-1.5 bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300 text-xs font-bold rounded-lg transition-colors shrink-0 shadow-sm">
-                    🔍 اختبار
-                  </button>
-                </div>
-                <div class="pt-1" bis_skin_checked="1">
-                  <a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=WADG_Tech_Admin_Sync" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-purple-700 hover:text-purple-900 underline hover:no-underline bg-purple-100/70 hover:bg-purple-200/80 px-2.5 py-1.5 rounded-lg transition-colors w-full justify-center">
-                    <span>🔑 اضغط هنا لفتح صفحة إنشاء الرمز في GitHub مباشرة</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                  </a>
-                </div>
-                <p class="text-[10px] text-purple-600 leading-normal">
-                  يُحفظ الرمز بأمان وسرية على هذا المتصفح فقط لنشر التعديلات وأوضاع العيد/الكريسماس فوراً لجميع الزوار.
-                </p>
-              </div>
-            </div>
-            <button id="admin-sync-github-tab3-btn" type="button" class="shrink-0 px-5 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-extrabold transition-all shadow-md hover:shadow-lg inline-flex items-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
-              <span>🚀 نشر التحديثات إلى GitHub الآن</span>
-            </button>
-          </div>
-
-          <!-- Export HTML Feature -->
-          <div class="bg-gradient-to-br from-[#F1F6E6] to-[#E5ECD6] p-5 rounded-2xl border border-[#D2E2B3] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4" bis_skin_checked="1">
-            <div bis_skin_checked="1">
-              <h4 class="text-sm font-extrabold text-[#3A5C00] flex items-center gap-1.5">
-                <span>📥</span> تحميل نسخة HTML محدثة بجميع التعديلات
-              </h4>
-              <p class="text-xs text-gray-600 mt-1 max-w-lg">
-                تقوم هذه الميزة بدمج جميع الأسعار والمنتجات المعدلة داخل كود الصفحة نفسه مباشرة، وتحميل ملف HTML مستقل تماماً وجاهز للرفع على أي استضافة دون فقدان أي بيانات!
-              </p>
-            </div>
-            <button id="admin-export-html-btn" type="button" class="shrink-0 px-5 py-2.5 rounded-xl bg-[#5A8D00] hover:bg-[#477000] text-white text-xs font-extrabold transition-all shadow-md inline-flex items-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-              تحميل الملف الآن (.html)
-            </button>
-          </div>
-
-          <!-- Change PIN -->
-          <div class="p-4 rounded-2xl border border-gray-200 bg-white space-y-2" bis_skin_checked="1">
-            <h4 class="text-xs font-extrabold text-gray-800">تغيير رمز الدخول السري (Admin PIN):</h4>
-            <div class="flex items-center gap-2" bis_skin_checked="1">
-              <input id="admin-new-pin-input" type="password" placeholder="الرمز الجديد..." class="flex-1 px-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:border-[#5A8D00] font-mono">
-              <button id="admin-change-pin-btn" type="button" class="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold rounded-xl transition-colors">تحديث الرمز</button>
-            </div>
-          </div>
-
-          <!-- Factory Reset & Logout -->
-          <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100" bis_skin_checked="1">
-            <button id="admin-reset-defaults-btn" type="button" class="text-xs font-bold text-red-600 hover:text-red-700 transition-colors">
-              ⚠️ استعادة المنتجات والأسعار الأصلية (Factory Reset)
-            </button>
-            <button id="admin-logout-btn" type="button" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-bold rounded-xl transition-colors">
-              تسجيل الخروج من الإدارة
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div id="admin-modal" class="fixed inset-0 z-[99999] hidden items-center justify-center p-3 sm:p-4 bg-gray-900/70 backdrop-blur-sm"></div>
 
   <!-- Customer Checkout Modal (Direct Order with Telegram & WhatsApp Backup) -->
   <div id="checkout-modal" class="fixed inset-0 z-[99999] hidden items-center justify-center p-4 bg-gray-900/60 backdrop-blur-sm" bis_skin_checked="1">
@@ -6062,35 +4921,81 @@
     }
   
     // ==========================================
-    // DISCREET ADMIN BACKDOOR ACCESS
+    // DISCREET ADMIN ACCESS (Server-Verified via Cloudflare Worker + Secret)
     // 1. Triple-click on company logo (3 نقرات متتالية على اللوجو)
     // 2. Keyboard shortcuts: Alt + A or F2 or Ctrl + Shift + A
     // ==========================================
-    const DEFAULT_PIN = '107520';
-
-    function getAdminPin() {
-      const saved = localStorage.getItem('wadg_admin_pin');
-      if (!saved || saved === 'wadg2026') {
-        localStorage.setItem('wadg_admin_pin', DEFAULT_PIN);
-        return DEFAULT_PIN;
+    const __wadgAdminInits = [];
+    let __wadgAdminDomReady = false;
+    function onAdminDomReady(fn) {
+      if (__wadgAdminDomReady) {
+        fn();
+      } else {
+        __wadgAdminInits.push(fn);
       }
-      return saved;
     }
 
-    function openAdminPanel() {
-      const isLogged = sessionStorage.getItem('wadg_admin_logged') === 'true';
-      if (isLogged) {
-        showAdminDashboard();
-      } else {
-        const authModal = document.getElementById('admin-auth-modal');
-        const pinInput = document.getElementById('admin-pin-input');
-        const errEl = document.getElementById('admin-auth-error');
-        if (pinInput) pinInput.value = '';
-        if (errEl) errEl.classList.add('hidden');
-        authModal.classList.remove('hidden');
-        authModal.classList.add('flex');
-        setTimeout(() => pinInput && pinInput.focus(), 100);
+    function serializeCleanPageHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      const clonedAdmin = clone.querySelector('#admin-modal');
+      if (clonedAdmin) {
+        clonedAdmin.innerHTML = '';
+        clonedAdmin.className = 'fixed inset-0 z-[99999] hidden items-center justify-center p-3 sm:p-4 bg-gray-900/70 backdrop-blur-sm';
+        clonedAdmin.removeAttribute('style');
       }
+      const clonedAuth = clone.querySelector('#admin-auth-modal');
+      if (clonedAuth) {
+        clonedAuth.className = 'fixed inset-0 z-[99999] hidden items-center justify-center p-4 bg-gray-900/70 backdrop-blur-sm';
+        clonedAuth.removeAttribute('style');
+      }
+      return '<!DOCTYPE html>\n' + clone.outerHTML;
+    }
+
+    async function fetchAndMountAdminDashboard() {
+      const res = await fetch('/api/admin/dashboard', {
+        method: 'GET',
+        credentials: 'same-origin',
+        cache: 'no-store'
+      });
+      if (!res.ok) return false;
+      const data = await res.json().catch(() => null);
+      if (!data || !data.ok || typeof data.html !== 'string') return false;
+      const adminModal = document.getElementById('admin-modal');
+      if (!adminModal) return false;
+      if (!__wadgAdminDomReady) {
+        adminModal.innerHTML = data.html;
+        __wadgAdminDomReady = true;
+        __wadgAdminInits.forEach(fn => {
+          try { fn(); } catch (err) { console.error(err); }
+        });
+      }
+      showAdminDashboard();
+      return true;
+    }
+
+    function showAdminAuthModal() {
+      const authModal = document.getElementById('admin-auth-modal');
+      const pinInput = document.getElementById('admin-pin-input');
+      const errEl = document.getElementById('admin-auth-error');
+      if (pinInput) pinInput.value = '';
+      if (errEl) {
+        errEl.textContent = 'الرمز السري غير صحيح، حاول مرة أخرى';
+        errEl.classList.add('hidden');
+      }
+      authModal.style.display = 'flex';
+      authModal.classList.remove('hidden');
+      authModal.classList.add('flex');
+      setTimeout(() => pinInput && pinInput.focus(), 100);
+    }
+
+    async function openAdminPanel() {
+      try {
+        const opened = await fetchAndMountAdminDashboard();
+        if (opened) return;
+      } catch (e) {
+        // Fallback to auth modal when offline or unauthenticated
+      }
+      showAdminAuthModal();
     }
 
     function closeAdminModals() {
@@ -6802,20 +5707,22 @@
     });
 
     // Reset All Custom Media
-    document.getElementById('admin-media-reset-btn')?.addEventListener('click', () => {
-      if (confirm('هل ترغب في استعادة جميع صور الموقع (المنتجات، البانر، السلايدر، والشعار) إلى حالتها الأصلية؟')) {
-        // Clear media keys from localStorage
-        localStorage.removeItem('wadg_custom_brand_logo');
-        for (let i = 0; i < 10; i++) {
-          localStorage.removeItem(`wadg_top_slide_${i}`);
-          localStorage.removeItem(`wadg_slide_type_${i}`);
-          localStorage.removeItem(`wadg_bottom_slide_${i}`);
-          removeMediaFromDB(`top_slide_media_${i}`);
+    onAdminDomReady(() => {
+      document.getElementById('admin-media-reset-btn')?.addEventListener('click', () => {
+        if (confirm('هل ترغب في استعادة جميع صور الموقع (المنتجات، البانر، السلايدر، والشعار) إلى حالتها الأصلية؟')) {
+          // Clear media keys from localStorage
+          localStorage.removeItem('wadg_custom_brand_logo');
+          for (let i = 0; i < 10; i++) {
+            localStorage.removeItem(`wadg_top_slide_${i}`);
+            localStorage.removeItem(`wadg_slide_type_${i}`);
+            localStorage.removeItem(`wadg_bottom_slide_${i}`);
+            removeMediaFromDB(`top_slide_media_${i}`);
+          }
+          localStorage.removeItem('wadg_custom_products');
+          showToast('تمت استعادة الصور الأصلية، جاري تحديث الصفحة...');
+          setTimeout(() => window.location.reload(), 800);
         }
-        localStorage.removeItem('wadg_custom_products');
-        showToast('تمت استعادة الصور الأصلية، جاري تحديث الصفحة...');
-        setTimeout(() => window.location.reload(), 800);
-      }
+      });
     });
 
     // Customer Service WhatsApp Number Helper & Application
@@ -7093,6 +6000,16 @@
           ghStatus.textContent = 'غير مربوط ⚠️';
         }
       }
+
+      if (typeof setChristmasMode === 'function' && typeof isChristmasModeEnabled === 'function') {
+        setChristmasMode(isChristmasModeEnabled(), false, false);
+      }
+      if (typeof setEidMode === 'function' && typeof isEidModeEnabled === 'function') {
+        setEidMode(isEidModeEnabled(), false, false);
+      }
+      if (typeof setEidAdhaMode === 'function' && typeof isEidAdhaModeEnabled === 'function') {
+        setEidAdhaMode(isEidAdhaModeEnabled(), false, false);
+      }
     }
 
     function renderAdminProductsList() {
@@ -7133,150 +6050,226 @@
       `).join('');
     }
 
-    // Save All Prices from Tab 1
-    document.getElementById('admin-save-all-prices-btn')?.addEventListener('click', () => {
-      const rows = document.querySelectorAll('#admin-products-list > div');
-      rows.forEach(row => {
-        const id = row.dataset.adminProdId;
-        const priceInput = row.querySelector('.admin-prod-price');
-        const volInput = row.querySelector('.admin-prod-volume');
+    onAdminDomReady(() => {
+      // Save All Prices from Tab 1
+      document.getElementById('admin-save-all-prices-btn')?.addEventListener('click', () => {
+        const rows = document.querySelectorAll('#admin-products-list > div');
+        rows.forEach(row => {
+          const id = row.dataset.adminProdId;
+          const priceInput = row.querySelector('.admin-prod-price');
+          const volInput = row.querySelector('.admin-prod-volume');
+          const prod = PRODUCTS.find(p => p.id === id);
+          if (prod) {
+            if (priceInput && Number(priceInput.value) > 0) prod.price = Number(priceInput.value);
+            if (volInput) prod.volume = volInput.value.trim();
+          }
+        });
+        saveProductsToStorage();
+        showToast('✅ تم حفظ التعديلات محلياً! جاري المزامنة مع GitHub لتحديث الموقع لجميع الزوار...', 4000);
+        syncToGitHub(true);
+      });
+
+      // Delete Product Event
+      document.getElementById('admin-products-list')?.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('.admin-prod-delete-btn');
+        if (!delBtn) return;
+        const row = delBtn.closest('[data-admin-prod-id]');
+        const id = row?.dataset.adminProdId;
         const prod = PRODUCTS.find(p => p.id === id);
-        if (prod) {
-          if (priceInput && Number(priceInput.value) > 0) prod.price = Number(priceInput.value);
-          if (volInput) prod.volume = volInput.value.trim();
+        if (!prod) return;
+
+        if (confirm(`هل أنت متأكد من حذف المنتج: "${prod.name.ar}" من الصفحة؟`)) {
+          PRODUCTS = PRODUCTS.filter(p => p.id !== id);
+          delete cart[id];
+          saveProductsToStorage();
+          showToast('تم حذف المنتج بنجاح.');
         }
       });
-      saveProductsToStorage();
-      showToast('✅ تم حفظ التعديلات محلياً! جاري المزامنة مع GitHub لتحديث الموقع لجميع الزوار...', 4000);
-      syncToGitHub(true);
-    });
 
-    // Delete Product Event
-    document.getElementById('admin-products-list')?.addEventListener('click', (e) => {
-      const delBtn = e.target.closest('.admin-prod-delete-btn');
-      if (!delBtn) return;
-      const row = delBtn.closest('[data-admin-prod-id]');
-      const id = row?.dataset.adminProdId;
-      const prod = PRODUCTS.find(p => p.id === id);
-      if (!prod) return;
+      // Image preview & compression for new product
+      let newProductImageBase64 = '';
+      document.getElementById('add-img-file')?.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
 
-      if (confirm(`هل أنت متأكد من حذف المنتج: "${prod.name.ar}" من الصفحة؟`)) {
-        PRODUCTS = PRODUCTS.filter(p => p.id !== id);
-        delete cart[id];
-        saveProductsToStorage();
-        showToast('تم حذف المنتج بنجاح.');
-      }
-    });
-
-    // Image preview & compression for new product
-    let newProductImageBase64 = '';
-    document.getElementById('add-img-file')?.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxDim = 800;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-            else { w = Math.round((w * maxDim) / h); h = maxDim; }
-          }
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          newProductImageBase64 = canvas.toDataURL('image/webp', 0.9);
-          
-          const previewBox = document.getElementById('add-img-preview-box');
-          if (previewBox) {
-            previewBox.innerHTML = `<img src="${newProductImageBase64}" class="w-full h-full object-contain" />`;
-          }
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxDim = 800;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            newProductImageBase64 = canvas.toDataURL('image/webp', 0.9);
+            
+            const previewBox = document.getElementById('add-img-preview-box');
+            if (previewBox) {
+              previewBox.innerHTML = `<img src="${newProductImageBase64}" class="w-full h-full object-contain" />`;
+            }
+          };
+          img.src = event.target.result;
         };
-        img.src = event.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // Add New Product Form Submit
-    document.getElementById('admin-add-product-form')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nameAr = document.getElementById('add-name-ar').value.trim();
-      const nameEn = document.getElementById('add-name-en').value.trim();
-      const price = Number(document.getElementById('add-price').value);
-      const volume = document.getElementById('add-volume').value.trim();
-      const category = document.getElementById('add-category').value;
-      const eda = document.getElementById('add-eda').value.trim();
-      const activesStr = document.getElementById('add-actives').value.trim();
-      const timeline = document.getElementById('add-timeline').value.trim();
-      const desc = document.getElementById('add-desc').value.trim();
-
-      const newId = 'prod_' + Date.now();
-      const fallbackImg = PRODUCTS[0]?.img || '';
-      const finalImg = newProductImageBase64 || fallbackImg;
-
-      const newProduct = {
-        id: newId,
-        category: category,
-        price: price,
-        volume: volume,
-        eda: eda || 'COSMTOL-PENDING',
-        img: finalImg,
-        name: { ar: nameAr, en: nameEn },
-        role: { ar: 'عناية فائقة متطورة', en: 'Advanced Targeted Care' },
-        timeline: { ar: timeline || 'نتائج مرئية سريعة', en: 'Visible Fast Results' },
-        shortDesc: { ar: desc || nameAr, en: nameEn },
-        desc: { ar: desc || nameAr, en: nameEn },
-        keyActives: activesStr ? activesStr.split('،').map(s => s.trim()).filter(Boolean) : ['حمض الهيالورونيك', 'فيتامين C'],
-        benefits: [
-          { ar: 'ترطيب عميق ونضارة فورية', en: 'Deep hydration and instant glow' },
-          { ar: 'تحسين ملمس البشرة ومرونتها', en: 'Improves skin elasticity' }
-        ]
-      };
-
-      PRODUCTS.push(newProduct);
-      saveProductsToStorage();
-      
-      e.target.reset();
-      newProductImageBase64 = '';
-      const previewBox = document.getElementById('add-img-preview-box');
-      if (previewBox) previewBox.innerHTML = '<span class="text-[10px] text-gray-400">معاينة</span>';
-
-      document.querySelector('[data-admin-tab="prices"]')?.click();
-      showToast('تمت إضافة المنتج الجديد بنجاح إلى الصفحة! 🎉');
-    });
-
-    // Admin Tabs Switcher
-    document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const tab = btn.dataset.adminTab;
-        document.querySelectorAll('.admin-tab-btn').forEach(b => {
-          b.classList.remove('border-[#5A8D00]', 'text-[#5A8D00]');
-          b.classList.add('border-transparent', 'text-gray-500');
-        });
-        btn.classList.add('border-[#5A8D00]', 'text-[#5A8D00]');
-        btn.classList.remove('border-transparent', 'text-gray-500');
-
-        document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
-        document.getElementById(`admin-tab-${tab}`)?.classList.remove('hidden');
+        reader.readAsDataURL(file);
       });
+
+      // Add New Product Form Submit
+      document.getElementById('admin-add-product-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameAr = document.getElementById('add-name-ar').value.trim();
+        const nameEn = document.getElementById('add-name-en').value.trim();
+        const price = Number(document.getElementById('add-price').value);
+        const volume = document.getElementById('add-volume').value.trim();
+        const category = document.getElementById('add-category').value;
+        const eda = document.getElementById('add-eda').value.trim();
+        const activesStr = document.getElementById('add-actives').value.trim();
+        const timeline = document.getElementById('add-timeline').value.trim();
+        const desc = document.getElementById('add-desc').value.trim();
+
+        const newId = 'prod_' + Date.now();
+        const fallbackImg = PRODUCTS[0]?.img || '';
+        const finalImg = newProductImageBase64 || fallbackImg;
+
+        const newProduct = {
+          id: newId,
+          category: category,
+          price: price,
+          volume: volume,
+          eda: eda || 'COSMTOL-PENDING',
+          img: finalImg,
+          name: { ar: nameAr, en: nameEn },
+          role: { ar: 'عناية فائقة متطورة', en: 'Advanced Targeted Care' },
+          timeline: { ar: timeline || 'نتائج مرئية سريعة', en: 'Visible Fast Results' },
+          shortDesc: { ar: desc || nameAr, en: nameEn },
+          desc: { ar: desc || nameAr, en: nameEn },
+          keyActives: activesStr ? activesStr.split('،').map(s => s.trim()).filter(Boolean) : ['حمض الهيالورونيك', 'فيتامين C'],
+          benefits: [
+            { ar: 'ترطيب عميق ونضارة فورية', en: 'Deep hydration and instant glow' },
+            { ar: 'تحسين ملمس البشرة ومرونتها', en: 'Improves skin elasticity' }
+          ]
+        };
+
+        PRODUCTS.push(newProduct);
+        saveProductsToStorage();
+        
+        e.target.reset();
+        newProductImageBase64 = '';
+        const previewBox = document.getElementById('add-img-preview-box');
+        if (previewBox) previewBox.innerHTML = '<span class="text-[10px] text-gray-400">معاينة</span>';
+
+        document.querySelector('[data-admin-tab="prices"]')?.click();
+        showToast('تمت إضافة المنتج الجديد بنجاح إلى الصفحة! 🎉');
+      });
+
+      // Admin Tabs Switcher
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.adminTab;
+          document.querySelectorAll('.admin-tab-btn').forEach(b => {
+            b.classList.remove('border-[#5A8D00]', 'text-[#5A8D00]');
+            b.classList.add('border-transparent', 'text-gray-500');
+          });
+          btn.classList.add('border-[#5A8D00]', 'text-[#5A8D00]');
+          btn.classList.remove('border-transparent', 'text-gray-500');
+
+          document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
+          document.getElementById(`admin-tab-${tab}`)?.classList.remove('hidden');
+        });
+      });
+
+      document.getElementById('admin-close-btn')?.addEventListener('click', closeAdminModals);
     });
 
-    // Admin Auth Submit
-    document.getElementById('admin-auth-submit-btn')?.addEventListener('click', () => {
+    let __adminLockCountdownTimer = null;
+    function setAdminAuthError(msg) {
+      const errEl = document.getElementById('admin-auth-error');
+      if (!errEl) return;
+      errEl.textContent = msg;
+      errEl.classList.remove('hidden');
+    }
+    function startLockCountdown(seconds) {
+      if (__adminLockCountdownTimer) clearInterval(__adminLockCountdownTimer);
+      let remaining = Math.max(1, Number(seconds) || 900);
+      const updateMsg = () => {
+        const mins = Math.floor(remaining / 60);
+        const secs = remaining % 60;
+        const formatted = `${mins}:${String(secs).padStart(2, '0')}`;
+        setAdminAuthError(`⛔ تم تجاوز الحد الأقصى للمحاولات الخاطئة. يرجى الانتظار ${formatted} دقيقة قبل المحاولة مجدداً.`);
+      };
+      updateMsg();
+      __adminLockCountdownTimer = setInterval(() => {
+        remaining--;
+        if (remaining <= 0) {
+          clearInterval(__adminLockCountdownTimer);
+          __adminLockCountdownTimer = null;
+          const errEl = document.getElementById('admin-auth-error');
+          if (errEl) errEl.classList.add('hidden');
+        } else {
+          updateMsg();
+        }
+      }, 1000);
+    }
+
+    // Admin Auth Submit (Verified exclusively by Cloudflare Worker against ADMIN_CODE Secret)
+    document.getElementById('admin-auth-submit-btn')?.addEventListener('click', async () => {
+      const submitBtn = document.getElementById('admin-auth-submit-btn');
       const pinInput = document.getElementById('admin-pin-input');
       const errEl = document.getElementById('admin-auth-error');
       const entered = pinInput ? pinInput.value.trim() : '';
 
-      if (entered === getAdminPin()) {
-        sessionStorage.setItem('wadg_admin_logged', 'true');
-        showAdminDashboard();
-      } else {
-        if (errEl) errEl.classList.remove('hidden');
+      if (!entered) {
+        setAdminAuthError('يرجى إدخال الرمز السري');
+        return;
+      }
+      if (errEl) errEl.classList.add('hidden');
+
+      const origText = submitBtn ? submitBtn.textContent : 'دخول';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'جاري التحقق...';
+      }
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          cache: 'no-store',
+          body: JSON.stringify({ code: entered })
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && data.ok) {
+          if (__adminLockCountdownTimer) {
+            clearInterval(__adminLockCountdownTimer);
+            __adminLockCountdownTimer = null;
+          }
+          const loaded = await fetchAndMountAdminDashboard();
+          if (!loaded) {
+            setAdminAuthError('حدث خطأ في تحميل بيانات لوحة التحكم');
+          }
+        } else if (res.status === 429 || data.error === 'locked') {
+          startLockCountdown(data.retryAfterSeconds || 900);
+        } else {
+          const left = typeof data.remainingAttempts === 'number'
+            ? ` (متبقي ${data.remainingAttempts} محاولة)`
+            : '';
+          setAdminAuthError(`الرمز السري غير صحيح، حاول مرة أخرى${left}`);
+        }
+      } catch (err) {
+        setAdminAuthError('تعذر الاتصال بخادم التحقق، يرجى المحاولة عبر رابط الموقع الرسمي.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origText;
+        }
       }
     });
 
@@ -7287,177 +6280,171 @@
     });
 
     document.getElementById('admin-auth-cancel-btn')?.addEventListener('click', closeAdminModals);
-    document.getElementById('admin-close-btn')?.addEventListener('click', closeAdminModals);
 
-    // Save Google Apps Script Settings
-    document.getElementById('admin-gas-save-btn')?.addEventListener('click', () => {
-      const urlVal = document.getElementById('admin-gas-url')?.value.trim();
-      localStorage.setItem('wadg_gas_url', urlVal || 'https://script.google.com/macros/s/AKfycbzjwq3WAq0_hYerlmeZpm9imFQViYlFwzoUPxX_4EDNrRRjQ4mMKwW0ff_apAVtMOad/exec');
-      showToast('تم حفظ رابط سيستم جوجل سكريبت بنجاح! 📊');
-    });
+    onAdminDomReady(() => {
+      // Save Google Apps Script Settings
+      document.getElementById('admin-gas-save-btn')?.addEventListener('click', () => {
+        const urlVal = document.getElementById('admin-gas-url')?.value.trim();
+        localStorage.setItem('wadg_gas_url', urlVal || 'https://script.google.com/macros/s/AKfycbzjwq3WAq0_hYerlmeZpm9imFQViYlFwzoUPxX_4EDNrRRjQ4mMKwW0ff_apAVtMOad/exec');
+        showToast('تم حفظ رابط سيستم جوجل سكريبت بنجاح! 📊');
+      });
 
-    // Test Google Apps Script Order
-    document.getElementById('admin-gas-test-btn')?.addEventListener('click', async () => {
-      const urlVal = document.getElementById('admin-gas-url')?.value.trim() || localStorage.getItem('wadg_gas_url') || 'https://script.google.com/macros/s/AKfycbzjwq3WAq0_hYerlmeZpm9imFQViYlFwzoUPxX_4EDNrRRjQ4mMKwW0ff_apAVtMOad/exec';
-      const statusEl = document.getElementById('admin-gas-status');
+      // Test Google Apps Script Order
+      document.getElementById('admin-gas-test-btn')?.addEventListener('click', async () => {
+        const urlVal = document.getElementById('admin-gas-url')?.value.trim() || localStorage.getItem('wadg_gas_url') || 'https://script.google.com/macros/s/AKfycbzjwq3WAq0_hYerlmeZpm9imFQViYlFwzoUPxX_4EDNrRRjQ4mMKwW0ff_apAVtMOad/exec';
+        const statusEl = document.getElementById('admin-gas-status');
 
-      if (!urlVal) {
-        alert('يرجى إدخال رابط جوجل سكريبت أولاً.');
-        return;
-      }
+        if (!urlVal) {
+          alert('يرجى إدخال رابط جوجل سكريبت أولاً.');
+          return;
+        }
 
-      if (statusEl) {
-        statusEl.className = 'text-[11px] font-bold text-amber-600 block mt-2';
-        statusEl.textContent = '⏳ جاري إرسال الطلب التجريبي إلى شيت الشركة...';
-        statusEl.classList.remove('hidden');
-      }
+        if (statusEl) {
+          statusEl.className = 'text-[11px] font-bold text-amber-600 block mt-2';
+          statusEl.textContent = '⏳ جاري إرسال الطلب التجريبي إلى شيت الشركة...';
+          statusEl.classList.remove('hidden');
+        }
 
-      const testPayload = {
-        orderId: 'TEST-WADG-' + Math.floor(1000 + Math.random() * 9000),
-        timestamp: new Date().toISOString(),
-        date: new Date().toLocaleString('ar-EG'),
-        customer: {
+        const testPayload = {
+          orderId: 'TEST-WADG-' + Math.floor(1000 + Math.random() * 9000),
+          timestamp: new Date().toISOString(),
+          date: new Date().toLocaleString('ar-EG'),
+          customer: {
+            name: 'طلب تجريبي - اختبار سيستم الشركة',
+            phone: '01030853611',
+            address: 'مقر الشركة الرئيسي - طلب تجريبي',
+            notes: 'تم إرسال هذا الطلب لاختبار الربط التلقائي مع شيت وجداول الشركة'
+          },
           name: 'طلب تجريبي - اختبار سيستم الشركة',
           phone: '01030853611',
           address: 'مقر الشركة الرئيسي - طلب تجريبي',
-          notes: 'تم إرسال هذا الطلب لاختبار الربط التلقائي مع شيت وجداول الشركة'
-        },
-        name: 'طلب تجريبي - اختبار سيستم الشركة',
-        phone: '01030853611',
-        address: 'مقر الشركة الرئيسي - طلب تجريبي',
-        notes: 'تم إرسال هذا الطلب لاختبار الربط التلقائي مع شيت وجداول الشركة',
-        items: [{ name: 'سيروم الوجه التجريبي', price: 600, qty: 1, total: 600 }],
-        itemsSummary: 'سيروم الوجه التجريبي (1x)',
-        total: 600,
-        grandTotal: 600,
-        status: 'طلب تجريبي'
-      };
+          notes: 'تم إرسال هذا الطلب لاختبار الربط التلقائي مع شيت وجداول الشركة',
+          items: [{ name: 'سيروم الوجه التجريبي', price: 600, qty: 1, total: 600 }],
+          itemsSummary: 'سيروم الوجه التجريبي (1x)',
+          total: 600,
+          grandTotal: 600,
+          status: 'طلب تجريبي'
+        };
 
-      try {
-        await fetch(urlVal, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(testPayload)
-        });
-        if (statusEl) {
-          statusEl.className = 'text-[11px] font-bold text-[#5A8D00] block mt-2';
-          statusEl.textContent = '✅ تم إرسال الطلب التجريبي بنجاح! راجع شيت الشركة الآن لتتأكد من نزول السطر الجديد.';
-        }
-        showToast('تم إرسال الطلب التجريبي إلى جوجل سكريبت بنجاح! 📊');
-      } catch (err) {
-        console.error('GAS Test error:', err);
-        if (statusEl) {
-          statusEl.className = 'text-[11px] font-bold text-red-500 block mt-2';
-          statusEl.textContent = '❌ حدث خطأ أثناء الإرسال: ' + err.message;
-        }
-      }
-    });
-
-    // Save Telegram credentials
-    document.getElementById('admin-tg-save-btn')?.addEventListener('click', () => {
-      const token = document.getElementById('admin-tg-token')?.value.trim();
-      const chatId = document.getElementById('admin-tg-chatid')?.value.trim();
-      localStorage.setItem('wadg_tg_token', token);
-      localStorage.setItem('wadg_tg_chat_id', chatId);
-      showToast('تم حفظ إعدادات بوت تليجرام بنجاح! ✅');
-    });
-
-    // Test Telegram Notification
-    document.getElementById('admin-tg-test-btn')?.addEventListener('click', async () => {
-      const token = document.getElementById('admin-tg-token')?.value.trim() || localStorage.getItem('wadg_tg_token');
-      const chatId = document.getElementById('admin-tg-chatid')?.value.trim() || localStorage.getItem('wadg_tg_chat_id');
-      const statusEl = document.getElementById('admin-tg-status');
-
-      if (!token || !chatId) {
-        alert('يرجى كتابة Bot Token و Chat ID أولاً.');
-        return;
-      }
-
-      if (statusEl) {
-        statusEl.className = 'text-[11px] font-bold text-gray-600 block';
-        statusEl.textContent = '⏳ جاري إرسال الإشعار التجريبي...';
-      }
-
-      try {
-        const text = `🔔 <b>إشعار تجريبي ناجح من متجر WADG TECH!</b>\n` +
-          `━━━━━━━━━━━━━━━━━━━\n` +
-          `✅ تم ربط البوت بصفحة الهبوط بنجاح.\n` +
-          `📦 ستصلك جميع طلبات العملاء فوراً على هذا الحساب بمجرد ضغط العميل على تأكيد الطلب!`;
-
-        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: chatId, text: text, parse_mode: 'HTML' })
-        });
-        const data = await res.json();
-        if (data.ok) {
+        try {
+          await fetch(urlVal, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(testPayload)
+          });
           if (statusEl) {
-            statusEl.className = 'text-[11px] font-bold text-green-600 block';
-            statusEl.textContent = '✅ وصلك الإشعار على تليجرام بنجاح! الربط سليم 100%.';
+            statusEl.className = 'text-[11px] font-bold text-[#5A8D00] block mt-2';
+            statusEl.textContent = '✅ تم إرسال الطلب التجريبي بنجاح! راجع شيت الشركة الآن لتتأكد من نزول السطر الجديد.';
           }
-          showToast('تم إرسال الإشعار التجريبي لتليجرام بنجاح! تفقد هاتفك 📲');
-        } else {
+          showToast('تم إرسال الطلب التجريبي إلى جوجل سكريبت بنجاح! 📊');
+        } catch (err) {
+          console.error('GAS Test error:', err);
+          if (statusEl) {
+            statusEl.className = 'text-[11px] font-bold text-red-500 block mt-2';
+            statusEl.textContent = '❌ حدث خطأ أثناء الإرسال: ' + err.message;
+          }
+        }
+      });
+
+      // Save Telegram credentials
+      document.getElementById('admin-tg-save-btn')?.addEventListener('click', () => {
+        const token = document.getElementById('admin-tg-token')?.value.trim();
+        const chatId = document.getElementById('admin-tg-chatid')?.value.trim();
+        localStorage.setItem('wadg_tg_token', token);
+        localStorage.setItem('wadg_tg_chat_id', chatId);
+        showToast('تم حفظ إعدادات بوت تليجرام بنجاح! ✅');
+      });
+
+      // Test Telegram Notification
+      document.getElementById('admin-tg-test-btn')?.addEventListener('click', async () => {
+        const token = document.getElementById('admin-tg-token')?.value.trim() || localStorage.getItem('wadg_tg_token');
+        const chatId = document.getElementById('admin-tg-chatid')?.value.trim() || localStorage.getItem('wadg_tg_chat_id');
+        const statusEl = document.getElementById('admin-tg-status');
+
+        if (!token || !chatId) {
+          alert('يرجى كتابة Bot Token و Chat ID أولاً.');
+          return;
+        }
+
+        if (statusEl) {
+          statusEl.className = 'text-[11px] font-bold text-gray-600 block';
+          statusEl.textContent = '⏳ جاري إرسال الإشعار التجريبي...';
+        }
+
+        try {
+          const text = `🔔 <b>إشعار تجريبي ناجح من متجر WADG TECH!</b>\n` +
+            `━━━━━━━━━━━━━━━━━━━\n` +
+            `✅ تم ربط البوت بصفحة الهبوط بنجاح.\n` +
+            `📦 ستصلك جميع طلبات العملاء فوراً على هذا الحساب بمجرد ضغط العميل على تأكيد الطلب!`;
+
+          const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: chatId, text: text, parse_mode: 'HTML' })
+          });
+          const data = await res.json();
+          if (data.ok) {
+            if (statusEl) {
+              statusEl.className = 'text-[11px] font-bold text-green-600 block';
+              statusEl.textContent = '✅ وصلك الإشعار على تليجرام بنجاح! الربط سليم 100%.';
+            }
+            showToast('تم إرسال الإشعار التجريبي لتليجرام بنجاح! تفقد هاتفك 📲');
+          } else {
+            if (statusEl) {
+              statusEl.className = 'text-[11px] font-bold text-red-600 block';
+              statusEl.textContent = '❌ فشل الإرسال: ' + (data.description || 'تأكد من صحة التوكن وChat ID وتأكد من ضغط Start في البوت أولاً.');
+            }
+          }
+        } catch (err) {
           if (statusEl) {
             statusEl.className = 'text-[11px] font-bold text-red-600 block';
-            statusEl.textContent = '❌ فشل الإرسال: ' + (data.description || 'تأكد من صحة التوكن وChat ID وتأكد من ضغط Start في البوت أولاً.');
+            statusEl.textContent = '❌ خطأ في الاتصال: تأكد من اتصال الإنترنت وصحة الرموز.';
           }
         }
-      } catch (err) {
-        if (statusEl) {
-          statusEl.className = 'text-[11px] font-bold text-red-600 block';
-          statusEl.textContent = '❌ خطأ في الاتصال: تأكد من اتصال الإنترنت وصحة الرموز.';
+      });
+
+      // Save WhatsApp Customer Service Number
+      document.getElementById('admin-save-whatsapp-btn')?.addEventListener('click', () => {
+        const input = document.getElementById('admin-whatsapp-number-input');
+        const val = input ? input.value.trim() : '';
+        if (!val) {
+          alert('يرجى إدخال رقم هاتف الواتساب.');
+          return;
         }
-      }
-    });
+        localStorage.setItem('wadg_whatsapp_number', val);
+        applyWhatsAppNumber(val);
 
-    // Save WhatsApp Customer Service Number
-    document.getElementById('admin-save-whatsapp-btn')?.addEventListener('click', () => {
-      const input = document.getElementById('admin-whatsapp-number-input');
-      const val = input ? input.value.trim() : '';
-      if (!val) {
-        alert('يرجى إدخال رقم هاتف الواتساب.');
-        return;
-      }
-      localStorage.setItem('wadg_whatsapp_number', val);
-      applyWhatsAppNumber(val);
+        const statusEl = document.getElementById('admin-whatsapp-status');
+        if (statusEl) {
+          statusEl.textContent = '✓ تم حفظ وتحديث رقم الواتساب في كامل الموقع بنجاح!';
+          statusEl.classList.remove('hidden');
+          setTimeout(() => statusEl.classList.add('hidden'), 4000);
+        }
+        showToast('تم تحديث وحفظ رقم واتساب خدمة العملاء بنجاح! 💬✅');
+      });
 
-      const statusEl = document.getElementById('admin-whatsapp-status');
-      if (statusEl) {
-        statusEl.textContent = '✓ تم حفظ وتحديث رقم الواتساب في كامل الموقع بنجاح!';
-        statusEl.classList.remove('hidden');
-        setTimeout(() => statusEl.classList.add('hidden'), 4000);
-      }
-      showToast('تم تحديث وحفظ رقم واتساب خدمة العملاء بنجاح! 💬✅');
-    });
+      // Factory Reset
+      document.getElementById('admin-reset-defaults-btn')?.addEventListener('click', () => {
+        if (confirm('هل أنت متأكد من استعادة جميع المنتجات والأسعار الافتراضية؟ سيتم مسح أي تعديلات قمت بها.')) {
+          localStorage.removeItem('wadg_custom_products');
+          PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+          saveProductsToStorage();
+          showToast('تمت استعادة الإعدادات الأصلية بنجاح.');
+        }
+      });
 
-    // Change Admin PIN
-    document.getElementById('admin-change-pin-btn')?.addEventListener('click', () => {
-      const newPin = document.getElementById('admin-new-pin-input')?.value.trim();
-      if (newPin && newPin.length >= 4) {
-        localStorage.setItem('wadg_admin_pin', newPin);
-        document.getElementById('admin-new-pin-input').value = '';
-        showToast('تم تحديث الرمز السري للمسؤول بنجاح!');
-      } else {
-        alert('يرجى إدخال رمز سري مكون من 4 خانات على الأقل.');
-      }
-    });
-
-    // Factory Reset
-    document.getElementById('admin-reset-defaults-btn')?.addEventListener('click', () => {
-      if (confirm('هل أنت متأكد من استعادة جميع المنتجات والأسعار الافتراضية؟ سيتم مسح أي تعديلات قمت بها.')) {
-        localStorage.removeItem('wadg_custom_products');
-        PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-        saveProductsToStorage();
-        showToast('تمت استعادة الإعدادات الأصلية بنجاح.');
-      }
-    });
-
-    // Admin Logout
-    document.getElementById('admin-logout-btn')?.addEventListener('click', () => {
-      sessionStorage.removeItem('wadg_admin_logged');
-      closeAdminModals();
-      showToast('تم تسجيل الخروج من لوحة التحكم.');
+      // Admin Logout
+      document.getElementById('admin-logout-btn')?.addEventListener('click', async () => {
+        try {
+          await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' });
+        } catch {}
+        const adminModal = document.getElementById('admin-modal');
+        if (adminModal) adminModal.innerHTML = '';
+        __wadgAdminDomReady = false;
+        closeAdminModals();
+        showToast('تم تسجيل الخروج من لوحة التحكم.');
+      });
     });
 
     // EXPORT STANDALONE UPDATED HTML FILE — يحفظ الفيديوهات مباشرة داخل الـ HTML
@@ -7480,8 +6467,10 @@
       textEl.textContent = message;
     }
 
-    document.getElementById('admin-sync-status-close')?.addEventListener('click', () => {
-      document.getElementById('admin-sync-status-bar')?.classList.add('hidden');
+    onAdminDomReady(() => {
+      document.getElementById('admin-sync-status-close')?.addEventListener('click', () => {
+        document.getElementById('admin-sync-status-bar')?.classList.add('hidden');
+      });
     });
 
     function formatGitHubError(status, message) {
@@ -7670,12 +6659,10 @@
         }
 
         if (!fullHtml) {
-          fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          fullHtml = serializeCleanPageHtml();
           // Strip any Chrome extension injected scripts & attributes
           fullHtml = fullHtml.replace(/<script[^>]*src="chrome-extension:\/\/[^"]*"[^>]*>[\s\S]*?<\/script>/gi, '');
           fullHtml = fullHtml.replace(/\s+(?:bis_register|__processed_[^=\s>]+)="[^"]*"/gi, '');
-          fullHtml = fullHtml.replace(/<div id="admin-modal"[^>]*>/, '<div id="admin-modal" class="fixed inset-0 z-[99999] hidden items-center justify-center p-3 sm:p-4 bg-gray-900/70 backdrop-blur-sm">');
-          fullHtml = fullHtml.replace(/<div id="admin-auth-modal"[^>]*>/, '<div id="admin-auth-modal" class="fixed inset-0 z-[99999] hidden items-center justify-center p-4 bg-gray-900/70 backdrop-blur-sm">');
           fullHtml = fullHtml.replace(/<div id="admin-sync-status-bar"[^>]*>/, '<div id="admin-sync-status-bar" class="hidden px-4 sm:px-6 py-2.5 text-xs font-bold flex items-center justify-between gap-2 border-b shrink-0">');
           fullHtml = fullHtml.replace(/<div id="toast"[^>]*>/, '<div id="toast" class="fixed bottom-5 inset-x-0 mx-auto w-fit max-w-[92vw] text-center z-[100001] hidden px-5 py-3 rounded-xl bg-[#111827] text-white text-sm font-semibold shadow-2xl border border-white/15">');
           fullHtml = fullHtml.replace(/<div id="ai-chat-window"[^>]*>/, '<div id="ai-chat-window" class="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:start-6 sm:bottom-6 z-50 hidden sm:w-[410px] h-[540px] max-h-[82vh] flex-col rounded-3xl bg-white shadow-2xl border border-gray-200 overflow-hidden transition-all duration-300 animate-fade-in print:hidden">');
@@ -7837,124 +6824,122 @@
       }
     }
 
-    // Bind sync buttons
-    document.getElementById('admin-sync-github-tab1-btn')?.addEventListener('click', () => syncToGitHub());
-    document.getElementById('admin-sync-github-tab3-btn')?.addEventListener('click', () => syncToGitHub());
+    onAdminDomReady(() => {
+      // Bind sync buttons
+      document.getElementById('admin-sync-github-tab1-btn')?.addEventListener('click', () => syncToGitHub());
+      document.getElementById('admin-sync-github-tab3-btn')?.addEventListener('click', () => syncToGitHub());
 
-    // Bind GitHub Token Save button
-    document.getElementById('admin-save-github-token-btn')?.addEventListener('click', () => {
-      const val = cleanGitHubToken(document.getElementById('admin-github-token-input')?.value);
-      if (!val) {
-        setAdminSyncBanner('warn', '⚠️ يرجى إدخال رمز GitHub Token أولاً');
-        showToast('⚠️ يرجى إدخال رمز GitHub Token أولاً');
-        return;
-      }
-      if (/[^\x21-\x7E]/.test(val)) {
-        const msg = '⚠️ الرمز يحتوي على حروف غير صالحة. تأكد من لصق الرمز الإنجليزي (ghp_ أو github_pat_).';
-        setAdminSyncBanner('error', msg);
-        showToast(msg, 6000);
-        return;
-      }
-      localStorage.setItem('wadg_github_token', val);
-      const ghStatus = document.getElementById('admin-github-token-status');
-      if (ghStatus) {
-        ghStatus.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300';
-        ghStatus.textContent = 'مربوط ومحفوظ ✅';
-      }
-      const okSave = '✅ تم حفظ رمز GitHub Token بنجاح! اضغط على زر (🔍 اختبار) للتأكد من الصلاحيات';
-      setAdminSyncBanner('success', okSave);
-      showToast(okSave, 5000);
-    });
+      // Bind GitHub Token Save button
+      document.getElementById('admin-save-github-token-btn')?.addEventListener('click', () => {
+        const val = cleanGitHubToken(document.getElementById('admin-github-token-input')?.value);
+        if (!val) {
+          setAdminSyncBanner('warn', '⚠️ يرجى إدخال رمز GitHub Token أولاً');
+          showToast('⚠️ يرجى إدخال رمز GitHub Token أولاً');
+          return;
+        }
+        if (/[^\x21-\x7E]/.test(val)) {
+          const msg = '⚠️ الرمز يحتوي على حروف غير صالحة. تأكد من لصق الرمز الإنجليزي (ghp_ أو github_pat_).';
+          setAdminSyncBanner('error', msg);
+          showToast(msg, 6000);
+          return;
+        }
+        localStorage.setItem('wadg_github_token', val);
+        const ghStatus = document.getElementById('admin-github-token-status');
+        if (ghStatus) {
+          ghStatus.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300';
+          ghStatus.textContent = 'مربوط ومحفوظ ✅';
+        }
+        const okSave = '✅ تم حفظ رمز GitHub Token بنجاح! اضغط على زر (🔍 اختبار) للتأكد من الصلاحيات';
+        setAdminSyncBanner('success', okSave);
+        showToast(okSave, 5000);
+      });
 
-    // Bind GitHub Token Test button
-    document.getElementById('admin-test-github-token-btn')?.addEventListener('click', async () => {
-      const inputVal = cleanGitHubToken(document.getElementById('admin-github-token-input')?.value);
-      const storedVal = cleanGitHubToken(localStorage.getItem('wadg_github_token'));
-      const rawToken = inputVal || storedVal;
-      if (!rawToken) {
-        setAdminSyncBanner('warn', '⚠️ يرجى إدخال رمز GitHub Token أولاً لتجريبه');
-        showToast('⚠️ يرجى إدخال رمز GitHub Token أولاً لتجريبه');
-        return;
-      }
-      if (/[^\x21-\x7E]/.test(rawToken)) {
-        const msg = '❌ الرمز يحتوي على حروف غير إنجليزية أو غير صالحة.';
-        setAdminSyncBanner('error', msg);
-        showToast(msg, 6000);
-        return;
-      }
-      if (inputVal && inputVal !== storedVal) {
-        localStorage.setItem('wadg_github_token', inputVal);
-      }
-      setAdminSyncBanner('info', '⏳ جاري اختبار الاتصال مع GitHub والتحقق من الصلاحيات...');
-      showToast('⏳ جاري اختبار الاتصال مع GitHub والتحقق من الصلاحيات...');
-      try {
-        const authHeader = rawToken.startsWith('Bearer ') ? rawToken : `Bearer ${rawToken}`;
-        const res = await fetch(`https://api.github.com/repos/husseinfawzy170-cloud/wadgtech?_t=${Date.now()}`, {
-          headers: {
-            'Authorization': authHeader,
-            'Accept': 'application/vnd.github+json'
-          }
-        });
-        if (res.ok) {
-          const data = await res.json();
-          const canPush = data.permissions ? data.permissions.push : true;
-          if (canPush) {
-            const msg = '✅ الرمز متصل بنجاح 100% ولديه كامل صلاحيات النشر والتحديث! يمكنك الضغط على النشر الآن 🚀';
-            setAdminSyncBanner('success', msg);
-            showToast(msg, 6000);
-            const ghStatus = document.getElementById('admin-github-token-status');
-            if (ghStatus) {
-              ghStatus.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300';
-              ghStatus.textContent = 'جاهز ومتصل بنجاح ✅';
+      // Bind GitHub Token Test button
+      document.getElementById('admin-test-github-token-btn')?.addEventListener('click', async () => {
+        const inputVal = cleanGitHubToken(document.getElementById('admin-github-token-input')?.value);
+        const storedVal = cleanGitHubToken(localStorage.getItem('wadg_github_token'));
+        const rawToken = inputVal || storedVal;
+        if (!rawToken) {
+          setAdminSyncBanner('warn', '⚠️ يرجى إدخال رمز GitHub Token أولاً لتجريبه');
+          showToast('⚠️ يرجى إدخال رمز GitHub Token أولاً لتجريبه');
+          return;
+        }
+        if (/[^\x21-\x7E]/.test(rawToken)) {
+          const msg = '❌ الرمز يحتوي على حروف غير إنجليزية أو غير صالحة.';
+          setAdminSyncBanner('error', msg);
+          showToast(msg, 6000);
+          return;
+        }
+        if (inputVal && inputVal !== storedVal) {
+          localStorage.setItem('wadg_github_token', inputVal);
+        }
+        setAdminSyncBanner('info', '⏳ جاري اختبار الاتصال مع GitHub والتحقق من الصلاحيات...');
+        showToast('⏳ جاري اختبار الاتصال مع GitHub والتحقق من الصلاحيات...');
+        try {
+          const authHeader = rawToken.startsWith('Bearer ') ? rawToken : `Bearer ${rawToken}`;
+          const res = await fetch(`https://api.github.com/repos/husseinfawzy170-cloud/wadgtech?_t=${Date.now()}`, {
+            headers: {
+              'Authorization': authHeader,
+              'Accept': 'application/vnd.github+json'
+            }
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const canPush = data.permissions ? data.permissions.push : true;
+            if (canPush) {
+              const msg = '✅ الرمز متصل بنجاح 100% ولديه كامل صلاحيات النشر والتحديث! يمكنك الضغط على النشر الآن 🚀';
+              setAdminSyncBanner('success', msg);
+              showToast(msg, 6000);
+              const ghStatus = document.getElementById('admin-github-token-status');
+              if (ghStatus) {
+                ghStatus.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300';
+                ghStatus.textContent = 'جاهز ومتصل بنجاح ✅';
+              }
+            } else {
+              const msg = '⚠️ الرمز متصل لكنه للقراءة فقط وينقصه صلاحية (repo) للكتابة والنشر.';
+              setAdminSyncBanner('warn', msg);
+              showToast(msg, 7000);
             }
           } else {
-            const msg = '⚠️ الرمز متصل لكنه للقراءة فقط وينقصه صلاحية (repo) للكتابة والنشر.';
-            setAdminSyncBanner('warn', msg);
-            showToast(msg, 7000);
+            const err = await res.json().catch(() => ({}));
+            const reason = formatGitHubError(res.status, err.message);
+            const msg = `❌ اختبار الرمز (${res.status}): ${reason}`;
+            setAdminSyncBanner('error', msg);
+            showToast(msg, 8000);
           }
-        } else {
-          const err = await res.json().catch(() => ({}));
-          const reason = formatGitHubError(res.status, err.message);
-          const msg = `❌ اختبار الرمز (${res.status}): ${reason}`;
+        } catch (e) {
+          const msg = `❌ تعذر الاتصال بـ GitHub: ${e.message}`;
           setAdminSyncBanner('error', msg);
-          showToast(msg, 8000);
+          showToast(msg, 6000);
         }
-      } catch (e) {
-        const msg = `❌ تعذر الاتصال بـ GitHub: ${e.message}`;
-        setAdminSyncBanner('error', msg);
-        showToast(msg, 6000);
-      }
-    });
+      });
 
-    // Bind Direct Seasonal Theme Publish buttons (publishes current toggle state: ON or OFF)
-    document.getElementById('admin-publish-eid-btn')?.addEventListener('click', async () => {
-      const toggleEl = document.getElementById('admin-eid-mode-toggle');
-      const checked = toggleEl ? toggleEl.checked : document.body.classList.contains('eid-active');
-      setEidMode(checked, false, true);
-      await syncToGitHub();
-    });
+      // Bind Direct Seasonal Theme Publish buttons (publishes current toggle state: ON or OFF)
+      document.getElementById('admin-publish-eid-btn')?.addEventListener('click', async () => {
+        const toggleEl = document.getElementById('admin-eid-mode-toggle');
+        const checked = toggleEl ? toggleEl.checked : document.body.classList.contains('eid-active');
+        setEidMode(checked, false, true);
+        await syncToGitHub();
+      });
 
-    document.getElementById('admin-publish-christmas-btn')?.addEventListener('click', async () => {
-      const toggleEl = document.getElementById('admin-christmas-mode-toggle');
-      const checked = toggleEl ? toggleEl.checked : document.body.classList.contains('christmas-active');
-      setChristmasMode(checked, false, true);
-      await syncToGitHub();
-    });
+      document.getElementById('admin-publish-christmas-btn')?.addEventListener('click', async () => {
+        const toggleEl = document.getElementById('admin-christmas-mode-toggle');
+        const checked = toggleEl ? toggleEl.checked : document.body.classList.contains('christmas-active');
+        setChristmasMode(checked, false, true);
+        await syncToGitHub();
+      });
 
-    document.getElementById('admin-export-html-btn')?.addEventListener('click', async () => {
-      showToast('⏳ جاري تجميع كل البيانات وحفظ الفيديوهات...');
-      await new Promise(r => setTimeout(r, 300));
+      document.getElementById('admin-export-html-btn')?.addEventListener('click', async () => {
+        showToast('⏳ جاري تجميع كل البيانات وحفظ الفيديوهات...');
+        await new Promise(r => setTimeout(r, 300));
 
-      let fullHtml = document.documentElement.outerHTML;
-      fullHtml = '<!DOCTYPE html>\n' + fullHtml;
+        let fullHtml = serializeCleanPageHtml();
 
-      // ── ضمان إغلاق مودالات الأدمن والشات عند التصدير ──
-      fullHtml = fullHtml.replace(/<div id="admin-modal"[^>]*>/, '<div id="admin-modal" class="fixed inset-0 z-[99999] hidden items-center justify-center p-3 sm:p-4 bg-gray-900/70 backdrop-blur-sm">');
-      fullHtml = fullHtml.replace(/<div id="admin-auth-modal"[^>]*>/, '<div id="admin-auth-modal" class="fixed inset-0 z-[99999] hidden items-center justify-center p-4 bg-gray-900/70 backdrop-blur-sm">');
-      fullHtml = fullHtml.replace(/<div id="admin-sync-status-bar"[^>]*>/, '<div id="admin-sync-status-bar" class="hidden px-4 sm:px-6 py-2.5 text-xs font-bold flex items-center justify-between gap-2 border-b shrink-0">');
-      fullHtml = fullHtml.replace(/<div id="toast"[^>]*>/, '<div id="toast" class="fixed bottom-5 inset-x-0 mx-auto w-fit max-w-[92vw] text-center z-[100001] hidden px-5 py-3 rounded-xl bg-[#111827] text-white text-sm font-semibold shadow-2xl border border-white/15">');
-      fullHtml = fullHtml.replace(/<div id="ai-chat-window"[^>]*>/, '<div id="ai-chat-window" class="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:start-6 sm:bottom-6 z-50 hidden sm:w-[410px] h-[540px] max-h-[82vh] flex-col rounded-3xl bg-white shadow-2xl border border-gray-200 overflow-hidden transition-all duration-300 animate-fade-in print:hidden">');
-      fullHtml = fullHtml.replace(/<div id="ai-chat-launcher"[^>]*>/, '<div id="ai-chat-launcher" class="fixed bottom-5 start-5 z-40 flex items-center gap-2 group print:hidden">');
+        // ── ضمان إغلاق مودالات الأدمن والشات عند التصدير ──
+        fullHtml = fullHtml.replace(/<div id="admin-sync-status-bar"[^>]*>/, '<div id="admin-sync-status-bar" class="hidden px-4 sm:px-6 py-2.5 text-xs font-bold flex items-center justify-between gap-2 border-b shrink-0">');
+        fullHtml = fullHtml.replace(/<div id="toast"[^>]*>/, '<div id="toast" class="fixed bottom-5 inset-x-0 mx-auto w-fit max-w-[92vw] text-center z-[100001] hidden px-5 py-3 rounded-xl bg-[#111827] text-white text-sm font-semibold shadow-2xl border border-white/15">');
+        fullHtml = fullHtml.replace(/<div id="ai-chat-window"[^>]*>/, '<div id="ai-chat-window" class="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:start-6 sm:bottom-6 z-50 hidden sm:w-[410px] h-[540px] max-h-[82vh] flex-col rounded-3xl bg-white shadow-2xl border border-gray-200 overflow-hidden transition-all duration-300 animate-fade-in print:hidden">');
+        fullHtml = fullHtml.replace(/<div id="ai-chat-launcher"[^>]*>/, '<div id="ai-chat-launcher" class="fixed bottom-5 start-5 z-40 flex items-center gap-2 group print:hidden">');
 
       // ── تحديث المنتجات ──
       const prodRegex = /const DEFAULT_PRODUCTS = \[[\s\S]*?\];/;
@@ -8079,6 +7064,7 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast('✅ تم حفظ الصفحة بالكامل مع الفيديوهات! الآن استبدل الملف القديم بالملف الجديد. 📥');
+      });
     });
 
     // 1. Triple click on company logo (3 نقرات متتالية على اللوجو)
@@ -8769,97 +7755,99 @@ CRITICAL RULES:
       }
 
       // Gemini Settings in Admin Panel
-      const saveGeminiBtn = document.getElementById('admin-save-gemini-btn');
-      const testGeminiBtn = document.getElementById('admin-test-gemini-btn');
-      const geminiInput = document.getElementById('admin-gemini-key-input');
-      const geminiStatus = document.getElementById('admin-gemini-status');
+      onAdminDomReady(() => {
+        const saveGeminiBtn = document.getElementById('admin-save-gemini-btn');
+        const testGeminiBtn = document.getElementById('admin-test-gemini-btn');
+        const geminiInput = document.getElementById('admin-gemini-key-input');
+        const geminiStatus = document.getElementById('admin-gemini-status');
 
-      if (geminiInput) {
-        const savedKey = localStorage.getItem('wadg_gemini_api_key');
-        if (savedKey) geminiInput.value = savedKey;
-      }
+        if (geminiInput) {
+          const savedKey = localStorage.getItem('wadg_gemini_api_key');
+          if (savedKey) geminiInput.value = savedKey;
+        }
 
-      if (saveGeminiBtn && geminiInput) {
-        saveGeminiBtn.addEventListener('click', () => {
-          const val = geminiInput.value.trim();
-          if (val) {
-            localStorage.setItem('wadg_gemini_api_key', val);
-            showToast('✅ تم حفظ مفتاح Google Gemini بنجاح!');
-          } else {
-            localStorage.removeItem('wadg_gemini_api_key');
-            showToast('تمت إزالة المفتاح (الشات سيعمل بالنظام المدمج المجاني 100%).');
-          }
-        });
-      }
-
-      if (testGeminiBtn && geminiInput) {
-        testGeminiBtn.addEventListener('click', async () => {
-          const val = geminiInput.value.trim();
-          if (!val) {
-            alert('يرجى لصق مفتاح API أولاً لتجربة الاتصال.');
-            return;
-          }
-          if (geminiStatus) {
-            geminiStatus.classList.remove('hidden');
-            geminiStatus.className = 'text-[11px] font-bold text-purple-700 animate-pulse';
-            geminiStatus.textContent = '⏳ جاري فحص الاتصال بخوادم Google Gemini...';
-          }
-
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 12000);
-          let currentModel = 'gemini-3.8-flash';
-
-          try {
-            let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${currentModel}:generateContent?key=${val}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              signal: controller.signal,
-              body: JSON.stringify({
-                contents: [{ role: 'user', parts: [{ text: 'مرحبا' }] }],
-                generationConfig: { maxOutputTokens: 20 }
-              })
-            });
-            clearTimeout(timeoutId);
-
-            if (!res.ok) {
-              const errData = await res.json().catch(() => ({}));
-              const errMsg = errData?.error?.message || '';
-              const match = errMsg.match(/models\/(gemini-[a-zA-Z0-9.-]+)/);
-              if (match && match[1]) {
-                currentModel = match[1];
-                localStorage.setItem('wadg_gemini_model', currentModel);
-                const retryCtrl = new AbortController();
-                const retryTimeout = setTimeout(() => retryCtrl.abort(), 12000);
-                res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${currentModel}:generateContent?key=${val}`, {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  signal: retryCtrl.signal,
-                  body: JSON.stringify({
-                    contents: [{ role: 'user', parts: [{ text: 'مرحبا' }] }],
-                    generationConfig: { maxOutputTokens: 20 }
-                  })
-                });
-                clearTimeout(retryTimeout);
-              }
-            }
-
-            if (res.ok) {
-              geminiStatus.className = 'text-[11px] font-bold text-emerald-600';
-              geminiStatus.textContent = `✅ تم الاتصال بنجاح بخوادم Google Gemini (${currentModel})! الشات جاهز للعمل بأحدث ذكاء اصطناعي.`;
+        if (saveGeminiBtn && geminiInput) {
+          saveGeminiBtn.addEventListener('click', () => {
+            const val = geminiInput.value.trim();
+            if (val) {
+              localStorage.setItem('wadg_gemini_api_key', val);
+              showToast('✅ تم حفظ مفتاح Google Gemini بنجاح!');
             } else {
-              const errData = await res.json().catch(() => ({}));
-              geminiStatus.className = 'text-[11px] font-bold text-rose-600';
-              geminiStatus.textContent = `❌ فشل الاتصال (${res.status}): ${errData?.error?.message || 'تأكد من صحة المفتاح'}`;
+              localStorage.removeItem('wadg_gemini_api_key');
+              showToast('تمت إزالة المفتاح (الشات سيعمل بالنظام المدمج المجاني 100%).');
             }
-          } catch (e) {
-            clearTimeout(timeoutId);
-            geminiStatus.className = 'text-[11px] font-bold text-amber-600';
-            geminiStatus.textContent = e.name === 'AbortError'
-              ? '⚠️ استغرق الاتصال وقتاً أطول من المتوقع. الشات المدمج يعمل بدلاً منه فوراً وبسرعة فائقة!'
-              : `❌ خطأ في الاتصال: ${e.message}`;
-          }
-        });
-      }
+          });
+        }
+
+        if (testGeminiBtn && geminiInput) {
+          testGeminiBtn.addEventListener('click', async () => {
+            const val = geminiInput.value.trim();
+            if (!val) {
+              alert('يرجى لصق مفتاح API أولاً لتجربة الاتصال.');
+              return;
+            }
+            if (geminiStatus) {
+              geminiStatus.classList.remove('hidden');
+              geminiStatus.className = 'text-[11px] font-bold text-purple-700 animate-pulse';
+              geminiStatus.textContent = '⏳ جاري فحص الاتصال بخوادم Google Gemini...';
+            }
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 12000);
+            let currentModel = 'gemini-3.8-flash';
+
+            try {
+              let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${currentModel}:generateContent?key=${val}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                signal: controller.signal,
+                body: JSON.stringify({
+                  contents: [{ role: 'user', parts: [{ text: 'مرحبا' }] }],
+                  generationConfig: { maxOutputTokens: 20 }
+                })
+              });
+              clearTimeout(timeoutId);
+
+              if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                const errMsg = errData?.error?.message || '';
+                const match = errMsg.match(/models\/(gemini-[a-zA-Z0-9.-]+)/);
+                if (match && match[1]) {
+                  currentModel = match[1];
+                  localStorage.setItem('wadg_gemini_model', currentModel);
+                  const retryCtrl = new AbortController();
+                  const retryTimeout = setTimeout(() => retryCtrl.abort(), 12000);
+                  res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${currentModel}:generateContent?key=${val}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    signal: retryCtrl.signal,
+                    body: JSON.stringify({
+                      contents: [{ role: 'user', parts: [{ text: 'مرحبا' }] }],
+                      generationConfig: { maxOutputTokens: 20 }
+                    })
+                  });
+                  clearTimeout(retryTimeout);
+                }
+              }
+
+              if (res.ok) {
+                geminiStatus.className = 'text-[11px] font-bold text-emerald-600';
+                geminiStatus.textContent = `✅ تم الاتصال بنجاح بخوادم Google Gemini (${currentModel})! الشات جاهز للعمل بأحدث ذكاء اصطناعي.`;
+              } else {
+                const errData = await res.json().catch(() => ({}));
+                geminiStatus.className = 'text-[11px] font-bold text-rose-600';
+                geminiStatus.textContent = `❌ فشل الاتصال (${res.status}): ${errData?.error?.message || 'تأكد من صحة المفتاح'}`;
+              }
+            } catch (e) {
+              clearTimeout(timeoutId);
+              geminiStatus.className = 'text-[11px] font-bold text-amber-600';
+              geminiStatus.textContent = e.name === 'AbortError'
+                ? '⚠️ استغرق الاتصال وقتاً أطول من المتوقع. الشات المدمج يعمل بدلاً منه فوراً وبسرعة فائقة!'
+                : `❌ خطأ في الاتصال: ${e.message}`;
+            }
+          });
+        }
+      });
     })();
 
     // ══════════════════════════════════════════════════════════════
@@ -9304,17 +8292,19 @@ CRITICAL RULES:
 
     // Bind Christmas Mode events
     (function initChristmasBindings() {
-      const toggle = document.getElementById('admin-christmas-mode-toggle');
-      if (toggle) {
-        toggle.addEventListener('change', function() {
-          setChristmasMode(this.checked, true);
-          if (typeof setAdminSyncBanner === 'function') {
-            setAdminSyncBanner('info', this.checked
-              ? '🎅 تم تفعيل وضع الكريسماس محلياً! اضغط على (🚀 نشر وضع الكريسماس لجميع الزوار) لتفعيله أونلاين عند كل الناس.'
-              : 'ℹ️ تم إيقاف وضع الكريسماس محلياً. اضغط على (🚀 نشر التحديثات إلى GitHub الآن) لإيقافه عند كل الناس.');
-          }
-        });
-      }
+      onAdminDomReady(() => {
+        const toggle = document.getElementById('admin-christmas-mode-toggle');
+        if (toggle) {
+          toggle.addEventListener('change', function() {
+            setChristmasMode(this.checked, true);
+            if (typeof setAdminSyncBanner === 'function') {
+              setAdminSyncBanner('info', this.checked
+                ? '🎅 تم تفعيل وضع الكريسماس محلياً! اضغط على (🚀 نشر وضع الكريسماس لجميع الزوار) لتفعيله أونلاين عند كل الناس.'
+                : 'ℹ️ تم إيقاف وضع الكريسماس محلياً. اضغط على (🚀 نشر التحديثات إلى GitHub الآن) لإيقافه عند كل الناس.');
+            }
+          });
+        }
+      });
 
       // Music toggle button
       const musicBtn = document.getElementById('christmas-music-btn');
@@ -9641,17 +8631,19 @@ CRITICAL RULES:
     // Bind Eid Mode events
     (function initEidBindings() {
       // Admin dashboard toggle
-      const toggle = document.getElementById('admin-eid-mode-toggle');
-      if (toggle) {
-        toggle.addEventListener('change', function() {
-          setEidMode(this.checked, true);
-          if (typeof setAdminSyncBanner === 'function') {
-            setAdminSyncBanner('info', this.checked
-              ? '🌙 تم تفعيل وضع العيد محلياً! اضغط على (🚀 نشر وضع العيد لجميع الزوار) لتفعيله أونلاين عند كل الناس.'
-              : 'ℹ️ تم إيقاف وضع العيد محلياً. اضغط على (🚀 نشر التحديثات إلى GitHub الآن) لإيقافه عند كل الناس.');
-          }
-        });
-      }
+      onAdminDomReady(() => {
+        const toggle = document.getElementById('admin-eid-mode-toggle');
+        if (toggle) {
+          toggle.addEventListener('change', function() {
+            setEidMode(this.checked, true);
+            if (typeof setAdminSyncBanner === 'function') {
+              setAdminSyncBanner('info', this.checked
+                ? '🌙 تم تفعيل وضع العيد محلياً! اضغط على (🚀 نشر وضع العيد لجميع الزوار) لتفعيله أونلاين عند كل الناس.'
+                : 'ℹ️ تم إيقاف وضع العيد محلياً. اضغط على (🚀 نشر التحديثات إلى GitHub الآن) لإيقافه عند كل الناس.');
+            }
+          });
+        }
+      });
 
       // Crescent widget celebration interaction
       const widget = document.getElementById('eid-crescent-widget');
@@ -9954,25 +8946,27 @@ CRITICAL RULES:
 
     // Bind Eid al-Adha Mode events
     (function initEidAdhaBindings() {
-      // Admin dashboard toggle
-      const toggle = document.getElementById('admin-eid-adha-mode-toggle');
-      if (toggle) {
-        toggle.addEventListener('change', function() {
-          setEidAdhaMode(this.checked, true);
-          if (typeof setAdminSyncBanner === 'function') {
-            setAdminSyncBanner('info', this.checked
-              ? '🐑 تم تفعيل وضع عيد الأضحى محلياً! اضغط على (🚀 نشر وضع عيد الأضحى لجميع الزوار) لتفعيله أونلاين عند كل الناس.'
-              : 'ℹ️ تم إيقاف وضع عيد الأضحى محلياً. اضغط على (🚀 نشر التحديثات إلى GitHub الآن) لإيقافه عند كل الناس.');
-          }
-        });
-      }
+      // Admin dashboard toggle & publish button
+      onAdminDomReady(() => {
+        const toggle = document.getElementById('admin-eid-adha-mode-toggle');
+        if (toggle) {
+          toggle.addEventListener('change', function() {
+            setEidAdhaMode(this.checked, true);
+            if (typeof setAdminSyncBanner === 'function') {
+              setAdminSyncBanner('info', this.checked
+                ? '🐑 تم تفعيل وضع عيد الأضحى محلياً! اضغط على (🚀 نشر وضع عيد الأضحى لجميع الزوار) لتفعيله أونلاين عند كل الناس.'
+                : 'ℹ️ تم إيقاف وضع عيد الأضحى محلياً. اضغط على (🚀 نشر التحديثات إلى GitHub الآن) لإيقافه عند كل الناس.');
+            }
+          });
+        }
 
-      // Publish Eid Adha button in Admin Modal
-      document.getElementById('admin-publish-eid-adha-btn')?.addEventListener('click', async () => {
-        const toggleEl = document.getElementById('admin-eid-adha-mode-toggle');
-        const checked = toggleEl ? toggleEl.checked : document.body.classList.contains('eid-adha-active');
-        setEidAdhaMode(checked, false, true);
-        await syncToGitHub();
+        // Publish Eid Adha button in Admin Modal
+        document.getElementById('admin-publish-eid-adha-btn')?.addEventListener('click', async () => {
+          const toggleEl = document.getElementById('admin-eid-adha-mode-toggle');
+          const checked = toggleEl ? toggleEl.checked : document.body.classList.contains('eid-adha-active');
+          setEidAdhaMode(checked, false, true);
+          await syncToGitHub();
+        });
       });
 
       // Sheep widget celebration interaction
