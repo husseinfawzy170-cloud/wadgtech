@@ -4951,7 +4951,55 @@
       return '<!DOCTYPE html>\n' + clone.outerHTML;
     }
 
+    function resetMountedAdminDom() {
+      const adminModal = document.getElementById('admin-modal');
+      if (adminModal) adminModal.innerHTML = '';
+      __wadgAdminDomReady = false;
+      closeAdminModals();
+    }
+
+    async function authorizeAdminAction(action, statePatch = null) {
+      try {
+        const res = await fetch('/api/admin/action', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          cache: 'no-store',
+          body: JSON.stringify({ action, statePatch })
+        });
+        if (res.status === 401 || res.status === 403) {
+          resetMountedAdminDom();
+          showAdminAuthModal();
+          setAdminAuthError('انتهت صلاحية الجلسة، يرجى إدخال الرمز السري من جديد');
+          return false;
+        }
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          showToast('❌ تعذر تأكيد صلاحية العملية من الخادم.');
+          return false;
+        }
+        return true;
+      } catch (err) {
+        showToast('❌ تعذر الاتصال بخادم التحقق لتنفيذ العملية.');
+        return false;
+      }
+    }
+
     async function fetchAndMountAdminDashboard() {
+      if (__wadgAdminDomReady) {
+        const sessRes = await fetch('/api/admin/session', {
+          method: 'GET',
+          credentials: 'same-origin',
+          cache: 'no-store'
+        });
+        if (!sessRes.ok) {
+          resetMountedAdminDom();
+          return false;
+        }
+        showAdminDashboard();
+        return true;
+      }
+
       const res = await fetch('/api/admin/dashboard', {
         method: 'GET',
         credentials: 'same-origin',
@@ -4962,13 +5010,11 @@
       if (!data || !data.ok || typeof data.html !== 'string') return false;
       const adminModal = document.getElementById('admin-modal');
       if (!adminModal) return false;
-      if (!__wadgAdminDomReady) {
-        adminModal.innerHTML = data.html;
-        __wadgAdminDomReady = true;
-        __wadgAdminInits.forEach(fn => {
-          try { fn(); } catch (err) { console.error(err); }
-        });
-      }
+      adminModal.innerHTML = data.html;
+      __wadgAdminDomReady = true;
+      __wadgAdminInits.forEach(fn => {
+        try { fn(); } catch (err) { console.error(err); }
+      });
       showAdminDashboard();
       return true;
     }
@@ -5070,6 +5116,7 @@
             fileInput.addEventListener('change', async (e) => {
               const file = e.target.files[0];
               if (!file) return;
+              if (!(await authorizeAdminAction('media_update', { target: `product:${p.id}` }))) return;
               try {
                 showToast('جاري معالجة وضغط الصورة... ⏳');
                 const compressedBase64 = await compressImageFile(file, 800, 0.9);
@@ -5150,6 +5197,7 @@
             imgInput.onchange = async (e) => {
               const file = e.target.files[0];
               if (!file) return;
+              if (!(await authorizeAdminAction('media_update', { target: `top_slide_img:${idx}` }))) return;
               try {
                 showToast('جاري معالجة الصورة... ⏳');
                 const b64 = await compressImageFile(file, 1400, 0.88);
@@ -5166,9 +5214,10 @@
 
           const vidInput = document.getElementById(`media-top-vid-file-${idx}`);
           if (vidInput) {
-            vidInput.onchange = (e) => {
+            vidInput.onchange = async (e) => {
               const file = e.target.files[0];
               if (!file) return;
+              if (!(await authorizeAdminAction('media_update', { target: `top_slide_vid:${idx}` }))) return;
               showToast('⏳ جاري معالجة وحفظ الفيديو...');
               const reader = new FileReader();
               reader.onload = async (event) => {
@@ -5188,6 +5237,7 @@
           const resetBtn = document.getElementById(`media-top-reset-btn-${idx}`);
           if (resetBtn) {
             resetBtn.onclick = async () => {
+              if (!(await authorizeAdminAction('media_reset', { target: `top_slide:${idx}` }))) return;
               await removeMediaFromDB(`top_slide_media_${idx}`);
               localStorage.removeItem(`wadg_slide_type_${idx}`);
               localStorage.removeItem(`wadg_top_slide_${idx}`);
@@ -5282,7 +5332,8 @@
       // Switch to Slider
       const btnModeSlider = document.getElementById('admin-top-mode-slider');
       if (btnModeSlider) {
-        btnModeSlider.onclick = () => {
+        btnModeSlider.onclick = async () => {
+          if (!(await authorizeAdminAction('media_update', { topBannerMode: 'slider' }))) return;
           updateTopBannerDisplayMode('slider');
           showToast('تم تفعيل وضع سلايدر الصور للبانر العلوي 🎞️');
         };
@@ -5291,7 +5342,8 @@
       // Switch to Video
       const btnModeVideo = document.getElementById('admin-top-mode-video');
       if (btnModeVideo) {
-        btnModeVideo.onclick = () => {
+        btnModeVideo.onclick = async () => {
+          if (!(await authorizeAdminAction('media_update', { topBannerMode: 'video' }))) return;
           updateTopBannerDisplayMode('video');
           showToast('تم تفعيل وضع الفيديو للبانر العلوي 🎥');
         };
@@ -5300,9 +5352,10 @@
       // Upload Video for Full Hero Banner
       const topHeroVideoFile = document.getElementById('admin-top-hero-video-file');
       if (topHeroVideoFile) {
-        topHeroVideoFile.onchange = (e) => {
+        topHeroVideoFile.onchange = async (e) => {
           const file = e.target.files[0];
           if (!file) return;
+          if (!(await authorizeAdminAction('media_update', { target: 'top_hero_video' }))) return;
           const reader = new FileReader();
           reader.onload = async (event) => {
             const vidData = event.target.result;
@@ -5328,6 +5381,7 @@
           const input = document.getElementById('admin-top-hero-video-url');
           const val = input ? input.value.trim() : '';
           if (!val) { alert('يرجى إدخال رابط أو مسار ملف الفيديو أولاً.'); return; }
+          if (!(await authorizeAdminAction('media_update', { target: 'top_hero_video_url' }))) return;
           const heroVid = document.getElementById('top-hero-video');
           const prevVid = document.getElementById('admin-top-hero-video-preview');
           const noVid = document.getElementById('admin-top-hero-no-video');
@@ -5345,6 +5399,7 @@
       const btnTopHeroClear = document.getElementById('admin-top-hero-video-clear-btn');
       if (btnTopHeroClear) {
         btnTopHeroClear.onclick = async () => {
+          if (!(await authorizeAdminAction('media_reset', { target: 'top_hero_video' }))) return;
           await removeMediaFromDB('top_hero_video');
           const heroVid = document.getElementById('top-hero-video');
           const prevVid = document.getElementById('admin-top-hero-video-preview');
@@ -5374,7 +5429,8 @@
       // Switch to Image
       const btnTypeImg = document.getElementById('admin-promo-type-img');
       if (btnTypeImg) {
-        btnTypeImg.onclick = () => {
+        btnTypeImg.onclick = async () => {
+          if (!(await authorizeAdminAction('media_update', { promoType: 'image' }))) return;
           updatePromoBannerDisplay('image');
           showToast('تم تفعيل وضع الصورة للبانر الترويجي 🖼️');
         };
@@ -5383,7 +5439,8 @@
       // Switch to Video
       const btnTypeVid = document.getElementById('admin-promo-type-vid');
       if (btnTypeVid) {
-        btnTypeVid.onclick = () => {
+        btnTypeVid.onclick = async () => {
+          if (!(await authorizeAdminAction('media_update', { promoType: 'video' }))) return;
           updatePromoBannerDisplay('video');
           showToast('تم تفعيل وضع الفيديو للبانر الترويجي 🎥');
         };
@@ -5395,6 +5452,7 @@
         promoInput.onchange = async (e) => {
           const file = e.target.files[0];
           if (!file) return;
+          if (!(await authorizeAdminAction('media_update', { target: 'promo_banner_img' }))) return;
           try {
             const b64 = await compressImage(file, 1600, 0.85);
             localStorage.setItem('wadg_promo_banner_img', b64);
@@ -5414,9 +5472,10 @@
       // Upload Video File for Promo Banner (with IndexedDB)
       const promoVideoInput = document.getElementById('admin-promo-video-file');
       if (promoVideoInput) {
-        promoVideoInput.onchange = (e) => {
+        promoVideoInput.onchange = async (e) => {
           const file = e.target.files[0];
           if (!file) return;
+          if (!(await authorizeAdminAction('media_update', { target: 'promo_video' }))) return;
           showToast('⏳ جاري حفظ فيديو البانر العربي...');
           const reader = new FileReader();
           reader.onload = async (event) => {
@@ -5441,9 +5500,10 @@
       // English Promo Video Input
       const promoVidEnInput = document.getElementById('admin-promo-video-file-en');
       if (promoVidEnInput) {
-        promoVidEnInput.onchange = (e) => {
+        promoVidEnInput.onchange = async (e) => {
           const file = e.target.files[0];
           if (!file) return;
+          if (!(await authorizeAdminAction('media_update', { target: 'promo_video_en' }))) return;
           showToast('⏳ جاري حفظ فيديو البانر الإنجليزي...');
           const reader = new FileReader();
           reader.onload = async (event) => {
@@ -5467,6 +5527,7 @@
         promoImgEnInput.onchange = async (e) => {
           const file = e.target.files[0];
           if (!file) return;
+          if (!(await authorizeAdminAction('media_update', { target: 'promo_banner_img_en' }))) return;
           showToast('⏳ جاري معالجة صورة البانر الإنجليزي...');
           try {
             const b64 = await compressImageFile(file, 1600, 0.90);
@@ -5487,6 +5548,7 @@
       const btnRemovePromoVid = document.getElementById('admin-promo-video-remove-btn');
       if (btnRemovePromoVid) {
         btnRemovePromoVid.onclick = async () => {
+          if (!(await authorizeAdminAction('media_reset', { target: 'promo_video' }))) return;
           await removeMediaFromDB('promo_video');
           localStorage.removeItem('wadg_promo_banner_video');
           const mainVid = document.getElementById('promo-banner-video');
@@ -5507,6 +5569,7 @@
           const urlInput = document.getElementById('admin-promo-video-url');
           const val = urlInput ? urlInput.value.trim() : '';
           if (!val) { alert('يرجى إدخال رابط أو مسار ملف الفيديو أولاً.'); return; }
+          if (!(await authorizeAdminAction('media_update', { target: 'promo_video_url' }))) return;
           const mainVid = document.getElementById('promo-banner-video');
           const prevVid = document.getElementById('admin-promo-video-preview');
           const noVid = document.getElementById('admin-promo-no-video');
@@ -5523,9 +5586,10 @@
       // Top Slide 0 Video: Replace or Remove Old Video
       const topVideoFile = document.getElementById('admin-top-video-file');
       if (topVideoFile) {
-        topVideoFile.onchange = (e) => {
+        topVideoFile.onchange = async (e) => {
           const file = e.target.files[0];
           if (!file) return;
+          if (!(await authorizeAdminAction('media_update', { target: 'top_video' }))) return;
           showToast('⏳ جاري حفظ فيديو الانترو العربي...');
           const reader = new FileReader();
           reader.onload = async (event) => {
@@ -5559,9 +5623,10 @@
       // English Intro Video Handler
       const topVidEnInput = document.getElementById('admin-top-video-file-en');
       if (topVidEnInput) {
-        topVidEnInput.onchange = (e) => {
+        topVidEnInput.onchange = async (e) => {
           const file = e.target.files[0];
           if (!file) return;
+          if (!(await authorizeAdminAction('media_update', { target: 'top_video_en' }))) return;
           showToast('⏳ جاري حفظ فيديو الانترو الإنجليزي...');
           const reader = new FileReader();
           reader.onload = async (event) => {
@@ -5587,6 +5652,7 @@
       const topVideoRemoveBtn = document.getElementById('admin-top-video-remove-btn');
       if (topVideoRemoveBtn) {
         topVideoRemoveBtn.onclick = async () => {
+          if (!(await authorizeAdminAction('media_reset', { target: 'top_video' }))) return;
           const s0 = document.getElementById('slide-intro-video');
           const dot0 = document.querySelector('.top-dot[data-slide="0"]');
           const topVidEl = document.getElementById('brand-intro-video');
@@ -5608,8 +5674,12 @@
       const fitSelect = document.getElementById('admin-banner-fit-select');
       if (fitSelect) {
         fitSelect.value = localStorage.getItem('wadg_banner_fit') || 'contain';
-        fitSelect.onchange = (e) => {
+        fitSelect.onchange = async (e) => {
           const mode = e.target.value;
+          if (!(await authorizeAdminAction('media_update', { bannerFit: mode }))) {
+            fitSelect.value = localStorage.getItem('wadg_banner_fit') || 'contain';
+            return;
+          }
           localStorage.setItem('wadg_banner_fit', mode);
           document.querySelectorAll('.top-slide-main').forEach(img => {
             if (mode === 'cover') {
@@ -5651,6 +5721,7 @@
             fileInput.addEventListener('change', async (e) => {
               const file = e.target.files[0];
               if (!file) return;
+              if (!(await authorizeAdminAction('media_update', { target: `bottom_slide:${idx}` }))) return;
               try {
                 showToast('جاري معالجة الصورة... ⏳');
                 const b64 = await compressImageFile(file, 1000, 0.88);
@@ -5678,38 +5749,39 @@
       }
     }
 
-    // Logo Upload in Media Tab
-    document.getElementById('admin-logo-upload-btn')?.addEventListener('click', () => {
-      document.getElementById('admin-logo-upload-input')?.click();
-    });
-
-    document.getElementById('admin-logo-upload-input')?.addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      try {
-        showToast('جاري معالجة اللوجو الجديد... ⏳');
-        const b64 = await compressImageFile(file, 800, 0.95);
-        
-        // Update header logo
-        const hdrLogo = document.querySelector('a[aria-label="WADG TECH Home"] img');
-        if (hdrLogo) hdrLogo.src = b64;
-        
-        // Update preview in media tab
-        const logoPrev = document.getElementById('admin-current-logo-preview');
-        if (logoPrev) logoPrev.src = b64;
-
-        localStorage.setItem('wadg_custom_brand_logo', b64);
-        showToast('تم تحديث شعار الموقع بنجاح! 🏷️');
-      } catch (err) {
-        console.error(err);
-        alert('فشل في تحديث الشعار.');
-      }
-    });
-
-    // Reset All Custom Media
+    // Logo Upload & Reset All Custom Media (Server-Authorized)
     onAdminDomReady(() => {
-      document.getElementById('admin-media-reset-btn')?.addEventListener('click', () => {
+      document.getElementById('admin-logo-upload-btn')?.addEventListener('click', () => {
+        document.getElementById('admin-logo-upload-input')?.click();
+      });
+
+      document.getElementById('admin-logo-upload-input')?.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (!(await authorizeAdminAction('media_update', { target: 'brand_logo' }))) return;
+        try {
+          showToast('جاري معالجة اللوجو الجديد... ⏳');
+          const b64 = await compressImageFile(file, 800, 0.95);
+          
+          // Update header logo
+          const hdrLogo = document.querySelector('a[aria-label="WADG TECH Home"] img');
+          if (hdrLogo) hdrLogo.src = b64;
+          
+          // Update preview in media tab
+          const logoPrev = document.getElementById('admin-current-logo-preview');
+          if (logoPrev) logoPrev.src = b64;
+
+          localStorage.setItem('wadg_custom_brand_logo', b64);
+          showToast('تم تحديث شعار الموقع بنجاح! 🏷️');
+        } catch (err) {
+          console.error(err);
+          alert('فشل في تحديث الشعار.');
+        }
+      });
+
+      document.getElementById('admin-media-reset-btn')?.addEventListener('click', async () => {
         if (confirm('هل ترغب في استعادة جميع صور الموقع (المنتجات، البانر، السلايدر، والشعار) إلى حالتها الأصلية؟')) {
+          if (!(await authorizeAdminAction('media_reset', { target: 'all' }))) return;
           // Clear media keys from localStorage
           localStorage.removeItem('wadg_custom_brand_logo');
           for (let i = 0; i < 10; i++) {
@@ -6052,16 +6124,26 @@
 
     onAdminDomReady(() => {
       // Save All Prices from Tab 1
-      document.getElementById('admin-save-all-prices-btn')?.addEventListener('click', () => {
+      document.getElementById('admin-save-all-prices-btn')?.addEventListener('click', async () => {
         const rows = document.querySelectorAll('#admin-products-list > div');
+        const updates = [];
         rows.forEach(row => {
           const id = row.dataset.adminProdId;
           const priceInput = row.querySelector('.admin-prod-price');
           const volInput = row.querySelector('.admin-prod-volume');
-          const prod = PRODUCTS.find(p => p.id === id);
+          updates.push({
+            id,
+            price: priceInput && Number(priceInput.value) > 0 ? Number(priceInput.value) : null,
+            volume: volInput ? volInput.value.trim() : null
+          });
+        });
+        if (!(await authorizeAdminAction('save_prices', { productsCount: updates.length }))) return;
+
+        updates.forEach(u => {
+          const prod = PRODUCTS.find(p => p.id === u.id);
           if (prod) {
-            if (priceInput && Number(priceInput.value) > 0) prod.price = Number(priceInput.value);
-            if (volInput) prod.volume = volInput.value.trim();
+            if (u.price !== null) prod.price = u.price;
+            if (u.volume !== null) prod.volume = u.volume;
           }
         });
         saveProductsToStorage();
@@ -6070,7 +6152,7 @@
       });
 
       // Delete Product Event
-      document.getElementById('admin-products-list')?.addEventListener('click', (e) => {
+      document.getElementById('admin-products-list')?.addEventListener('click', async (e) => {
         const delBtn = e.target.closest('.admin-prod-delete-btn');
         if (!delBtn) return;
         const row = delBtn.closest('[data-admin-prod-id]');
@@ -6079,6 +6161,7 @@
         if (!prod) return;
 
         if (confirm(`هل أنت متأكد من حذف المنتج: "${prod.name.ar}" من الصفحة؟`)) {
+          if (!(await authorizeAdminAction('delete_product', { deletedId: id }))) return;
           PRODUCTS = PRODUCTS.filter(p => p.id !== id);
           delete cart[id];
           saveProductsToStorage();
@@ -6121,7 +6204,7 @@
       });
 
       // Add New Product Form Submit
-      document.getElementById('admin-add-product-form')?.addEventListener('submit', (e) => {
+      document.getElementById('admin-add-product-form')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const nameAr = document.getElementById('add-name-ar').value.trim();
         const nameEn = document.getElementById('add-name-en').value.trim();
@@ -6134,6 +6217,7 @@
         const desc = document.getElementById('add-desc').value.trim();
 
         const newId = 'prod_' + Date.now();
+        if (!(await authorizeAdminAction('add_product', { id: newId, nameAr, price }))) return;
         const fallbackImg = PRODUCTS[0]?.img || '';
         const finalImg = newProductImageBase64 || fallbackImg;
 
@@ -6283,8 +6367,9 @@
 
     onAdminDomReady(() => {
       // Save Google Apps Script Settings
-      document.getElementById('admin-gas-save-btn')?.addEventListener('click', () => {
+      document.getElementById('admin-gas-save-btn')?.addEventListener('click', async () => {
         const urlVal = document.getElementById('admin-gas-url')?.value.trim();
+        if (!(await authorizeAdminAction('save_gas', { gasConfigured: Boolean(urlVal) }))) return;
         localStorage.setItem('wadg_gas_url', urlVal || 'https://script.google.com/macros/s/AKfycbzjwq3WAq0_hYerlmeZpm9imFQViYlFwzoUPxX_4EDNrRRjQ4mMKwW0ff_apAVtMOad/exec');
         showToast('تم حفظ رابط سيستم جوجل سكريبت بنجاح! 📊');
       });
@@ -6298,6 +6383,7 @@
           alert('يرجى إدخال رابط جوجل سكريبت أولاً.');
           return;
         }
+        if (!(await authorizeAdminAction('test_gas'))) return;
 
         if (statusEl) {
           statusEl.className = 'text-[11px] font-bold text-amber-600 block mt-2';
@@ -6348,9 +6434,10 @@
       });
 
       // Save Telegram credentials
-      document.getElementById('admin-tg-save-btn')?.addEventListener('click', () => {
+      document.getElementById('admin-tg-save-btn')?.addEventListener('click', async () => {
         const token = document.getElementById('admin-tg-token')?.value.trim();
         const chatId = document.getElementById('admin-tg-chatid')?.value.trim();
+        if (!(await authorizeAdminAction('save_telegram', { tgConfigured: Boolean(token && chatId) }))) return;
         localStorage.setItem('wadg_tg_token', token);
         localStorage.setItem('wadg_tg_chat_id', chatId);
         showToast('تم حفظ إعدادات بوت تليجرام بنجاح! ✅');
@@ -6366,6 +6453,7 @@
           alert('يرجى كتابة Bot Token و Chat ID أولاً.');
           return;
         }
+        if (!(await authorizeAdminAction('test_telegram'))) return;
 
         if (statusEl) {
           statusEl.className = 'text-[11px] font-bold text-gray-600 block';
@@ -6405,13 +6493,14 @@
       });
 
       // Save WhatsApp Customer Service Number
-      document.getElementById('admin-save-whatsapp-btn')?.addEventListener('click', () => {
+      document.getElementById('admin-save-whatsapp-btn')?.addEventListener('click', async () => {
         const input = document.getElementById('admin-whatsapp-number-input');
         const val = input ? input.value.trim() : '';
         if (!val) {
           alert('يرجى إدخال رقم هاتف الواتساب.');
           return;
         }
+        if (!(await authorizeAdminAction('save_whatsapp', { whatsapp: val }))) return;
         localStorage.setItem('wadg_whatsapp_number', val);
         applyWhatsAppNumber(val);
 
@@ -6425,8 +6514,9 @@
       });
 
       // Factory Reset
-      document.getElementById('admin-reset-defaults-btn')?.addEventListener('click', () => {
+      document.getElementById('admin-reset-defaults-btn')?.addEventListener('click', async () => {
         if (confirm('هل أنت متأكد من استعادة جميع المنتجات والأسعار الافتراضية؟ سيتم مسح أي تعديلات قمت بها.')) {
+          if (!(await authorizeAdminAction('reset_defaults'))) return;
           localStorage.removeItem('wadg_custom_products');
           PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
           saveProductsToStorage();
@@ -6534,6 +6624,7 @@
     // 🚀 GitHub Cloud Auto-Sync Engine (نشر التحديثات التلقائي لجيت هب)
     // ══════════════════════════════════════════════════════════════
     async function syncToGitHub(silent = false) {
+      if (!(await authorizeAdminAction('sync_github'))) return false;
       const tokenInputEl = document.getElementById('admin-github-token-input');
       const inputToken = cleanGitHubToken(tokenInputEl?.value);
       const storedToken = cleanGitHubToken(localStorage.getItem('wadg_github_token'));
@@ -6830,7 +6921,7 @@
       document.getElementById('admin-sync-github-tab3-btn')?.addEventListener('click', () => syncToGitHub());
 
       // Bind GitHub Token Save button
-      document.getElementById('admin-save-github-token-btn')?.addEventListener('click', () => {
+      document.getElementById('admin-save-github-token-btn')?.addEventListener('click', async () => {
         const val = cleanGitHubToken(document.getElementById('admin-github-token-input')?.value);
         if (!val) {
           setAdminSyncBanner('warn', '⚠️ يرجى إدخال رمز GitHub Token أولاً');
@@ -6843,6 +6934,7 @@
           showToast(msg, 6000);
           return;
         }
+        if (!(await authorizeAdminAction('save_github_token'))) return;
         localStorage.setItem('wadg_github_token', val);
         const ghStatus = document.getElementById('admin-github-token-status');
         if (ghStatus) {
@@ -6870,6 +6962,7 @@
           showToast(msg, 6000);
           return;
         }
+        if (!(await authorizeAdminAction('test_github_token'))) return;
         if (inputVal && inputVal !== storedVal) {
           localStorage.setItem('wadg_github_token', inputVal);
         }
@@ -6930,6 +7023,7 @@
       });
 
       document.getElementById('admin-export-html-btn')?.addEventListener('click', async () => {
+        if (!(await authorizeAdminAction('export_html'))) return;
         showToast('⏳ جاري تجميع كل البيانات وحفظ الفيديوهات...');
         await new Promise(r => setTimeout(r, 300));
 
@@ -7767,8 +7861,9 @@ CRITICAL RULES:
         }
 
         if (saveGeminiBtn && geminiInput) {
-          saveGeminiBtn.addEventListener('click', () => {
+          saveGeminiBtn.addEventListener('click', async () => {
             const val = geminiInput.value.trim();
+            if (!(await authorizeAdminAction('save_gemini', { geminiConfigured: Boolean(val) }))) return;
             if (val) {
               localStorage.setItem('wadg_gemini_api_key', val);
               showToast('✅ تم حفظ مفتاح Google Gemini بنجاح!');
@@ -7786,6 +7881,7 @@ CRITICAL RULES:
               alert('يرجى لصق مفتاح API أولاً لتجربة الاتصال.');
               return;
             }
+            if (!(await authorizeAdminAction('test_gemini'))) return;
             if (geminiStatus) {
               geminiStatus.classList.remove('hidden');
               geminiStatus.className = 'text-[11px] font-bold text-purple-700 animate-pulse';
@@ -8295,7 +8391,11 @@ CRITICAL RULES:
       onAdminDomReady(() => {
         const toggle = document.getElementById('admin-christmas-mode-toggle');
         if (toggle) {
-          toggle.addEventListener('change', function() {
+          toggle.addEventListener('change', async function() {
+            if (!(await authorizeAdminAction('toggle_festive', { theme: 'christmas', enabled: this.checked }))) {
+              this.checked = !this.checked;
+              return;
+            }
             setChristmasMode(this.checked, true);
             if (typeof setAdminSyncBanner === 'function') {
               setAdminSyncBanner('info', this.checked
@@ -8634,7 +8734,11 @@ CRITICAL RULES:
       onAdminDomReady(() => {
         const toggle = document.getElementById('admin-eid-mode-toggle');
         if (toggle) {
-          toggle.addEventListener('change', function() {
+          toggle.addEventListener('change', async function() {
+            if (!(await authorizeAdminAction('toggle_festive', { theme: 'eid', enabled: this.checked }))) {
+              this.checked = !this.checked;
+              return;
+            }
             setEidMode(this.checked, true);
             if (typeof setAdminSyncBanner === 'function') {
               setAdminSyncBanner('info', this.checked
@@ -8950,7 +9054,11 @@ CRITICAL RULES:
       onAdminDomReady(() => {
         const toggle = document.getElementById('admin-eid-adha-mode-toggle');
         if (toggle) {
-          toggle.addEventListener('change', function() {
+          toggle.addEventListener('change', async function() {
+            if (!(await authorizeAdminAction('toggle_festive', { theme: 'eid_adha', enabled: this.checked }))) {
+              this.checked = !this.checked;
+              return;
+            }
             setEidAdhaMode(this.checked, true);
             if (typeof setAdminSyncBanner === 'function') {
               setAdminSyncBanner('info', this.checked
