@@ -1099,8 +1099,8 @@
       position: fixed;
       inset: 0;
       z-index: 2147483640;
-      width: 100vw;
-      height: 100dvh;
+      width: 100%;
+      height: 100%;
       margin: 0;
       padding: 0;
       background: #090c08;
@@ -1135,7 +1135,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 18% center;
+      object-position: left center;
       display: block;
       animation: wadgSplashKenBurns 5.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
@@ -1222,8 +1222,8 @@
       justify-content: center;
       gap: clamp(10px, 2.2vw, 32px);
       padding: 0 16px 4px;
-      background: linear-gradient(90deg, rgba(10, 14, 10, 0.97) 0%, rgba(22, 33, 16, 0.97) 50%, rgba(10, 14, 10, 0.97) 100%);
-      border-top: 1px solid rgba(163, 230, 53, 0.25);
+      background: linear-gradient(90deg, #090c08 0%, #162110 50%, #090c08 100%);
+      border-top: 1px solid rgba(163, 230, 53, 0.28);
       color: #F3F4F6;
       font-size: clamp(11px, 1.02vw, 14.5px);
       font-weight: 700;
@@ -1250,7 +1250,7 @@
         width: 100%;
         height: auto;
         aspect-ratio: 16 / 9;
-        margin-top: 56px;
+        margin-top: 0;
         flex-shrink: 0;
       }
       #wadg-intro-splash .wadg-splash-img {
@@ -1336,12 +1336,12 @@
     @media (max-width: 767px) {
       #wadg-intro-splash .wadg-splash-skip {
         position: fixed;
-        top: 12px;
+        top: 10px;
         bottom: auto;
-        right: 14px;
+        right: 12px;
         left: auto;
-        padding: 6px 14px;
-        font-size: 12px;
+        padding: 5px 12px;
+        font-size: 11px;
       }
     }
     #wadg-intro-splash .wadg-splash-skip:hover {
@@ -1354,7 +1354,7 @@
     }
     @keyframes wadgSplashKenBurns {
       from { transform: scale(1); }
-      to   { transform: scale(1.022); }
+      to   { transform: scale(1.016); }
     }
     @keyframes wadgSplashTextIn {
       from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
