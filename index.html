@@ -1113,9 +1113,31 @@
     #wadg-intro-splash .wadg-splash-half {
       position: absolute;
       inset: 0;
-      background: #090c08;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 20px;
+      background: radial-gradient(circle at center, #1b2217 0%, #0b0e0a 72%, #050705 100%);
       will-change: transform;
       transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    #wadg-intro-splash .wadg-splash-backdrop {
+      position: absolute;
+      inset: -24px;
+      width: calc(100% + 48px);
+      height: calc(100% + 48px);
+      object-fit: cover;
+      filter: blur(28px) brightness(0.36) saturate(1.1);
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    #wadg-intro-splash .wadg-splash-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 34%, rgba(5, 7, 5, 0.8) 100%);
+      pointer-events: none;
     }
     #wadg-intro-splash .wadg-splash-half--left {
       clip-path: inset(0 49.95% 0 0);
@@ -1151,10 +1173,13 @@
     }
     #wadg-intro-splash .wadg-splash-stage {
       position: relative;
-      width: 100%;
-      height: 100%;
+      z-index: 2;
+      width: min(92vw, 1140px, 148vh);
+      aspect-ratio: 16 / 9;
+      border-radius: 22px;
       overflow: hidden;
-      background: #090c08;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      background: #0d100c;
       animation: wadgSplashReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     #wadg-intro-splash .wadg-splash-img {
@@ -1200,16 +1225,16 @@
       animation: wadgSplashLogoIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards;
     }
     #wadg-intro-splash .wadg-splash-logo {
-      width: clamp(150px, 17vw, 260px);
+      width: clamp(136px, 14.5vw, 220px);
       height: auto;
       display: block;
       filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.72));
     }
     #wadg-intro-splash .wadg-splash-logo-tag {
       font-family: 'Inter', sans-serif;
-      font-size: clamp(9px, 0.75vw, 11.5px);
+      font-size: clamp(8.5px, 0.68vw, 10.5px);
       font-weight: 700;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: rgba(217, 249, 157, 0.92);
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
@@ -1222,7 +1247,7 @@
       position: absolute;
       top: 5.5%;
       right: 3%;
-      width: min(34%, 460px);
+      width: 34%;
       z-index: 4;
       direction: rtl;
       text-align: right;
@@ -1233,22 +1258,22 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 14px;
+      padding: 4px 12px;
       border-radius: 9999px;
       background: rgba(90, 141, 0, 0.28);
       border: 1px solid rgba(163, 230, 53, 0.5);
       color: #D9F99D;
-      font-size: clamp(11px, 0.9vw, 13px);
+      font-size: clamp(10px, 0.8vw, 12px);
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       opacity: 0;
       animation: wadgSplashTextIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
     }
     #wadg-intro-splash .wadg-splash-title {
-      margin: 0 0 10px;
-      font-size: clamp(22px, 2.3vw, 37px);
+      margin: 0 0 8px;
+      font-size: clamp(19px, 1.95vw, 31px);
       font-weight: 900;
-      line-height: 1.25;
+      line-height: 1.24;
       letter-spacing: -0.01em;
       color: #ffffff;
       text-shadow: 0 4px 22px rgba(0, 0, 0, 0.78);
@@ -1263,31 +1288,31 @@
     }
     #wadg-intro-splash .wadg-splash-desc {
       margin: 0;
-      font-size: clamp(12px, 1vw, 15px);
+      font-size: clamp(11px, 0.88vw, 13.5px);
       font-weight: 600;
-      line-height: 1.7;
+      line-height: 1.65;
       color: rgba(243, 244, 246, 0.95);
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
       opacity: 0;
       animation: wadgSplashTextIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
     }
-    /* Sleek animated bottom trust ribbon */
+    /* Sleek animated bottom trust ribbon inside card */
     #wadg-intro-splash .wadg-splash-footer-bar {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 52px;
+      height: 44px;
       z-index: 4;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(10px, 2.2vw, 32px);
-      padding: 0 16px 4px;
+      gap: clamp(10px, 2vw, 28px);
+      padding: 0 16px;
       background: linear-gradient(90deg, rgba(9, 12, 8, 0.94) 0%, rgba(22, 33, 16, 0.94) 50%, rgba(9, 12, 8, 0.94) 100%);
       border-top: 1px solid rgba(163, 230, 53, 0.3);
       color: #F3F4F6;
-      font-size: clamp(11px, 1vw, 14px);
+      font-size: clamp(10.5px, 0.88vw, 13px);
       font-weight: 700;
       white-space: nowrap;
       direction: rtl;
@@ -1303,38 +1328,28 @@
     }
     @media (max-width: 767px) {
       #wadg-intro-splash .wadg-splash-half {
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
+        justify-content: center;
+        padding: 16px;
+        gap: 16px;
         background: radial-gradient(circle at 50% 34%, #182114 0%, #090c08 72%, #050705 100%);
       }
       #wadg-intro-splash .wadg-splash-stage {
-        width: 100%;
+        width: 94vw;
         height: auto;
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 16 / 9;
+        border-radius: 16px;
         flex-shrink: 0;
       }
-      #wadg-intro-splash .wadg-splash-stage::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 44px;
-        background: linear-gradient(to bottom, transparent 0%, #090c08 100%);
-        pointer-events: none;
-        z-index: 3;
-      }
       #wadg-intro-splash .wadg-splash-logo-wrap {
-        top: 12px;
-        left: 14px;
-        gap: 4px;
+        top: 10px;
+        left: 12px;
+        gap: 3px;
       }
       #wadg-intro-splash .wadg-splash-logo {
-        width: 104px;
+        width: 90px;
       }
       #wadg-intro-splash .wadg-splash-logo-tag {
-        font-size: 7.5px;
+        font-size: 7px;
         letter-spacing: 0.14em;
       }
       #wadg-intro-splash .wadg-splash-copy,
@@ -1348,29 +1363,35 @@
       #wadg-intro-splash .wadg-splash-mobile-caption {
         position: relative;
         z-index: 3;
-        flex: 1;
+        flex: 0 0 auto;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        width: 100%;
+        width: 94vw;
+        max-width: 440px;
         text-align: center;
         direction: rtl;
         color: #ffffff;
-        padding: 18px 22px 44px;
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(13, 18, 12, 0.74);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
       }
       #wadg-intro-splash .wadg-splash-mobile-caption .wadg-splash-pill {
-        font-size: 11.5px;
-        margin-bottom: 14px;
+        font-size: 11px;
+        margin-bottom: 10px;
       }
       #wadg-intro-splash .wadg-splash-mobile-caption .wadg-splash-title {
-        font-size: 26px;
-        margin-bottom: 12px;
+        font-size: 21px;
+        margin-bottom: 8px;
       }
       #wadg-intro-splash .wadg-splash-mobile-caption .wadg-splash-desc {
-        font-size: 13.5px;
+        font-size: 12.5px;
         max-width: 340px;
-        margin-bottom: 18px;
+        margin-bottom: 12px;
       }
       #wadg-intro-splash .wadg-splash-mobile-trust {
         display: inline-flex;
@@ -1407,7 +1428,7 @@
     }
     #wadg-intro-splash .wadg-splash-skip {
       position: fixed;
-      bottom: 66px;
+      bottom: 22px;
       inset-inline-end: 24px;
       z-index: 8;
       display: inline-flex;
@@ -1481,6 +1502,8 @@
   <div id="wadg-intro-splash" role="dialog" aria-modal="true" aria-label="WADG TECH Welcome">
     <!-- Left split half (0% - 50%) -->
     <div class="wadg-splash-half wadg-splash-half--left">
+      <img src="images/intro-splash.jpg" alt="" aria-hidden="true" class="wadg-splash-backdrop" width="1024" height="576" decoding="async">
+      <div class="wadg-splash-vignette" aria-hidden="true"></div>
       <div class="wadg-splash-stage">
         <img src="images/intro-splash.jpg" alt="WADG TECH - مستقبل العناية الذكية بالبشرة" class="wadg-splash-img" width="1024" height="576" fetchpriority="high" decoding="sync">
         <div class="wadg-splash-tl-scrim" aria-hidden="true"></div>
@@ -1509,6 +1532,8 @@
     </div>
     <!-- Right split half (50% - 100%) -->
     <div class="wadg-splash-half wadg-splash-half--right" aria-hidden="true">
+      <img src="images/intro-splash.jpg" alt="" class="wadg-splash-backdrop" width="1024" height="576" decoding="async">
+      <div class="wadg-splash-vignette"></div>
       <div class="wadg-splash-stage">
         <img src="images/intro-splash.jpg" alt="" class="wadg-splash-img" width="1024" height="576" fetchpriority="high" decoding="sync">
         <div class="wadg-splash-tr-mask"></div>
