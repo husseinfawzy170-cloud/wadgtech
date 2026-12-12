@@ -1163,16 +1163,12 @@
       top: 0;
       right: 0;
       width: 41%;
-      height: 50%;
+      height: 49%;
       z-index: 2;
       pointer-events: none;
-      background:
-        linear-gradient(to left, rgba(8, 11, 8, 0.97) 74%, rgba(8, 11, 8, 0.78) 87%, rgba(8, 11, 8, 0) 100%),
-        linear-gradient(to bottom, rgba(8, 11, 8, 0.95) 70%, rgba(8, 11, 8, 0) 100%);
-      -webkit-mask-image: linear-gradient(to left, #000 76%, transparent 100%), linear-gradient(to bottom, #000 74%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(to left, #000 76%, transparent 100%), linear-gradient(to bottom, #000 74%, transparent 100%);
-      mask-composite: intersect;
+      background: linear-gradient(to left, rgba(8, 11, 8, 0.98) 72%, rgba(8, 11, 8, 0.85) 86%, rgba(8, 11, 8, 0) 100%);
+      -webkit-mask-image: radial-gradient(ellipse 96% 92% at 88% 18%, #000 64%, transparent 98%);
+      mask-image: radial-gradient(ellipse 96% 92% at 88% 18%, #000 64%, transparent 98%);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
     }
@@ -1201,7 +1197,7 @@
       font-weight: 800;
       margin-bottom: 8px;
       opacity: 0;
-      animation: wadgSplashTextIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+      animation: wadgSplashTextIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
     }
     #wadg-intro-splash .wadg-splash-title {
       margin: 0 0 8px;
@@ -1212,7 +1208,7 @@
       color: #ffffff;
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
       opacity: 0;
-      animation: wadgSplashTextIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+      animation: wadgSplashTextIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
     }
     #wadg-intro-splash .wadg-splash-title span {
       background: linear-gradient(135deg, #BEF264 0%, #FDE047 100%);
@@ -1228,7 +1224,7 @@
       color: rgba(243, 244, 246, 0.92);
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
       opacity: 0;
-      animation: wadgSplashTextIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.64s forwards;
+      animation: wadgSplashTextIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.46s forwards;
     }
     /* Sleek animated bottom bar replacing stale domain strip */
     #wadg-intro-splash .wadg-splash-footer-bar {
@@ -1237,21 +1233,22 @@
       right: 0;
       bottom: 0;
       height: 9.2%;
-      min-height: 36px;
+      min-height: 34px;
       z-index: 4;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(10px, 2vw, 28px);
-      padding: 0 16px 4px;
-      background: linear-gradient(90deg, rgba(10, 14, 10, 0.96) 0%, rgba(22, 33, 16, 0.96) 50%, rgba(10, 14, 10, 0.96) 100%);
+      gap: clamp(8px, 2vw, 28px);
+      padding: 0 12px 4px;
+      background: linear-gradient(90deg, rgba(10, 14, 10, 0.97) 0%, rgba(22, 33, 16, 0.97) 50%, rgba(10, 14, 10, 0.97) 100%);
       border-top: 1px solid rgba(163, 230, 53, 0.25);
       color: #F3F4F6;
-      font-size: clamp(10px, 0.95vw, 13px);
+      font-size: clamp(9.5px, 0.95vw, 13px);
       font-weight: 700;
+      white-space: nowrap;
       direction: rtl;
       opacity: 0;
-      animation: wadgSplashFooterIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.78s forwards;
+      animation: wadgSplashFooterIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.56s forwards;
     }
     #wadg-intro-splash .wadg-splash-footer-sep {
       color: #84CC16;
@@ -1265,14 +1262,16 @@
         width: 94vw;
         border-radius: 16px;
       }
-      #wadg-intro-splash .wadg-splash-copy {
+      #wadg-intro-splash .wadg-splash-copy,
+      #wadg-intro-splash .wadg-splash-desktop-only {
         display: none;
       }
       #wadg-intro-splash .wadg-splash-footer-bar {
-        height: 11%;
-        min-height: 26px;
-        font-size: 9.5px;
-        gap: 8px;
+        height: 11.5%;
+        min-height: 22px;
+        font-size: 9px;
+        gap: 6px;
+        padding: 0 8px 3px;
       }
       #wadg-intro-splash .wadg-splash-mobile-caption {
         position: relative;
@@ -1341,12 +1340,13 @@
     }
     @media (max-width: 767px) {
       #wadg-intro-splash .wadg-splash-skip {
-        top: 10px;
+        position: fixed;
+        top: 14px;
         bottom: auto;
-        inset-inline-end: 10px;
-        inset-inline-start: auto;
-        padding: 4px 11px;
-        font-size: 11px;
+        right: 14px;
+        left: auto;
+        padding: 6px 14px;
+        font-size: 12px;
       }
     }
     #wadg-intro-splash .wadg-splash-skip:hover {
@@ -1394,8 +1394,8 @@
         <span>اكتشفي الجمال الذكي</span>
         <span class="wadg-splash-footer-sep">✦</span>
         <span>مدرَج بهيئة الدواء المصرية (EDA)</span>
-        <span class="wadg-splash-footer-sep">✦</span>
-        <span>نتائج مرئية خلال 5–28 يوماً</span>
+        <span class="wadg-splash-footer-sep wadg-splash-desktop-only">✦</span>
+        <span class="wadg-splash-desktop-only">نتائج مرئية خلال 5–28 يوماً</span>
       </div>
       <button type="button" id="wadg-splash-skip-btn" class="wadg-splash-skip">دخول للمتجر ✕</button>
       <div class="wadg-splash-progress-track" aria-hidden="true">
