@@ -142,7 +142,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <!-- WADG_INTRO_SPLASH_PRELOAD -->
-  <link rel="preload" as="image" href="images/intro-splash.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="images/intro-splash-4k.webp" fetchpriority="high">
   <link rel="preload" as="image" href="wadg_logo_white.png" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>
@@ -1155,7 +1155,7 @@
       height: 100%;
       overflow: hidden;
       background: #090c08;
-      animation: wadgSplashReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: wadgSplashReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     #wadg-intro-splash .wadg-splash-img {
       width: 100%;
@@ -1197,7 +1197,7 @@
       gap: 8px;
       pointer-events: none;
       opacity: 0;
-      animation: wadgSplashLogoIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+      animation: wadgSplashLogoIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards;
     }
     #wadg-intro-splash .wadg-splash-logo {
       width: clamp(150px, 17vw, 260px);
@@ -1215,7 +1215,7 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
       padding-left: 2px;
       opacity: 0;
-      animation: wadgSplashLogoTagIn 0.65s ease 0.42s forwards;
+      animation: wadgSplashLogoTagIn 0.45s ease 0.24s forwards;
     }
     /* Animated Arabic editorial copy (top-right on desktop) */
     #wadg-intro-splash .wadg-splash-copy {
@@ -1242,7 +1242,7 @@
       font-weight: 800;
       margin-bottom: 12px;
       opacity: 0;
-      animation: wadgSplashTextIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+      animation: wadgSplashTextIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
     }
     #wadg-intro-splash .wadg-splash-title {
       margin: 0 0 10px;
@@ -1253,7 +1253,7 @@
       color: #ffffff;
       text-shadow: 0 4px 22px rgba(0, 0, 0, 0.78);
       opacity: 0;
-      animation: wadgSplashTextIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.36s forwards;
+      animation: wadgSplashTextIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
     }
     #wadg-intro-splash .wadg-splash-title span {
       background: linear-gradient(135deg, #BEF264 0%, #FDE047 100%);
@@ -1269,7 +1269,7 @@
       color: rgba(243, 244, 246, 0.95);
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
       opacity: 0;
-      animation: wadgSplashTextIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+      animation: wadgSplashTextIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
     }
     /* Sleek animated bottom trust ribbon */
     #wadg-intro-splash .wadg-splash-footer-bar {
@@ -1292,7 +1292,7 @@
       white-space: nowrap;
       direction: rtl;
       opacity: 0;
-      animation: wadgSplashFooterIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+      animation: wadgSplashFooterIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
     }
     #wadg-intro-splash .wadg-splash-footer-sep {
       color: #84CC16;
@@ -1381,7 +1381,7 @@
         font-weight: 700;
         color: #D9F99D;
         opacity: 0;
-        animation: wadgSplashFooterIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.62s forwards;
+        animation: wadgSplashFooterIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
       }
     }
     #wadg-intro-splash .wadg-splash-progress-track {
@@ -1403,7 +1403,7 @@
       width: 100%;
       background: linear-gradient(90deg, #84CC16 0%, #D4AF37 50%, #5A8D00 100%);
       transform-origin: left center;
-      animation: wadgSplashProgress 5s linear forwards;
+      animation: wadgSplashProgress 3s linear forwards;
     }
     #wadg-intro-splash .wadg-splash-skip {
       position: fixed;
@@ -1482,7 +1482,7 @@
     <!-- Left split half (0% - 50%) -->
     <div class="wadg-splash-half wadg-splash-half--left">
       <div class="wadg-splash-stage">
-        <img src="images/intro-splash.jpg" alt="WADG TECH - مستقبل العناية الذكية بالبشرة" class="wadg-splash-img" width="1024" height="576" fetchpriority="high" decoding="sync">
+        <img src="images/intro-splash-4k.webp" alt="WADG TECH - مستقبل العناية الذكية بالبشرة" class="wadg-splash-img" width="3840" height="2160" fetchpriority="high" decoding="sync">
         <div class="wadg-splash-tl-scrim" aria-hidden="true"></div>
         <div class="wadg-splash-logo-wrap">
           <img src="wadg_logo_white.png" alt="WADG TECH" class="wadg-splash-logo" width="400" height="132" fetchpriority="high">
@@ -1510,7 +1510,7 @@
     <!-- Right split half (50% - 100%) -->
     <div class="wadg-splash-half wadg-splash-half--right" aria-hidden="true">
       <div class="wadg-splash-stage">
-        <img src="images/intro-splash.jpg" alt="" class="wadg-splash-img" width="1024" height="576" fetchpriority="high" decoding="sync">
+        <img src="images/intro-splash-4k.webp" alt="" class="wadg-splash-img" width="3840" height="2160" fetchpriority="high" decoding="sync">
         <div class="wadg-splash-tr-mask"></div>
         <div class="wadg-splash-copy">
           <div class="wadg-splash-pill">تقنية الليبوسوم والببتيد المتطورة ✦</div>
@@ -1561,7 +1561,7 @@
           splash.setAttribute('aria-hidden', 'true');
         }, 1000);
       };
-      const timer = setTimeout(closeSplash, 5000);
+      const timer = setTimeout(closeSplash, 3000);
       document.getElementById('wadg-splash-skip-btn')?.addEventListener('click', () => {
         clearTimeout(timer);
         closeSplash();
