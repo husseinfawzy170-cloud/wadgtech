@@ -142,7 +142,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <!-- WADG_INTRO_SPLASH_PRELOAD -->
-  <link rel="preload" as="image" href="images/intro-splash.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="images/intro-splash.jpg" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>
     :root {
@@ -1099,13 +1099,11 @@
       position: fixed;
       inset: 0;
       z-index: 2147483640;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      padding: 16px;
-      background: radial-gradient(circle at center, #1b2217 0%, #0b0e0a 72%, #050705 100%);
+      width: 100vw;
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      background: #090c08;
       overflow: hidden;
       opacity: 1;
       transform: scale(1);
@@ -1118,42 +1116,26 @@
     }
     #wadg-intro-splash.is-leaving {
       opacity: 0;
-      transform: scale(1.04);
-      filter: blur(10px);
-      pointer-events: none;
-    }
-    #wadg-intro-splash .wadg-splash-backdrop {
-      position: absolute;
-      inset: -24px;
-      width: calc(100% + 48px);
-      height: calc(100% + 48px);
-      object-fit: cover;
-      filter: blur(28px) brightness(0.38) saturate(1.1);
-      transform: scale(1.08);
-      pointer-events: none;
-    }
-    #wadg-intro-splash .wadg-splash-vignette {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at center, transparent 30%, rgba(5, 7, 5, 0.78) 100%);
+      transform: scale(1.03);
+      filter: blur(8px);
       pointer-events: none;
     }
     #wadg-intro-splash .wadg-splash-stage {
       position: relative;
       z-index: 2;
-      width: min(94vw, 1380px);
-      max-height: 86vh;
-      aspect-ratio: 16 / 9;
-      border-radius: 20px;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      box-shadow: none;
       overflow: hidden;
-      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.14);
-      background: #0d100c;
-      animation: wadgSplashReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+      background: #090c08;
+      animation: wadgSplashReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     #wadg-intro-splash .wadg-splash-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 18% center;
       display: block;
       animation: wadgSplashKenBurns 5.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
@@ -1162,8 +1144,8 @@
       position: absolute;
       top: 0;
       right: 0;
-      width: 41%;
-      height: 49%;
+      width: 40%;
+      height: 48%;
       z-index: 2;
       pointer-events: none;
       background: linear-gradient(to left, rgba(8, 11, 8, 0.98) 72%, rgba(8, 11, 8, 0.85) 86%, rgba(8, 11, 8, 0) 100%);
@@ -1172,12 +1154,12 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
     }
-    /* Animated editorial copy (top-right on desktop, clean card below stage on mobile) */
+    /* Animated editorial copy (top-right on desktop, full editorial layout below photo on mobile) */
     #wadg-intro-splash .wadg-splash-copy {
       position: absolute;
-      top: 5%;
-      right: 2.6%;
-      width: 30%;
+      top: 5.5%;
+      right: 2.8%;
+      width: 31%;
       z-index: 4;
       direction: rtl;
       text-align: right;
@@ -1188,20 +1170,20 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 11px;
+      padding: 5px 13px;
       border-radius: 9999px;
       background: rgba(90, 141, 0, 0.24);
-      border: 1px solid rgba(163, 230, 53, 0.45);
+      border: 1px solid rgba(163, 230, 53, 0.48);
       color: #D9F99D;
-      font-size: clamp(10px, 0.85vw, 12px);
+      font-size: clamp(11px, 0.9vw, 13px);
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       opacity: 0;
       animation: wadgSplashTextIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
     }
     #wadg-intro-splash .wadg-splash-title {
-      margin: 0 0 8px;
-      font-size: clamp(18px, 2.05vw, 31px);
+      margin: 0 0 10px;
+      font-size: clamp(22px, 2.35vw, 38px);
       font-weight: 900;
       line-height: 1.24;
       letter-spacing: -0.01em;
@@ -1218,10 +1200,10 @@
     }
     #wadg-intro-splash .wadg-splash-desc {
       margin: 0;
-      font-size: clamp(11px, 0.95vw, 14px);
+      font-size: clamp(12px, 1.02vw, 15.5px);
       font-weight: 600;
-      line-height: 1.65;
-      color: rgba(243, 244, 246, 0.92);
+      line-height: 1.7;
+      color: rgba(243, 244, 246, 0.94);
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
       opacity: 0;
       animation: wadgSplashTextIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.46s forwards;
@@ -1233,17 +1215,17 @@
       right: 0;
       bottom: 0;
       height: 9.2%;
-      min-height: 34px;
+      min-height: 44px;
       z-index: 4;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(8px, 2vw, 28px);
-      padding: 0 12px 4px;
+      gap: clamp(10px, 2.2vw, 32px);
+      padding: 0 16px 4px;
       background: linear-gradient(90deg, rgba(10, 14, 10, 0.97) 0%, rgba(22, 33, 16, 0.97) 50%, rgba(10, 14, 10, 0.97) 100%);
       border-top: 1px solid rgba(163, 230, 53, 0.25);
       color: #F3F4F6;
-      font-size: clamp(9.5px, 0.95vw, 13px);
+      font-size: clamp(11px, 1.02vw, 14.5px);
       font-weight: 700;
       white-space: nowrap;
       direction: rtl;
@@ -1258,57 +1240,70 @@
       display: none;
     }
     @media (max-width: 767px) {
+      #wadg-intro-splash {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background: radial-gradient(circle at 50% 24%, #182114 0%, #090c08 65%, #050705 100%);
+      }
       #wadg-intro-splash .wadg-splash-stage {
-        width: 94vw;
-        border-radius: 16px;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        margin-top: 56px;
+        flex-shrink: 0;
+      }
+      #wadg-intro-splash .wadg-splash-img {
+        object-position: center center;
       }
       #wadg-intro-splash .wadg-splash-copy,
       #wadg-intro-splash .wadg-splash-desktop-only {
         display: none;
       }
       #wadg-intro-splash .wadg-splash-footer-bar {
-        height: 11.5%;
-        min-height: 22px;
-        font-size: 9px;
+        height: 12%;
+        min-height: 24px;
+        font-size: 9.5px;
         gap: 6px;
-        padding: 0 8px 3px;
+        padding: 0 8px 2px;
       }
       #wadg-intro-splash .wadg-splash-mobile-caption {
         position: relative;
         z-index: 3;
-        display: block;
-        width: 92vw;
-        max-width: 440px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
         text-align: center;
         direction: rtl;
         color: #ffffff;
-        padding: 14px 16px;
-        border-radius: 18px;
-        background: rgba(13, 18, 12, 0.72);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        padding: 20px 20px 28px;
+        background: transparent;
+        border: none;
       }
       #wadg-intro-splash .wadg-splash-mobile-caption .wadg-splash-pill {
-        font-size: 11px;
-        margin-bottom: 8px;
+        font-size: 11.5px;
+        margin-bottom: 12px;
       }
       #wadg-intro-splash .wadg-splash-mobile-caption .wadg-splash-title {
-        font-size: 20px;
-        margin-bottom: 6px;
+        font-size: 24px;
+        margin-bottom: 10px;
       }
       #wadg-intro-splash .wadg-splash-mobile-caption .wadg-splash-desc {
-        font-size: 12px;
+        font-size: 13px;
+        max-width: 340px;
       }
     }
     #wadg-intro-splash .wadg-splash-progress-track {
-      position: absolute;
+      position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       height: 4px;
       background: rgba(255, 255, 255, 0.14);
-      z-index: 5;
+      z-index: 7;
       overflow: hidden;
     }
     #wadg-intro-splash .wadg-splash-progress-bar {
@@ -1320,19 +1315,19 @@
     }
     #wadg-intro-splash .wadg-splash-skip {
       position: absolute;
-      bottom: calc(9.2% + 12px);
-      inset-inline-end: 16px;
+      bottom: calc(9.2% + 16px);
+      inset-inline-end: 24px;
       z-index: 6;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 14px;
+      padding: 8px 18px;
       border-radius: 9999px;
-      background: rgba(17, 24, 39, 0.68);
+      background: rgba(17, 24, 39, 0.72);
       color: #ffffff;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       cursor: pointer;
@@ -1341,7 +1336,7 @@
     @media (max-width: 767px) {
       #wadg-intro-splash .wadg-splash-skip {
         position: fixed;
-        top: 14px;
+        top: 12px;
         bottom: auto;
         right: 14px;
         left: auto;
@@ -1350,16 +1345,16 @@
       }
     }
     #wadg-intro-splash .wadg-splash-skip:hover {
-      background: rgba(17, 24, 39, 0.9);
+      background: rgba(17, 24, 39, 0.92);
       transform: translateY(-1px);
     }
     @keyframes wadgSplashReveal {
-      from { opacity: 0; transform: scale(0.965); }
-      to   { opacity: 1; transform: scale(1); }
+      from { opacity: 0; }
+      to   { opacity: 1; }
     }
     @keyframes wadgSplashKenBurns {
-      from { transform: scale(1.045); }
-      to   { transform: scale(1); }
+      from { transform: scale(1); }
+      to   { transform: scale(1.022); }
     }
     @keyframes wadgSplashTextIn {
       from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
@@ -1380,10 +1375,8 @@
 <body class="antialiased selection:bg-[#E9F2D4] selection:text-[#3A5C00] overflow-x-hidden w-full max-w-full">
   <!-- WADG_INTRO_SPLASH_START -->
   <div id="wadg-intro-splash" role="dialog" aria-modal="true" aria-label="WADG TECH Welcome">
-    <img src="images/intro-splash.webp" alt="" aria-hidden="true" class="wadg-splash-backdrop" width="1024" height="576" decoding="async">
-    <div class="wadg-splash-vignette" aria-hidden="true"></div>
     <div class="wadg-splash-stage">
-      <img src="images/intro-splash.webp" alt="WADG TECH - مستقبل العناية الذكية بالبشرة" class="wadg-splash-img" width="1024" height="576" fetchpriority="high" decoding="sync">
+      <img src="images/intro-splash.jpg" alt="WADG TECH - مستقبل العناية الذكية بالبشرة" class="wadg-splash-img" width="1024" height="576" fetchpriority="high" decoding="sync">
       <div class="wadg-splash-tr-mask" aria-hidden="true"></div>
       <div class="wadg-splash-copy">
         <div class="wadg-splash-pill">تقنية الليبوسوم والببتيد المتطورة ✦</div>
@@ -1398,14 +1391,14 @@
         <span class="wadg-splash-desktop-only">نتائج مرئية خلال 5–28 يوماً</span>
       </div>
       <button type="button" id="wadg-splash-skip-btn" class="wadg-splash-skip">دخول للمتجر ✕</button>
-      <div class="wadg-splash-progress-track" aria-hidden="true">
-        <div class="wadg-splash-progress-bar"></div>
-      </div>
     </div>
     <div class="wadg-splash-mobile-caption">
       <div class="wadg-splash-pill">تقنية الليبوسوم والببتيد المتطورة ✦</div>
       <h2 class="wadg-splash-title">مستقبل العناية الذكية <span>بجمال بشرتك</span></h2>
       <p class="wadg-splash-desc">تركيبات طبية مرخّصة بالكولاجين البحري وحمض الهيالورونيك لإشراقة فورية ومقاومة التجاعيد.</p>
+    </div>
+    <div class="wadg-splash-progress-track" aria-hidden="true">
+      <div class="wadg-splash-progress-bar"></div>
     </div>
   </div>
   <script>
